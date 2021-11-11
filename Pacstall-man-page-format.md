@@ -1,5 +1,5 @@
 ```md
-% Pacstall(8) v1.6 Celadon | General Commands Manual
+% Pacstall(8) v1.6.1 Cerise | General Commands Manual
 
 NAME
 ====
