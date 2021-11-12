@@ -4,7 +4,7 @@
 
 # Welcome to Pacstall wiki
 
-Want to know how to properly use pacstall? Your answers are contained here.
+Want to know how to use pacstall? Your answers are contained here.
 
 </div>
 
