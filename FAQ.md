@@ -1,7 +1,7 @@
 # FAQ
 ***
 
-### What are the differences between Pacstall and Makedeb?
+## What are the differences between Pacstall and Makedeb?
 Pacstall and Makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu. Where Pacstall and Makedeb divert are in method of distribution, and packaging.
 
 #### Method of distribution
