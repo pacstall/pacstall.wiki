@@ -78,7 +78,7 @@ It's recommended to use as an auxiliary variable, in case the package name ends 
 
 It's the version number (obviously). It should ideally (but not required) be using [semver](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `sudo pacstall -Up`.
 
-### `pkgver`
+#### `pkgver`
 
 It's a function that retrieves the new version of the package for autoupdates. Should only be used for git packages and packages that come with the new hash. In this last case, it should also retrieve the new checksum of the file.
 
