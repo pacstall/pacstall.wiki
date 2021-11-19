@@ -63,7 +63,7 @@ STOWDIR="/usr/src/pacstall" # Package install directory, symlinked at the end of
 
 #### `name`
 
-It is what pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where pacstall puts files to symlink to the system) and `/var/log/pacstall_installed/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
+It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall puts files to symlink to the system) and `/var/log/pacstall_installed/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
 - Keep it lowercase
 - Pacscripts that install from a `deb` file should be called `pkgname-deb`
 - Pacscripts that install from a git repository should be called `pkgname-git`
@@ -76,7 +76,7 @@ It's recommended to use as an auxiliary variable, in case the package name ends 
 
 #### `version`
 
-It's the version number (obviously). It should ideally (but not required) be using [semver](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `sudo pacstall -Up`.
+It's the version number (obviously). It should ideally (but not required) be using [SemVer](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `pacstall -Up`.
 
 #### `pkgver`
 
@@ -84,7 +84,7 @@ It's a function that retrieves the new version of the package for autoupdates. S
 
 #### `url`
 
-It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. However, git is not recommended unless the maintainer does not have a releases page or tags (see st-lukesmith). When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the only form of release of the package.
+It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. However, git is not recommended unless the maintainer does not have a releases page or tags (see st-lukesmith). When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package.
 
 #### `description`
 
@@ -92,7 +92,7 @@ It's a description of the package. Try to keep the description as close to the o
 
 #### `maintainer`
 
-It's where you put yourself in the format shown above: `username <email.example.com>`. This makes it easy for people to contact maintainers about issues
+It's where you put yourself in the format shown above: `username <email.example.com>`. This makes it easy for people to contact maintainers about issues.
 
 #### `build_depends`
 
@@ -103,11 +103,11 @@ They are the packages needed to compile the package. They must be Ubuntu apt pac
 
 #### `pacdeps`
 
-It's an array of pacscripts dependencies. Should be used when the pacscript needs a package that is not present in the `apt`repositories (see soundux).  
+It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see soundux).  
 
 #### `ppa`
 
-It's an array that you can use to install ppa's. It is highly discouraged to use ppa's as they are fundamentaly broken. Consider making a pacscript instead and putting it in `pacdeps`. Only use one if it's absolutely necessary. You do not need to include `ppa:` in the array as pacstall does that for you and it's easier for the end user.
+It's an array that you can use to install ppa's. It is highly discouraged to use ppa's as they are fundamentaly broken. Consider making a pacscript instead and putting it in `pacdeps`. Only use one if it's absolutely necessary. You do not need to include `ppa:` in the array as Pacstall does that for you and it's easier for the end user.
 
 #### `optdepends`
 
@@ -131,11 +131,11 @@ It's the output of running `sha256sum 1.0.zip` (from the example above). You jus
 
 #### `patch`
 
-It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory kvantum, Pacstall will make a directory inside of it called `PACSTALL_patchesdir`). You can run the patches in the `prepare`function.
+It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory kvantum, Pacstall will make a directory inside of it called `PACSTALL_patchesdir`). You can run the patches in the `prepare`function. Pacstall does not automatically patch files.
 
 #### `prepare`
 
-The `prepare` function is what you run to prepare a package. You don’t need to cd into the package source directory because pacstall will do that already.
+The `prepare` function is what you run to prepare a package. You don’t need to cd into the package source directory because Pacstall will do that already.
 
 #### `build`
 
@@ -151,21 +151,21 @@ It's a series of commands that should be run after pkg is installed. If you don'
 
 #### `removescript`
 
-It's a series of commands that should be run after pkg is uninstalled. The contents will be remotely sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to complete it. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done
+It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to complete it. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done
 
 ### Pacscript name
 
-You need to save it as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages called `pkgname` and add the `$name`.pacscript inside it. Then send me a pull request.
+You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages called `pkgname` and add the `$name`.pacscript inside it. Then send me a pull request.
 
 ### Remember to wrap everything in double quotes
 
-You can test it by cd'ing into the directory holding `$name`.pacscript and running `sudo pacstall -Il $name`. If it works, good! If not, pacstall should tell you what went wrong
+You can test it by cd'ing into the directory holding `$name`.pacscript and running `pacstall -Il $name`. If it works, good! If not, Pacstall should tell you what went wrong
 
 ### Other
 
 Pacscripts should be feature complete with their respective PKGBUILDS if available.
-If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest using [GitHub Gists](https://gist.github.com). When you download it in your pacscript, use `wget -q <gist>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
-Lastly, do not ask the user for any input unless absolutely necessary. Use external variables to detect what you need to know before asking the user.
+If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest using [GitHub Gists](https://gist.github.com), or adding files to `packages/$name/`. When you download it in your pacscript, use `wget -q <gist>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
+Lastly, do not ask the user for any input unless absolutely necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
 ### Updating the packagelist
 
@@ -175,4 +175,4 @@ Before submitting a PR please update the `packagelist` inside the root of this r
 When you complete your script, fork this repo and add your script to packages/`$name`/`$name`.pacscript. Open a PR here and make the title: "Add `$name`" with the label `Package Add`. Please do one PR per package to make sure the auto checker can test if the pacscript works.
 
 ### Updating your package
-When you want to update your package, make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`
+When you want to update your package, make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
