@@ -25,8 +25,8 @@ We've heard it a lot: Just use the official repos; why do you have to make [anot
 We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
 
 Next are Snaps.
-They have many problems
-1. They create `~/snap`, which is a pain and doesn't follow the XDG user specifications
+They have many problems:
+1. They create `~/snap`, which is a pain and doesn't follow the XDG user specifications.
 2. They create mount points for every snap application, which slows down startup time of your computer.
 3. They are way slower than native applications when it comes to startup time.
 4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so.
