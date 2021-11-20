@@ -1,12 +1,11 @@
 # FAQ
-***
 
 ## What are the differences between Pacstall and Makedeb?
-Pacstall and [Makedeb](https://github.com/makedeb) attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and Makedeb divert are in method of distribution, and packaging.
+Pacstall and [Makedeb](https://github.com/makedeb) attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and Makedeb divert are in method of distribution, and package installation.
 
 #### Method of distribution
 Makedeb uses a [centralized service](https://mpr.hunterwittenborn.com) while Pacstall can be used without a centralized service, but defaults to [our main repository](https://github.com/pacstall/pacstall-programs).
-#### Methods of packaging
+#### Methods of package installation
 The method of packaging Makedeb uses is in it’s name: it makes Deb files, which are Debian’s native packaging format. Pacstall [symlinks](https://en.wikipedia.org/wiki/Symbolic_link) files to the system instead of using Debs, but Pacstall does create dummy deb files, which serve for better system integration.
 
 ## You aren't building packages with fakeroot? Isn't that insecure?
