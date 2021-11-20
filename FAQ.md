@@ -41,3 +41,6 @@ Flatpaks were made as a method of solving the issue with Linux distributions dif
 They have minimal overhead on the system, have decent theming support, are endorsed by many distributions, can have multiple “stores”, and integrate with the system way better than Snaps.
 
 The final point is that Flatpaks and Snaps are not native packages. They both run in a sandboxed environment, which makes them by definition slower than native packages, like anything installed with Pacstall.
+
+## The AUR is a security nightmare! Why should I trust you?
+The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing from shady sources. But unlike the AUR where anyone can submit something, we do a small review before hand to check for any suspicious activity. And if your using the AUR, you already trust them enough, so if you use Pacstall, you trust us just the same.
