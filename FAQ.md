@@ -20,7 +20,7 @@ This workflow does not benefit Pacstall as we are using `sudo` to directly insta
 We've heard it a lot: Just use the official repos; why do you have to make [another standard](https://www.reddit.com/r/linux/comments/o1zys7/comment/h24p5eh/?utm_source=share&utm_medium=web2x&context=3); or even: [just use PPAs](https://www.reddit.com/r/linux/comments/o1zys7/comment/h2dr91a/?utm_source=share&utm_medium=web2x&context=3)! We believe that all these alternative methods are complete dumpster fires at the moment. The official repos don't always have your favorite software, and even if they do, usually not updated. And PPAs are so atrocious, it's not even a joke. From Ubuntu's own website:
 > In short, PPAs were never designed or envisaged to be a primary distribution method for software to Ubuntu and derivatives
 
-#### Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
+## Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
 
 We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
 
