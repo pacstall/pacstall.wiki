@@ -20,6 +20,20 @@ This workflow does not benefit Pacstall as we are using `sudo` to directly insta
 We've heard it a lot: Just use the official repos; why do you have to make [another standard](https://www.reddit.com/r/linux/comments/o1zys7/comment/h24p5eh/?utm_source=share&utm_medium=web2x&context=3); or even: [just use PPAs](https://www.reddit.com/r/linux/comments/o1zys7/comment/h2dr91a/?utm_source=share&utm_medium=web2x&context=3)! We believe that all these alternative methods are complete dumpster fires at the moment. The official repos don't always have your favorite software, and even if they do, usually not updated. And PPAs are so atrocious, it's not even a joke. From Ubuntu's own website:
 > In short, PPAs were never designed or envisaged to be a primary distribution method for software to Ubuntu and derivatives
 
-Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
+#### Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
 
-We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions. Next are Snaps. They are awful in every way possible: They make `~/snap`, they use mount points, they slow down system startup, they only have one store, they have awful theming support, and are only really made for Ubuntu in mind. Flatpaks now. They are the objectively best universal packaging method, as they have minimal overhead on the system, have decent theming support, are endorsed by many distributions, can have multiple “stores”, and integrate with the system way better than Snaps. The final point is that Flatpaks and Snaps are not native packages. They both run in a containerized environment, which makes them by definition slower than native packages, like anything installed with Pacstall.
+We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
+
+Next are Snaps.
+They have many problems
+1. They create `~/snap`, which is a pain and doesn't follow the XDG user specifications
+2. They create mount points for every snap application, which slows down startup time of your computer.
+3. They are way slower than native applications when it comes to startup time.
+4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so
+5. They do not integrate well with your theming and look foreign in your desktop environment.
+6. They are notoriously difficult to uninstall, especially the snap daemon.
+7. They update the applications automatically by default, unless you go out of your way to disable this behavior.
+
+Flatpaks now.
+
+Flatpaks were made as a method of solving the issue with Linux distributions different methods of packaging software. They are run in sandboxed environments, ensuring that they are reasonably safer than a native package, and that they can run on any distribution with flatpak support, kind of like a [JVM](https://www.w3schools.in/java-tutorial/java-virtual-machine/). They have minimal overhead on the system, have decent theming support, are endorsed by many distributions, can have multiple “stores”, and integrate with the system way better than Snaps. The final point is that Flatpaks and Snaps are not native packages. They both run in a sandboxed environment, which makes them by definition slower than native packages, like anything installed with Pacstall.
