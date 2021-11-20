@@ -9,7 +9,8 @@ Makedeb uses a [centralized service](https://mpr.hunterwittenborn.com) while Pac
 The method of packaging Makedeb uses is in it’s name: it makes Deb files, which are Debian’s native packaging format. Pacstall [symlinks](https://en.wikipedia.org/wiki/Symbolic_link) files to the system instead of using Debs, but Pacstall does create dummy deb files, which serve for better system integration.
 
 ## You aren't building packages with fakeroot? Isn't that insecure?
-We have tried using fakeroot before, but simulating root does not matter as a rogue script can still obtain actual root permissions very easily.
+
+We have tried using fakeroot before, but faking root privileges does not prevent a rogue script from causing harm as it still can obtain real root permissions very easily (using `sudo`).
 
 Adding to that, the only thing `fakeroot` is used for is building. Let's say you wanted to make a `.deb`, when you do so you encounter a problem: the files are owned by you, not the root user, as they should be. You can use `fakeroot` to trick those files into being owned by root without using `sudo` (or root privileges) , then you can package it correctly.
 
