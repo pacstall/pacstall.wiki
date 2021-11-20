@@ -29,7 +29,7 @@ They have many problems
 1. They create `~/snap`, which is a pain and doesn't follow the XDG user specifications
 2. They create mount points for every snap application, which slows down startup time of your computer.
 3. They are way slower than native applications when it comes to startup time.
-4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so
+4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so.
 5. They do not integrate well with your theming and look foreign in your desktop environment.
 6. They are notoriously difficult to uninstall, especially the snap daemon.
 7. They update the applications automatically by default, unless you go out of your way to disable this behavior.
