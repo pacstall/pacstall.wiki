@@ -1,5 +1,5 @@
 ```md
-% Pacstall(8) v1.6.1 Cerise | General Commands Manual
+% Pacstall(8) v1.7 Sienna | General Commands Manual
 
 NAME
 ====
@@ -92,7 +92,7 @@ If you find any bugs, please submit a bug request at <https://github.com/pacstal
 
 AUTHORS
 =======
-The Pacstall team (pacstall@me.me)
+The Pacstall team (pacstall@pe.me)
 ```
 
 Run
