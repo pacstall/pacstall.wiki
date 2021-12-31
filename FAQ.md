@@ -30,7 +30,7 @@ They have many problems:
 4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so.
 5. They do not integrate well with your theming and look foreign in your desktop environment.
 6. They are notoriously difficult to uninstall, especially the snap daemon.
-7. They update the applications automatically by default, unless you go out of your way to disable this behavior.
+7. They update the applications automatically by default, and the *only* way to delay (you cannot fully prevent updates) them is to set your connection to metered, which can have other unintended side-effects.
 
 Flatpaks now.
 
