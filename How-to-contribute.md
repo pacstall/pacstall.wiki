@@ -3,7 +3,7 @@
 Hello! Thanks for checking this out! There are many ways to contribute to Pacstall.
 
 ### Typo's
-* Yup, we all make mistakes, and better yet, typo's are the easiest way to contribute to a project! [Simply create a fork](https://hisham.hm/2016/01/01/how-to-make-a-pull-request-on-github-a-quick-tutorial/), edit the offending line(s), then send it back to us!
+* Yup, we all make mistakes, and better yet, typo's are the easiest way to contribute to a project! [Simply create a fork](https://github.com/pacstall/pacstall/fork), edit the offending line(s), then send it back to us!
 
 ### Refactoring
 * If a part of our code is not up to par with formatting or general issues, you can fix it, and make a pull request.
