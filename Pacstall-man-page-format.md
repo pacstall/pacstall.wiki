@@ -92,7 +92,7 @@ If you find any bugs, please submit a bug request at <https://github.com/pacstal
 
 AUTHORS
 =======
-The Pacstall team (pacstall@pe.me)
+The Pacstall team (pacstall@pm.me)
 ```
 
 Run
