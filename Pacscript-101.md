@@ -24,6 +24,7 @@ pkgver() {
           # Should be used for -git packages and
           # packages that supply the hash of the
           # newer version.
+          # Usually `git ls-remote "${url}" master` works
 }
 
 prepare() {
