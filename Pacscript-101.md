@@ -73,7 +73,7 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 
 #### `pkgname`
 
-It's recommended to use as an auxiliary variable, in case the package name ends with one of the cases cited above. If the package name name was `foo-bin`, using `pkgname="foo"` would help during installation
+It's recommended to use as an auxiliary variable, in case the package name ends with one of the cases cited above. If the package name name was `foo-bin`, using `pkgname="foo"` would help during installation.
 
 #### `version`
 
@@ -89,7 +89,7 @@ It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.ap
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.)
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.).
 
 #### `maintainer`
 
@@ -104,7 +104,7 @@ They are the packages needed to compile the package. They must be Ubuntu apt pac
 
 #### `pacdeps`
 
-It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see soundux).  
+It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [soundux](https://github.com/pacstall/pacstall-programs/blob/master/packages/soundux/soundux.pacscript)).  
 
 #### `ppa`
 
@@ -152,7 +152,7 @@ It's a series of commands that should be run after pkg is installed. If you don'
 
 #### `removescript`
 
-It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to complete it. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done
+It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to clean up possible leftovers of the package. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done.
 
 ### Pacscript name
 
@@ -160,13 +160,13 @@ You need to save your script file as `$name`.pacscript. To add a package to `pac
 
 ### Remember to wrap everything in double quotes
 
-You can test it by cd'ing into the directory holding `$name`.pacscript and running `pacstall -Il $name`. If it works, good! If not, Pacstall should tell you what went wrong
+You can test it by cd'ing into the directory holding `$name`.pacscript and running `pacstall -Il $name`. If it works, good! If not, Pacstall should tell you what went wrong.
 
 ### Other
 
 Pacscripts should be feature complete with their respective PKGBUILDS if available.
-If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest using [GitHub Gists](https://gist.github.com), or adding files to `packages/$name/`. When you download it in your pacscript, use `wget -q <gist>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
-Lastly, do not ask the user for any input unless absolutely necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
+If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name`.pacscript, and using `wget -q <file>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
+Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
 ### Updating the packagelist
 
