@@ -172,8 +172,26 @@ Lastly, do not ask the user for any input unless absolutely necessary, because w
 
 Before submitting a PR please update the `packagelist` inside the root of this repository. Add your package name in alphabetic order into the file. 
 
-### Opening a PR
-When you complete your script, fork this repo and add your script to packages/`$name`/`$name`.pacscript. Open a PR here and make the title: "Add `$name`" with the label `Package Add`. Please do one PR per package to make sure the auto checker can test if the pacscript works.
+## Opening a PR
+
+### How to create a valid PR
+When you complete your script, fork this repo and add your script to packages/`$name`/`$name`.pacscript. Open a PR here and make the title: "add: `$name`" with the label `Package Add`. We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) to bring uniformity to our commit messages, so please use this as well. Please do one PR per package to make sure the auto checker can test if the pacscript works. Use this template for your PR's body:
+```markdown
+## Progress 
+
+- [x] Edit packagelist
+- [x] Add initial pacscript
+- [ ] Contact devs
+- [ ] Add maintainer to pacscript
+```
+Then, if a reviewer tells you to contact the developer of the pacscript you have made, make an issue on whatever platform the developer uses, such as GitHub, or GitLab, etc. Use this template when making the issue:
+```markdown
+[Pacstall](https://github.com/pacstall/pacstall) is a community-driven AUR-like package manager for Ubuntu. We have an ongoing pull request to add [$name](https://github.com/pacstall/pacstall-programs/pull/$prnumber) to our repository.
+
+We have a few questions for you:
+* Would you like to maintain the pacscript (similar to a PKGBUILD) yourself? We can maintain it for you if you decide not to.
+* Could you include a section in your documentation showing Pacstall as a valid method of installation for $name for Debian/Ubuntu users? We could make a pull request for that if you want.
+```
 
 ### Updating your package
 When you want to update your package, make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
