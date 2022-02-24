@@ -116,7 +116,7 @@ It's where you put optional dependencies. Pacstall will ask the user if they wan
 
 #### `breaks` 
 
-This is where you put the packages that would break if you install this package. An example would be foo and foo-git. They both install to the same files, but different sources. It is not needed unless you are making a `-git`, `-bin` or `-deb` package.
+This is where you put the packages that would break if you install this package. An example would be `foo` and `foo-git`. They both install to the same files, but different sources. It is not needed unless you are making a `-git`, `-bin` or `-deb` package.
 
 #### `replace` 
 
@@ -132,7 +132,7 @@ It's the output of running `sha256sum 1.0.zip` (from the example above). You jus
 
 #### `patch`
 
-It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory kvantum, Pacstall will make a directory inside of it called `PACSTALL_patchesdir`). You can run the patches in the `prepare`function. Pacstall does not automatically patch files.
+It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory `kvantum/build`, Pacstall will make a directory like this: `kvantum/PACSTALL_patchesdir`). You can run the patches in the `prepare`function. Pacstall does not automatically patch files.
 
 #### `prepare`
 
@@ -144,7 +144,7 @@ The `build` function is what compiles the package. Use multicore as much as poss
 
 #### `install`
 
-The `install` function is what installs the package. The most important thing is to install to `$STOWDIR/$name`. An example with make would be `sudo make install DESTDIR="$STOWDIR/$name"`.
+The `install` function is what installs the package. The most important thing is to install to `$STOWDIR/$name`. An example with make would be `sudo make install DESTDIR="${STOWDIR}/${name}"`.
 
 #### `postinst` 
 
@@ -156,7 +156,7 @@ It's a series of commands that should be run after pkg is uninstalled. The conte
 
 ### Pacscript name
 
-You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages called `pkgname` and add the `$name`.pacscript inside it. Then send me a pull request.
+You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages called `pkgname` and add the `$name`.pacscript inside it. Then send a pull request.
 
 ### Remember to wrap everything in double quotes
 
@@ -175,7 +175,7 @@ Before submitting a PR please update the `packagelist` inside the root of this r
 ## Opening a PR
 
 ### How to create a valid PR
-When you complete your script, fork this repo and add your script to packages/`$name`/`$name`.pacscript. Open a PR here and make the title: "add: `$name`" with the label `Package Add`. We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) to bring uniformity to our commit messages, so please use this as well. Please do one PR per package to make sure the auto checker can test if the pacscript works. Use this template for your PR's body:
+When you complete your script, fork this repo and add your script to `packages/$name/$name.pacscript`. Open a PR here and make the title: "add: `$name`" with the label `Package Add`. We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) to bring uniformity to our commit messages, so please use this as well. Please do one PR per package to make sure the auto checker can test if the pacscript works. Use this template for your PR's body:
 ```markdown
 ## Progress 
 
