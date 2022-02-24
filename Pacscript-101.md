@@ -12,7 +12,7 @@ gives="libfoo"
 description="foo is the ultimate program capable of foo and bar!"
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 optdepends=("bar: not foo"
-"alacritty: a blazing fast terminal")
+            "alacritty: a blazing fast terminal")
 ppa=("graphics-drivers/ppa"
 "webupd8team/y-ppa-manager")
 maintainer="Mr. Person <mr.person@protonmail.com>"
@@ -112,7 +112,7 @@ It's an array that you can use to install ppa's. It is highly discouraged to use
 
 #### `optdepends`
 
-It's where you put optional dependencies. Pacstall will ask the user if they want to install them before the package starts installing.
+It's where you put optional dependencies. Pacstall will ask the user if they want to install them before the package starts installing. Each key must include a short description of what that package will do.
 
 #### `breaks` 
 
