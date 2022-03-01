@@ -120,7 +120,16 @@ This is where you put the packages that would break if you install this package.
 
 #### `replace` 
 
-It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed.
+It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
+```bash
+replace="foo"
+breaks="foo"
+```
+You can still have something like:
+```bash
+replace="foo"
+breaks="foo-git foo-bin foo-app foo-deb"
+```
 
 #### `gives` 
 
