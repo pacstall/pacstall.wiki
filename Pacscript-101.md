@@ -123,7 +123,7 @@ This is where you put the packages that would break if you install this package.
 It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
 ```bash
 replace="foo"
-breaks="foo"
+breaks="foo foo-git foo-bin foo-app foo-deb"
 ```
 You can still have something like:
 ```bash
@@ -145,7 +145,7 @@ It's an array that contains urls to patches you may need. Pacstall will download
 
 #### `prepare`
 
-The `prepare` function is what you run to prepare a package. You don’t need to cd into the package source directory because Pacstall will do that already.
+The `prepare` function is what you run to prepare a package. You don’t need to cd into the package source directory because Pacstall will do that already. If nothing needs to be prepared, put `true` inside the function.
 
 #### `build`
 
@@ -165,7 +165,16 @@ It's a series of commands that should be run after pkg is uninstalled. The conte
 
 ### Pacscript name
 
-You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages called `pkgname` and add the `$name`.pacscript inside it. Then send a pull request.
+You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name`.pacscript inside it. Then send a pull request.
+
+Example of script placement:
+```tree
+.
+├── packagelist
+└── packages
+    └── foo
+        └── foo.pacscript
+```
 
 ### Remember to wrap everything in double quotes
 
