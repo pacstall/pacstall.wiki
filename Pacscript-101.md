@@ -221,4 +221,8 @@ We have a few questions for you:
 ```
 
 ### Updating your package
-When you want to update your package, make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
+Use an automated tool like [Pacup](https://github.com/pacstall/pacup).
+
+OR
+
+Make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
