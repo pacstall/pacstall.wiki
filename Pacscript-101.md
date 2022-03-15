@@ -77,8 +77,7 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 This is what [Pacup](https://github.com/pacstall/pacup) uses to get the latest version of your packaged program for updating the pacscript.
 Get the value by [searching your package](https://repology.org/projects/?search=) on [repology](https://repology.org/) and copy the project name of the project you wish to track as the upstream for your pacscript.
 
-
-If the repology name is the same as `name` then no need to mention it explicitly in the pacscript.
+If the `repology` variable isn't present in the pacscript, Pacup will refuse to update it.
 
 #### `pkgname`
 
