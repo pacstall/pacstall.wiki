@@ -89,19 +89,19 @@ It's the version number (obviously). It should ideally (but not required) be usi
 
 #### `pkgver`
 
-It's a function that retrieves the new version of the package for autoupdates. Should only be used for git packages and packages that come with the new hash. In this last case, it should also retrieve the new checksum of the file.
+It's a function that retrieves the new version of the package for autoupdates. `pkgver` should only be used for git packages.
 
 #### `url`
 
-It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. However, git is not recommended unless the maintainer does not have a releases page or tags (see st-lukesmith). When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package.
+It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you.
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.).
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.). Do not mention the name of the program in the description.
 
 #### `maintainer`
 
-It's where you put yourself in the format shown above: `username <email.example.com>`. This makes it easy for people to contact maintainers about issues.
+It's where you put yourself in the format shown above: `username <email@example.com>`. This makes it easy for people to contact maintainers about issues.
 
 #### `build_depends`
 
@@ -128,7 +128,7 @@ This is where you put the packages that would break if you install this package.
 
 #### `replace` 
 
-It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
+It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed. Often useful for `-deb` packages. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
 ```bash
 replace="foo"
 breaks="foo foo-git foo-bin foo-app foo-deb"
@@ -173,7 +173,7 @@ It's a series of commands that should be run after pkg is uninstalled. The conte
 
 ### Pacscript name
 
-You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name`.pacscript inside it. Then send a pull request.
+You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name`.pacscript inside it. Then Create a pull request.
 
 Example of script placement:
 ```tree
