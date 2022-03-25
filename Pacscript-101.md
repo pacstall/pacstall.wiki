@@ -71,6 +71,7 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 - Pacscripts that install from a git repository should be called `pkgname-git`
 - Pacscripts that install an appimage should be called `pkgname-app`
 - Pacscripts that install the binary of the package should be called `pkgname-bin`
+- If a Pacscript does not fall under any of the categories above, use `pkgname`
 
 #### `repology`
 
