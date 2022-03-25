@@ -25,7 +25,7 @@ pkgver() {
           # Should be used for -git packages and
           # packages that supply the hash of the
           # newer version.
-          # Usually `git ls-remote "${url}" master` works
+          # Usually `git ls-remote "${url}" master | cut -f1` works
 }
 
 prepare() {
@@ -192,6 +192,7 @@ You can test it by cd'ing into the directory holding `$name`.pacscript and runni
 ### Other
 
 Pacscripts should be feature complete with their respective PKGBUILDS if available.
+Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
 If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name`.pacscript, and using `wget -q <file>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
