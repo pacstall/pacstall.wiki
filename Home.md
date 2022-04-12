@@ -1,6 +1,6 @@
 <div align="center">
 
-![pacstall logo](https://pacstall.dev/image/pacstall.svg)
+![pacstall logo](https://raw.githubusercontent.com/pacstall/website/master/client/public/pacstall.svg)
 
 # Welcome to Pacstall wiki
 
