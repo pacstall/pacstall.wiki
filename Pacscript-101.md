@@ -2,6 +2,7 @@
 ### This is an example of pacscript
 ```bash
 name="foo"
+pkgname="foo"
 repology="bar"
 version="1.0"
 url="https://github.com/Henryws/foo/archive/refs/tags/1.0.zip"
@@ -34,23 +35,23 @@ prepare() {
 
 build() {
         ./configure
-        make -j$(nproc)
+        make -j"$(nproc)"
 }
 
 install() {
           # It is recommended for paths to be condensed with
           # variables and to be wrapped by double quotes
-          sudo make install DESTDIR="$STOWDIR/$name"
+          sudo make install DESTDIR="${STOWDIR}/${name}"
           
           # If the package comes already compiled, use 'install'
-          sudo install -Dm755 $name -t  "$STOWDIR/$name/usr/bin"
+          sudo install -Dm755 $name -t  "${STOWDIR}/${name}/usr/bin"
 }
 
-postinst(){
+postinst() {
           echo "Do post-install stuff here"
 }
 
-removescript(){
+removescript() {
           # remove directories that are not removed during removal
           rm -rf somedir
 }
