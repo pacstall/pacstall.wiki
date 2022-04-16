@@ -3,7 +3,7 @@
 ```bash
 name="foo"
 pkgname="foo"
-repology="bar"
+repology=("project: bar")
 version="1.0"
 url="https://github.com/Henryws/foo/archive/refs/tags/1.0.zip"
 build_depends="vim gcc"
