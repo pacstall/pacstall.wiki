@@ -1,5 +1,5 @@
 ## What are the differences between Pacstall and Makedeb?
-Pacstall and [Makedeb](https://github.com/makedeb) attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and Makedeb divert are in method of distribution, and package installation.
+Pacstall and https://github.com/makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and Makedeb divert are in method of distribution, and package installation.
 
 #### Method of distribution
 Makedeb uses a [centralized service](https://mpr.hunterwittenborn.com) while Pacstall can be used without a centralized service, but defaults to [our main repository](https://github.com/pacstall/pacstall-programs).
