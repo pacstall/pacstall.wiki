@@ -26,7 +26,7 @@ pkgver() {
           # Should be used for -git packages and
           # packages that supply the hash of the
           # newer version.
-          # Usually `git ls-remote "${url}" master | cut -f1` works
+          # Usually `git ls-remote "${url}" master | cut -f1 | cut -c1-8` works
 }
 
 prepare() {
@@ -91,7 +91,7 @@ It's the version number (obviously). It should ideally (but not required) be usi
 
 #### `pkgver`
 
-It's a function that retrieves the new version of the package for autoupdates. `pkgver` should only be used for git packages.
+It's a function that retrieves the new version of the package for autoupdates. `pkgver` should only be used for git packages. The hash should be 8 characters long.
 
 #### `url`
 
