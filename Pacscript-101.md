@@ -202,7 +202,10 @@ Lastly, do not ask the user for any input unless **absolutely** necessary, becau
 
 ### Updating the packagelist
 
-Before submitting a PR please update the `packagelist` inside the root of this repository. Add your package name in alphabetic order into the file. 
+Before submitting a PR please update the `packagelist` inside the root of this repository. Add your package name in alphabetic order into the file. A useful command to automate this is
+```bash
+ls -1 packages > packagelist
+```
 
 ## Opening a PR
 
