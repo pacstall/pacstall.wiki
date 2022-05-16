@@ -42,3 +42,5 @@ The final point is that Flatpaks and Snaps are not native packages. They both ru
 
 ## The AUR is a security nightmare! Why should I trust you?
 The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing from shady sources. But unlike the AUR where anyone can submit something, we do a small review before hand to check for any suspicious activity. And if you're using the AUR, you already trust them enough, so if you use Pacstall, you trust us just the same.
+
+We review packages before they get merged into the official repository, meaning that instead of having to trust both us and the maintainer to not sneak in malicious code, you only have to trust us, whereas on a platform like the AUR/MPR, you must trust that the site hasn't been hijacked by a malicious actor, _and_ that the PKGBUILD maintainer has not snuck in malicious code.
