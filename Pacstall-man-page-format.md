@@ -11,7 +11,7 @@ date: June 19, 2022
 Pacstall - The AUR for Ubuntu
 
 # SYNOPSIS
-**pacstall** [**-h** | **-P** **-K -V**] *argument* ...
+**pacstall -V** [*package*]
 
 **pacstall** [**-P -K**] **-I** *package* ...
 
@@ -25,7 +25,7 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall -A** *repository*
 
-**pacstall -U** [**username branch**]
+**pacstall -U** [*username branch*]
 
 **pacstall -L**
 
