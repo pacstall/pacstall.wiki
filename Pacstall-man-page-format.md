@@ -154,6 +154,6 @@ The Pacstall team (pacstall@pm.me)
 
 Run
 ```bash
-pandoc --standalone --to man pacstall.md -o pacstall.8 && gzip pacstall.8
+pandoc --standalone --to man pacstall.md -o pacstall.8 && gzip -9n pacstall.8 && rm pacstall.md
 ```
 to create the man page and then gzip it
