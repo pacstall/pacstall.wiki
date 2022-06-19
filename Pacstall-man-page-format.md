@@ -79,11 +79,11 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 When updating to a specific repository, the arguments used will be saved so that the next time the **-U** flag is used, if no arguments are given, **pacstall** will update through the same user and branch. If there is a typo in *username* or *branch*, **pacstall** will not update, and your current state will not be touched.
 The following are valid examples:
 
->> $ **pacstall -U** *pacstall* *develop* # This will update pacstall from <https://github.com/pacstall/pacstall/tree/develop>
+>> $ **pacstall -U** *pacstall* *develop* # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>
 
->> $ **pacstall -U** # This will update pacstall from <https://github.com/pacstall/pacstall/tree/develop>, because the previous arguments were saved
+>> $ **pacstall -U** # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>, because the previous arguments were saved
 
->> $ **pacstall -U** *user* # This will update pacstall from <https://github.com/user/pacstall/tree/master>
+>> $ **pacstall -U** *user* # This will update pacstall from <**https://github.com/user/pacstall/tree/master**>
 
 **-Up**, **\--upgrade**
 : Upgrade packages that have a newer version.
@@ -101,7 +101,7 @@ The following are valid examples:
 **-D**, **\--download**
 : Download pacscript to current directory. You can specify an arbitrary repository like so:
 
->> $ **pacstall -D neofetch@***user*/*reponame* # This downloads the neofetch pacscript from <https://github.com/user/reponame>
+>> $ **pacstall -D neofetch**@*user*/*reponame* # This downloads the neofetch pacscript from <**https://github.com/user/reponame**>
 
 **-Qi**, **\--query-info**
 : Display metadata of an installed package.
