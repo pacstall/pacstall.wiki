@@ -41,9 +41,11 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 : Show the help message and exit.
 
 **-I**, **\--install**
-: Installs a given package from a repository. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. For example, this will install the package **alacritty** from the repository <**https://github.com/user/reponame**>:
+: Installs a given package from a repository. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. If multiple repositories are enabled, **pacstall** will default to **pacstall/pacstall-programs**, but you can still choose to install from another repository. The following are valid examples of the **-I** flag:
 
->> $ **pacstall -I** "**alacritty**@*user*/*reponame*"
+>> $ **pacstall -I neofetch** # Install **neofetch**
+
+>> $ **pacstall -I** "**alacritty**@*user*/*reponame*" # Install **alacritty** from <**https://github.com/user/reponame**>
 
 **-R**, **\--remove**
 : Removes a given package from system. For example:
@@ -51,18 +53,22 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 >> $ **pacstall -R** *neofetch*
 
 **-S**, **\--search**
-: Searches for a given package from all avaiable repositories. A link to the the repository **pacstall** finds given packages from will be displayed with a clickable link on VTE terminals. Other repositories can be added using the **-A** flag.
+: Searches for a given package from all avaiable repositories. A clickable hyperlink to the repositories containing the packages are displayed in VTE terminals. Other repositories can be added using the **-A** flag.
 
 >> $ **pacstall -S** *-git* # search for all git packages
 
 >> $ **pacstall -S** *-bin* # search for all binary packages
 
 **-A**, **\--add-repo**
-: Add a given repository to **pacstall**. If a plain GitHub or GitLab link is given, **pacstall** will default to **master** as the default branch, whereas if the raw link is given, you can choose the branch. Local repositories are also supported, which can be useful for testing pacscripts without pushing remotely, having a portable repository on a USB stick, custom/private applications, etc. The following commands are valid ways to add a repository:
+: Add a given repository to **pacstall**. If a plain GitHub or GitLab link is given without a *branch*, **pacstall** will default to **master**, but you can specify a *branch*. Local repositories are also supported, which can be useful for testing pacscripts without pushing remotely, having a portable repository on a USB stick, custom/private applications, etc. The following commands are valid ways to add a repository:
 
 >> $ **pacstall -A https://github.com**/*user*/*repo*
 
+>> $ **pacstall -A https://github.com**/*user*/*repo*/**tree**/*branch*
+
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*
+
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**tree**/*branch*
 
 >> $ **pacstall -A https://raw.githubusercontent.com**/*user*/*repo*/*master*
 
@@ -115,7 +121,7 @@ The following are valid examples:
 >> $ **pacstall -PR** *neofetch*
 
 **-K**, **\--keep**
-: Add this flag alongside **-I** and **-Il** to keep the build of a package if the build process fails or succeeds.
+: Add this flag alongside **-I**, **-Il** and **-Up** to keep the build of a package if the build process fails or succeeds.
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
