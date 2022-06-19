@@ -1,98 +1,155 @@
 ```md
-% Pacstall(8) v1.7 Sienna | General Commands Manual
+---
+title: Pacstall
+section: 8
+header: General Commands Manual
+footer: Pacstall 1.8.0 Apricot
+date: June 19, 2022
+---
 
-NAME
-====
-
+# NAME
 Pacstall - The AUR for Ubuntu
 
-SYNOPSIS
-========
+# SYNOPSIS
+**pacstall** [**-h** | **-P** **-K -V**] *argument* ...
 
-`pacstall [-h] [-P] [FLAG] OPTION`
+**pacstall** [**-P -K**] **-I** *package* ...
 
-DESCRIPTION
-===========
+**pacstall** [**-P -K**] **-Il** *package* ...
 
-Pacstall will attempt to become the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it, making it easier to install programs without scouring github repos and the likes
+**pacstall -S** *term*
 
-OPTIONS
-=======
+**pacstall** [**-P**] **-R** *package* ...
 
-`-h, --help`
+**pacstall -D** *package* ...
 
-: Show the help message and exit
+**pacstall -A** *repository*
 
-: Installs a package from repository
+**pacstall -U** [**username branch**]
 
-`-R, --remove`
+**pacstall -L**
 
-: Removes package from system
+**pacstall** [**-P -K**] **-Up**
 
-`-S, --search`
+**pacstall -Qi** *package*
 
-: Searches for package from repository. Other repositories can be added using the **-A** flag
+# DESCRIPTION
+Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it, making it easier to install programs without scouring github repositories and the likes.
 
-`-A, --add-repo`
+# OPTIONS
+**-h**, **\--help**
+: Show the help message and exit.
 
-: Add a repository to Pacstall
+**-I**, **\--install**
+: Installs a given package from a repository. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. For example, this will install the package **alacritty** from the repository <**https://github.com/user/reponame**>:
 
-`-U, --update`
+>> $ **pacstall -I** "**alacritty**@*user*/*reponame*"
 
-: Update pacstall. This does not update your packages
+**-R**, **\--remove**
+: Removes a given package from system. For example:
 
-`-Up, --upgrade`
+>> $ **pacstall -R** *neofetch*
 
-: Installs available upgrades of all packages currently installed
+**-S**, **\--search**
+: Searches for a given package from all avaiable repositories. A link to the the repository **pacstall** finds given packages from will be displayed with a clickable link on VTE terminals. Other repositories can be added using the **-A** flag.
 
-`-L, --list`
+>> $ **pacstall -S** *-git* # search for all git packages
 
-: Lists installed packages
+>> $ **pacstall -S** *-bin* # search for all binary packages
 
-`-V, --version`
+**-A**, **\--add-repo**
+: Add a given repository to **pacstall**. If a plain GitHub or GitLab link is given, **pacstall** will default to **master** as the default branch, whereas if the raw link is given, you can choose the branch. Local repositories are also supported, which can be useful for testing pacscripts without pushing remotely, having a portable repository on a USB stick, custom/private applications, etc. The following commands are valid ways to add a repository:
 
-: Lists Pacstall version. Supply a package name to display it's version
+>> $ **pacstall -A https://github.com**/*user*/*repo*
 
-`-D, --download`
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*
 
-: Download pacscript to current directory
+>> $ **pacstall -A https://raw.githubusercontent.com**/*user*/*repo*/*master*
 
-`-Qi, --query-info`
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*/-/raw/*master*
 
-: Display metadata of an intalled package
+>> $ **pacstall -A file:///home/user/local-repository**
 
-`-T, --tree`
+>> $ **pacstall -A /home/user/local-repository**
 
-: Display a directory tree of an installed package
+>> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist**
 
-`-P, --disable-prompts`
+**-U**, **\--update**
+: Updates **pacstall** and needed scripts. Arguments to this flag are as follows: The *first* flag is the *username*, while the *second* flag is the *branch*. The second argument is optional as long as the first argument is given, however both the first and second arguments are optional together. If no argument for the *branch* is given, it will default to **master**.
+When updating to a specific repository, the arguments used will be saved so that the next time the **-U** flag is used, if no arguments are given, **pacstall** will update through the same user and branch. If there is a typo in *username* or *branch*, **pacstall** will not update, and your current state will not be touched.
+The following are valid examples:
 
-: Add this flag alongside other commands do to disable prompts and accept all defaults
+>> $ **pacstall -U** *pacstall* *develop* # This will update pacstall from <https://github.com/pacstall/pacstall/tree/develop>
 
-EXAMPLES
-========
+>> $ **pacstall -U** # This will update pacstall from <https://github.com/pacstall/pacstall/tree/develop>, because the previous arguments were saved
 
-To install a package without user input, run
-  **pacstall -PI alacritty**
+>> $ **pacstall -U** *user* # This will update pacstall from <https://github.com/user/pacstall/tree/master>
 
-To install a package from a target repo, run
-  **pacstall -I "package@user/reponame"** or **pacstall -I "package/repourl"** for other git-like repos
+**-Up**, **\--upgrade**
+: Upgrade packages that have a newer version.
 
-To add another repo, run
-  **pacstall -A https://github.com/user/repo** or another git repo, or a non-git repo as long as the file structure follows Pacstall's standards
+**-L**, **\--list**
+: List installed packages.
 
-To update to a custom branch, run
-  **pacstall -U user branch**
+**-V**, **\--version**
+: Lists **pacstall** version and name. Supply a package name to display it's version. The following examples are valid:
 
-The branch argument is optional and will default to master. If you update to a custom branch, Pacstall will log those arguments, so when you update with no arguments, it will stay tracking your custom settings
+>> $ **pacstall -V** *neofetch*
 
-BUGS
-====
-If you find any bugs, please submit a bug request at <https://github.com/pacstall/pacstall/issues>
+>> $ **pacstall -V**
 
-AUTHORS
-=======
+**-D**, **\--download**
+: Download pacscript to current directory. You can specify an arbitrary repository like so:
+
+>> $ **pacstall -D neofetch@***user*/*reponame* # This downloads the neofetch pacscript from <https://github.com/user/reponame>
+
+**-Qi**, **\--query-info**
+: Display metadata of an installed package.
+
+**-T**, **\--tree**
+: Display a directory tree of a given package.
+
+**-P**, **\--disable-prompts**
+: Add this flag alongside other commands to disable prompts and accept all defaults. For example:
+
+>> $ **pacstall -PR** *neofetch*
+
+**-K**, **\--keep**
+: Add this flag alongside **-I** and **-Il** to keep the build of a package if the build process fails or succeeds.
+
+# ENVIRONMENT
+**DISABLE_PROMPTS**
+: Equivalent of the **-P** flag.
+
+# FILES
+**/usr/share/pacstall/repo/pacstallrepo.txt**
+: Repository database.
+
+**/usr/share/pacstall/repo/update**
+: Saved arguments used by the **-U** flag.
+
+**/usr/share/pacstall/scripts**
+: Assorted scripts used by **pacstall** to operate.
+
+# BUGS
+If you find any bugs in Pacstall itself, please submit a bug request at <**https://github.com/pacstall/pacstall/issues**>.
+
+If you find any bugs in a Pacscript, please submit a bug request at <**https://github.com/pacstall/pacstall-programs/issues**>.
+
+The main method Pacstall developers and users uses to communicate with each other is through Discord (<**https://discord.gg/yzrjXJV6K8**>), but we provide a Matrix instance as well (<**https://matrix.to/#/#pacstall:matrix.org**>).
+
+# AUTHORS
 The Pacstall team (pacstall@pm.me)
+
+- Henryws
+
+- wizard-28
+
+- D-Brox
+
+- saenai255
+
+- NarutoXY
 ```
 
 Run
