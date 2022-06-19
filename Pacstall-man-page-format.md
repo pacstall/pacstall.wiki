@@ -72,7 +72,7 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A https://raw.githubusercontent.com**/*user*/*repo*/*master*
 
->> $ **pacstall -A https://gitlab.com**/*user*/*repo*/-/raw/*master*
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master*
 
 >> $ **pacstall -A file:///home/user/local-repository**
 
