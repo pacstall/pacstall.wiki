@@ -1,5 +1,5 @@
 ## What are the differences between Pacstall and Makedeb?
-Pacstall and https://github.com/makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and Makedeb divert are in method of distribution, and package installation.
+Pacstall and makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and makedeb divert are in method of distribution, and package installation.
 
 #### Method of distribution
 Makedeb uses a [centralized service](https://mpr.hunterwittenborn.com) while Pacstall can be used without a centralized service, but defaults to [our main repository](https://github.com/pacstall/pacstall-programs).
@@ -26,7 +26,7 @@ Next are Snaps.
 They have many problems:
 1. They create `~/snap`, which is a pain and doesn't follow the XDG user specifications.
 2. They create mount points for every snap application, which slows down startup time of your computer.
-3. They are way slower than native applications when it comes to startup time.
+3. They are way slower than native applications when it comes to startup time, due to the [compression](https://snapcraft.io/blog/why-lzo-was-chosen-as-the-new-compression-method) that every snap uses, in order to minimize the software size as much as possible.
 4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so.
 5. They do not integrate well with your theming and look foreign in your desktop environment.
 6. They are notoriously difficult to uninstall, especially the snap daemon.
