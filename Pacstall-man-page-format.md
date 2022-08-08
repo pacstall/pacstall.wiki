@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 1.8.0 Apricot
-date: June 19, 2022
+footer: Pacstall 2.0.1 Mellow
+date: July 10, 2022
 ---
 
 # NAME
