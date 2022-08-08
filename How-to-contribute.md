@@ -5,6 +5,9 @@ Hello! Thanks for checking this out! There are many ways to contribute to Pacsta
 ### Typo's
 * Yup, we all make mistakes, and better yet, typo's are the easiest way to contribute to a project! [Simply create a fork](https://github.com/pacstall/pacstall/fork), edit the offending line(s), then send it back to us!
 
+### Features
+* If you have a great idea that you want in Pacstall, you can create a fork, make your idea, then create a PR.
+
 ### Refactoring
 * If a part of our code is not up to par with formatting or general issues, you can fix it, and make a pull request.
 
