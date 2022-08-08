@@ -1,3 +1,9 @@
+## Does Pacstall work on Debian based distros?
+Pacstall is intended for use on Ubuntu based distributions, however most packages in our repository work on Debian. A couple Pacscripts may not work as they might have outdated dependencies or a dependency name change, but for the most part, Pacstall does work fine on Debian.
+
+### Does Pacstall work on non-systemd distros, such as Devuan?
+Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system.
+
 ## What are the differences between Pacstall and Makedeb?
 Pacstall and makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and makedeb divert are in method of distribution, and package installation.
 
