@@ -99,7 +99,7 @@ It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.ap
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.). Do not mention the name of the program in the description.
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.). Do not mention the name of the program in the description. Do not end with a period.
 
 #### `maintainer`
 
@@ -192,7 +192,7 @@ You can test it by cd'ing into the directory holding `$name`.pacscript and runni
 
 ### Other
 
-Pacscripts should be feature complete with their respective PKGBUILDS if available.
+Pacscripts should ideally be feature complete with their respective PKGBUILDS if available.
 
 Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
 
