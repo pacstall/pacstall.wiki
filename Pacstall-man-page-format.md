@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 2.0.1 Mellow
-date: July 10, 2022
+footer: Pacstall 3.0.0 Cobalt
+date: September 03, 2022
 ---
 
 # NAME
@@ -122,6 +122,9 @@ The following are valid examples:
 
 **-K**, **\--keep**
 : Add this flag alongside **-I**, **-Il** and **-Up** to keep the build of a package if the build process fails or succeeds.
+
+**-N**, **\--no-install**
+: Add this flag alongside **-I**, **-Il** and **-Up** to just build the deb, and not install.
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
