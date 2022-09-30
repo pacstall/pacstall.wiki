@@ -112,9 +112,6 @@ The following are valid examples:
 **-Qi**, **\--query-info**
 : Display metadata of an installed package.
 
-**-T**, **\--tree**
-: Display a directory tree of a given package.
-
 **-P**, **\--disable-prompts**
 : Add this flag alongside other commands to disable prompts and accept all defaults. For example:
 
