@@ -4,7 +4,7 @@ title: Pacstall
 section: 8
 header: General Commands Manual
 footer: Pacstall 3.0.0 Cobalt
-date: September 03, 2022
+date: October 01, 2022
 ---
 
 # NAME
@@ -32,6 +32,8 @@ Pacstall - The AUR for Ubuntu
 **pacstall** [**-P -K**] **-Up**
 
 **pacstall -Qi** *package*
+
+**pacstall -T** *package*
 
 # DESCRIPTION
 Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it, making it easier to install programs without scouring github repositories and the likes.
@@ -97,6 +99,9 @@ The following are valid examples:
 **-L**, **\--list**
 : List installed packages.
 
+**-T**, **\--tree**
+: Display a tree graph of a package.
+
 **-V**, **\--version**
 : Lists **pacstall** version and name. Supply a package name to display it's version. The following examples are valid:
 
@@ -126,6 +131,9 @@ The following are valid examples:
 # ENVIRONMENT
 **DISABLE_PROMPTS**
 : Equivalent of the **-P** flag.
+
+**PACSTALL_EDITOR**
+: Sets the editor used by pacstall.
 
 # FILES
 **/usr/share/pacstall/repo/pacstallrepo.txt**
