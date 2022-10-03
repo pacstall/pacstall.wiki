@@ -67,7 +67,7 @@ pkgdir="/usr/src/pacstall/$name" # Will be turned into a Deb at the end of insta
 
 #### `name`
 
-It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall puts files to symlink to the system) and `/var/log/pacstall_installed/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
+It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall stages files to be turned into a Deb later) and `/var/log/pacstall/metadata/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
 - Keep it lowercase
 - Pacscripts that install from a `deb` file should be called `pkgname-deb`
 - Pacscripts that install from a git repository should be called `pkgname-git`
