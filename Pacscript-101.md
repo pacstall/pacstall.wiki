@@ -41,10 +41,10 @@ build() {
 install() {
           # It is recommended for paths to be condensed with
           # variables and to be wrapped by double quotes
-          sudo make install DESTDIR="${STOWDIR}/${name}"
+          sudo make install DESTDIR="${pkgdir}"
           
           # If the package comes already compiled, use 'install'
-          sudo install -Dm755 $name -t  "${STOWDIR}/${name}/usr/bin"
+          sudo install -Dm755 $name -t  "${pkgdir}/usr/bin"
 }
 
 postinst() {
