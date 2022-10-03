@@ -114,7 +114,7 @@ They are the packages needed to compile the package. They must be Ubuntu apt pac
 
 #### `pacdeps`
 
-It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [soundux](https://github.com/pacstall/pacstall-programs/blob/master/packages/soundux/soundux.pacscript)).  
+It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [soundux](https://github.com/pacstall/pacstall-programs/blob/master/packages/soundux/soundux.pacscript)). The keys in the `pacdeps` array must be valid package names in the the [main repository](https://github.com/pacstall/pacstall-programs).
 
 #### `ppa`
 
