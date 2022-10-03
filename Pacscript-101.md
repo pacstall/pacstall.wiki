@@ -61,7 +61,8 @@ removescript() {
 LOGDIR="/var/log/pacstall/metadata" # Package log file directory
 SRCDIR="/tmp/pacstall" # Package installation temporary directory, automatically cleared at the end of install
 STGDIR="/usr/share/pacstall" # Pacstall scripts directory
-STOWDIR="/usr/src/pacstall" # Package install directory, symlinked at the end of install
+STOWDIR="/usr/src/pacstall" # Staging area for Pacscripts. Do not use unless combined with `$name`: `$STOWDIR/$name`, but at that point you should use `$pkgdir`
+pkgdir="/usr/src/pacstall/$name" # Will be turned into a Deb at the end of install
 ```
 
 #### `name`
