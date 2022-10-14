@@ -15,8 +15,6 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall** [**-P -K -B**] **-I** *package* ...
 
-**pacstall** [**-P -K -B**] **-Il** *package* ...
-
 **pacstall -S** *term*
 
 **pacstall** [**-P**] **-R** *package* ...
@@ -43,11 +41,13 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 : Show the help message and exit.
 
 **-I**, **\--install**
-: Installs a given package from a repository. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. If multiple repositories are enabled, **pacstall** will default to **pacstall/pacstall-programs**, but you can still choose to install from another repository. The following are valid examples of the **-I** flag:
+: Installs a given package from a repository, or a pacscript. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. If multiple repositories are enabled, **pacstall** will default to **pacstall/pacstall-programs**, but you can still choose to install from another repository. You can also specify a local pacscript by including the '.pacscript' suffix. The following are valid examples of the **-I** flag:
 
 >> $ **pacstall -I neofetch** # Install **neofetch**
 
 >> $ **pacstall -I** "**alacritty**@*user*/*reponame*" # Install **alacritty** from <**https://github.com/user/reponame**>
+
+>> $ **pacstall -I neofetch.pacscript** # Install **neofetch** from local pacscript
 
 **-R**, **\--remove**
 : Removes a given package from system. For example:
