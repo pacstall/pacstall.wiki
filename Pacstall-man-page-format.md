@@ -13,9 +13,9 @@ Pacstall - The AUR for Ubuntu
 # SYNOPSIS
 **pacstall -V** [*package*]
 
-**pacstall** [**-P -K -N**] **-I** *package* ...
+**pacstall** [**-P -K -B**] **-I** *package* ...
 
-**pacstall** [**-P -K -N**] **-Il** *package* ...
+**pacstall** [**-P -K -B**] **-Il** *package* ...
 
 **pacstall -S** *term*
 
@@ -125,7 +125,7 @@ The following are valid examples:
 **-K**, **\--keep**
 : Add this flag alongside **-I**, **-Il** and **-Up** to keep the build of a package if the build process fails or succeeds.
 
-**-N**, **\--no-install**
+**-B**, **\--build-only**
 : Add this flag alongside **-I**, **-Il** and **-Up** to just build the deb, and not install.
 
 # ENVIRONMENT
