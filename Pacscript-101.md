@@ -201,7 +201,7 @@ If you need (for some reason) to download files that aren't part of the package 
 
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
-Also, please use 4 spaces as a tab.
+As for styling, please use 4 spaces as a tab.
 
 ### Updating the packagelist
 
