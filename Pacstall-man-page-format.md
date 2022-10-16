@@ -123,10 +123,10 @@ The following are valid examples:
 >> $ **pacstall -PR** *neofetch*
 
 **-K**, **\--keep**
-: Add this flag alongside **-I**, **-Il** and **-Up** to keep the build of a package if the build process fails or succeeds.
+: Add this flag alongside **-I** and **-Up** to keep the build of a package if the build process fails or succeeds.
 
 **-B**, **\--build-only**
-: Add this flag alongside **-I**, **-Il** and **-Up** to just build the deb, and not install.
+: Add this flag alongside **-I** and **-Up** to just build the deb, and not install.
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
