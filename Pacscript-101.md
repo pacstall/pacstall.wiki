@@ -237,3 +237,6 @@ Use an automated tool like [Pacup](https://github.com/pacstall/pacup).
 OR
 
 Make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
+
+#### Other
+If you join our discord, you can get the shiny `Pacscript Maintainer` role.
