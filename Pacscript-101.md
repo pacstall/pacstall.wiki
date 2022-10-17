@@ -20,6 +20,7 @@ ppa=("graphics-drivers/ppa"
 maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
+provides=('baz' 'bar')
 
 pkgver() {
           # Retrieve the new package version here.
@@ -153,6 +154,9 @@ It's the output of running `sha256sum 1.0.zip` (from the example above). You jus
 #### `patch`
 
 It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory `kvantum/build`, Pacstall will make a directory like this: `kvantum/PACSTALL_patchesdir`). You can run the patches in the `prepare`function. Pacstall does not automatically patch files.
+
+#### `provides`
+This is an array that will make the Deb provide multiple packages. For instance the package [Elvis](https://en.wikipedia.org/wiki/Elvis_(text_editor)), which is an enhanced Vi, provides `vi`, which means that if some other package depends on `vi` and Elvis is installed, that packages dependency on `vi` will be satisfied.
 
 #### `prepare`
 
