@@ -217,7 +217,7 @@ ls -1 packages > packagelist
 ## Opening a PR
 
 ### How to create a valid PR
-When you complete your script, fork this repo and add your script to `packages/$name/$name.pacscript`. Open a PR here and make the title: "add: \`$name\`" with the label `Package Add`. We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) to bring uniformity to our commit messages, so please use this as well. Please do one PR per package to make sure the auto checker can test if the pacscript works. Use this template for your PR's body:
+When you complete your script, fork this repo and add your script to `packages/$name/$name.pacscript`. Open a PR here and make the title: "add: \`$name\`" with the label `Package Add`. When updating a package, use the following commit: “upd($name): \`old-version\` -> \`new-version\`”. We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) to bring uniformity to our commit messages, so please use this as well. Please do one PR per package to make sure the auto checker can test if the pacscript works. Use this template for your PR's body:
 ```markdown
 ## Progress 
 
