@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.0.1 Zaffre
-date: October 23, 2022
+footer: Pacstall 3.0.2 Picotee
+date: October 27, 2022
 ---
 
 # NAME
