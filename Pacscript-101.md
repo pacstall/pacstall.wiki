@@ -51,6 +51,11 @@ install() {
 postinst() {
     echo "Do post-install stuff here"
 }
+
+removescript() {
+    # remove directories that are not removed during removal
+    rm -rf somedir
+}
 ```
 ### Built-in variables
 ```bash
