@@ -16,45 +16,40 @@ hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 optdepends=("bar: not foo"
             "alacritty: a blazing fast terminal")
 ppa=("graphics-drivers/ppa"
-"webupd8team/y-ppa-manager")
+    "webupd8team/y-ppa-manager")
 maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
 
 pkgver() {
-          # Retrieve the new package version here.
-          # Should be used for -git packages and
-          # packages that supply the hash of the
-          # newer version.
-          # Usually `git ls-remote "${url}" master | cut -f1 | cut -c1-8` works
+    # Retrieve the new package version here.
+    # Should be used for -git packages and
+    # packages that supply the hash of the
+    # newer version.
+    # Usually `git ls-remote "${url}" master | cut -f1 | cut -c1-8` works
 }
 
 prepare() {
-          ./autogen.sh
+    ./autogen.sh
 }
 
 build() {
-        ./configure
-        make -j"$(nproc)"
+    ./configure
+     make -j"$(nproc)"
 }
 
 install() {
-          # It is recommended for paths to be condensed with
-          # variables and to be wrapped by double quotes
-          sudo make install DESTDIR="${pkgdir}"
-          
-          # If the package comes already compiled, use 'install'
-          sudo install -Dm755 $name -t  "${pkgdir}/usr/bin"
+    # It is recommended for paths to be condensed with
+    # variables and to be wrapped by double quotes
+    sudo make install DESTDIR="${pkgdir}"
+
+    # If the package comes already compiled, use 'install'
+    sudo install -Dm755 $name -t  "${pkgdir}/usr/bin"
 }
 
 postinst() {
-          echo "Do post-install stuff here"
-}
-
-removescript() {
-          # remove directories that are not removed during removal
-          rm -rf somedir
+    echo "Do post-install stuff here"
 }
 ```
 ### Built-in variables
