@@ -145,7 +145,7 @@ breaks="foo-git foo-bin foo-app foo-deb"
 
 #### `gives` 
 
-The name of the apt dependency which this package provides for. Often used in tandem with `replace`.
+The name of the apt dependency which this package provides for. Often used in tandem with `replace`. Generally this is what `name` is, minus the suffix. For instance if `name=“foo-bin”`, `gives` would be `gives=“foo”`.
 
 #### `hash`
 
@@ -168,7 +168,7 @@ The `build` function is what compiles the package. Use multicore as much as poss
 
 #### `install`
 
-The `install` function is what installs the package. The most important thing is to install to `$STOWDIR/$name`. An example with make would be `sudo make install DESTDIR="${STOWDIR}/${name}"`.
+The `install` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`.
 
 #### `postinst` 
 
@@ -193,15 +193,15 @@ Example of script placement:
 
 ### Remember to wrap everything in double quotes
 
-You can test it by cd'ing into the directory holding `$name`.pacscript and running `pacstall -Il $name`. If it works, good! If not, Pacstall should tell you what went wrong.
+You can test it by cd'ing into the directory holding `$name.pacscript` and running `pacstall -I $name.pacscript`. If it works, good! If not, Pacstall should tell you what went wrong.
 
 ### Other
 
-Pacscripts should ideally be feature complete with their respective PKGBUILDS if available.
+Pacscripts should ideally be feature complete with their respective PKGBUILDs if available.
 
 Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
 
-If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name`.pacscript, and using `wget -q <file>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
+If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name.pacscript`, and using `wget -q <file>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
 
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
@@ -209,7 +209,7 @@ As for styling, please use 4 spaces as a tab.
 
 ### Updating the packagelist
 
-Before submitting a PR please update the `packagelist` inside the root of this repository. Add your package name in alphabetic order into the file. A useful command to automate this is
+Before submitting a PR please update the `packagelist` inside the root of this repository. Add your package name in alphabetic order into the file. A useful command to automate this is:
 ```bash
 ls -1 packages > packagelist
 ```
@@ -247,4 +247,4 @@ OR
 Make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
 
 #### Other
-If you join our discord, you can get the shiny `Pacscript Maintainer` role.
+If you join our discord, you can get the shiny `Pacscript Maintainer` role 🤩.
