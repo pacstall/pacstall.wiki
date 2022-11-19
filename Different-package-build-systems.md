@@ -4,7 +4,7 @@ As you are making Pacscripts with certain build systems, such as Cargo, CMake, M
 
 #### Cargo
 There are a couple practices that should be used when using Cargo, such as:
-* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag. This is used in order to make sure that you are following how upstream builds their package exactly.
+* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag. This is used in order to make sure that you are using precise dependency versions specifications chosen by upstream.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Using the `-j"$(nproc)"` flag, which will tell Cargo to build the package with as many cores as possible.
 
