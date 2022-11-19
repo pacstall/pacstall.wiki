@@ -1,6 +1,6 @@
 ### Introduction
 
-As you are making Pacscripts with certain build systems, such as Cargo, Meson, Poetry, Shell, etc, you should know of some best practices in order to get the most out of your scripts.
+As you are making Pacscripts with certain build systems, such as Cargo, CMake, Make, Meson, Poetry, Shell, etc, you should know of some best practices in order to get the most out of your scripts.
 
 #### Cargo
 There are a couple practices that should be used when using Cargo, such as:
