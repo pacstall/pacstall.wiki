@@ -1,0 +1,14 @@
+### Introduction
+
+As you are making Pacscripts for certain types of packages, such as a rust program, python, C, etc, you should know of some best practices in order to get the most out of your scripts.
+
+#### Rust
+There are a couple practices that should be used when making a Rust Pacscript, such as:
+* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag.
+* Using the `--release` flag, in order to build the fastest and smallest binary.
+* Using the `-j"$(nproc)"` flag, which will tell Cargo to build the package with as many cores as possible.
+
+All together, your command to build the package should be this:
+```bash
+cargo build -j"$(nproc)" --release --locked
+```
