@@ -168,7 +168,10 @@ The `build` function is what compiles the package. Use multicore as much as poss
 
 #### `install`
 
-The `install` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`.
+The `install` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`. If a package does not have an automated method to install such as `make`, you should instead use the `install` command. An example to install a binary could look like this:
+```bash
+sudo install -Dm755 path/to/binary -t "${pkgdir}/usr/bin"
+```
 
 #### `postinst` 
 
