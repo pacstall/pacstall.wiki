@@ -15,13 +15,14 @@ cargo build -j"$(nproc)" --release --locked
 
 #### Meson
 * Set the package prefix to `/usr` using `--prefix=/usr`.
+* Set the buildtype to `release`, using `--buildtype=release`.
 * Install using `DESTDIR`.
 
 All together, your Pacscript should look similar to this:
 ```bash
 prepare() {
     # Use `build` as the build directory
-    meson build --prefix=/usr
+    meson build --buildtype=release --prefix=/usr
 }
 
 build() {
@@ -30,5 +31,21 @@ build() {
 
 install() {
     sudo DESTDIR="${pkgdir}" ninja -C build install
+}
+```
+
+#### Make
+Generally, `make` follows a cycle that is very easy to follow. Check with upstream first if they use anything else before running `make`, but if they don't have that, generally you run:
+* `make -j"$(nproc)"` to build the package with all cores.
+* `sudo make DESTDIR="${pkgdir}" install` to install the package to the staging area for package creation.
+
+All together your Pacscript might look like this:
+```bash
+build() {
+    make -j"$(nproc)"
+}
+
+install() {
+    sudo make DESTDIR="${pkgdir}" install
 }
 ```
