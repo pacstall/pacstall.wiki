@@ -250,4 +250,7 @@ OR
 Make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
 
 #### Other
+
+We have another page [here](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems) about best practices for certain build tools.
+
 If you join our discord, you can get the shiny `Pacscript Maintainer` role 🤩.
