@@ -14,3 +14,21 @@ cargo build -j"$(nproc)" --release --locked
 ```
 
 #### Meson
+* Set the package prefix to `/usr` using `--prefix=/usr`.
+* Install using `DESTDIR`.
+
+All together, your Pacscript should look similar to this:
+```bash
+prepare() {
+    # Use `build` as the build directory
+    meson build --prefix=/usr
+}
+
+build() {
+    ninja -C build -j"$(nproc)"
+}
+
+install() {
+    sudo DESTDIR="${pkgdir}" ninja -C build install
+}
+```
