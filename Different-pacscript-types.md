@@ -4,7 +4,7 @@ As you are making Pacscripts for certain types of packages, such as a rust progr
 
 #### Rust
 There are a couple practices that should be used when making a Rust Pacscript, such as:
-* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag.
+* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag. This is used in order to make sure that you are following how upstream builds their package exactly.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Using the `-j"$(nproc)"` flag, which will tell Cargo to build the package with as many cores as possible.
 
