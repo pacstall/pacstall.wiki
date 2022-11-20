@@ -12,7 +12,7 @@ Want to know how to use pacstall? Your answers are contained here.
 ***
 
 
-### Crash course
+### Common flags crash course
 * To install a package, run `pacstall -I pkg`
 * To search for a package, run `pacstall -S pkg`
 * To remove a package, run `pacstall -R pkg`
