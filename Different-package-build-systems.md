@@ -10,7 +10,7 @@ There are a couple practices that should be used when using Cargo, such as:
 
 All together, your command to build the package should be this:
 ```bash
-cargo build -j"$(nproc)" --release --locked
+cargo build --release --locked
 ```
 
 #### Meson
