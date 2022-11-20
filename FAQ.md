@@ -5,7 +5,7 @@ Pacstall is intended for use on Ubuntu based distributions, however most of the 
 Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system or manually run the program after.
 
 ## What are the differences between Pacstall and Makedeb?
-Pacstall and makedeb attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and makedeb divert are in method of distribution.
+First of all, Pacstall is a package manager, while Makedeb is a build tool, so Pacstall has more features out of the box. However, Pacstall and makedeb both attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and makedeb divert are in method of distribution.
 
 #### Method of distribution
 Makedeb uses a centralized service and generally cannot feasibly be changed, while Pacstall can be used without a centralized service, but defaults to [our main repository](https://github.com/pacstall/pacstall-programs). A consequence of having a centralized, self-hosted repository like Makedeb has means that if the site goes down due to any reason, you will be unable to use it, which has happened many times in the past.
