@@ -4,15 +4,6 @@ Pacstall is intended for use on Ubuntu based distributions, however most of the 
 ### Does Pacstall work on non-systemd distros, such as Devuan?
 Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system or manually run the program after.
 
-## What are the differences between Pacstall and Makedeb?
-First of all, Pacstall is a package manager, while Makedeb is a build tool, so Pacstall has more features out of the box. However, Pacstall and makedeb both attempt to fix the same problem: The lack of up to date packages on Ubuntu/Debian. Where Pacstall and makedeb divert are in method of distribution and security
-
-#### Method of distribution
-Makedeb uses a centralized service and generally cannot feasibly be changed, while Pacstall can be used without a centralized service, but defaults to [our main repository](https://github.com/pacstall/pacstall-programs). A consequence of having a centralized, self-hosted repository like Makedeb has means that if the site goes down due to any reason, you will be unable to use it, which has happened many times in the past.
-
-#### Security
-Another issue with a centralized approach like the MPR is that in the [case of a data breach](https://www.makedeb.org/news/security-incident-on-the-mpr/), a malicious actor could steal people's passwords, hijack packages, etc. With Pacstall, the **only** people with direct write access to the main repository are developers, all of which have 2FA enabled. Even if someone were to hijack the pacstall repository, it would be easily viewable by others on GitHub, as opposed to the MPR where every package has it's own git repository not visibly showing commits unless explicitly viewed.
-
 ## Why can't you just contribute to Ubuntu instead of making another type of packaging system?
 We've heard it a lot: Just use the official repos; why do you have to make [another standard](https://www.reddit.com/r/linux/comments/o1zys7/comment/h24p5eh/?utm_source=share&utm_medium=web2x&context=3); or even: [just use PPAs](https://www.reddit.com/r/linux/comments/o1zys7/comment/h2dr91a/?utm_source=share&utm_medium=web2x&context=3)! We believe that all these alternative methods are very lacking at the moment. The official repos don't always have your favorite software, and even if they do, it's usually not up to date. And PPAs are so atrocious, it's hard to believe they lasted so long. From Ubuntu's own [website](https://ubuntu.com/blog/snaps-how-we-got-here):
 > In short, PPAs were never designed or envisaged to be a primary distribution method for software to Ubuntu and derivatives
