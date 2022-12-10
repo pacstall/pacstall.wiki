@@ -219,6 +219,8 @@ ls -1 packages > packagelist
 
 ## Opening a PR
 
+Before you do anything, please make sure you have all the [proper tooling](https://github.com/pacstall/pacstall-programs#how-to-setup-the-environment-for-pacscript-development), and you have read our [contributing guidelines](https://github.com/pacstall/pacstall-programs/blob/master/CONTRIBUTING.md).
+
 ### How to create a valid PR
 When you complete your script, fork this repo and add your script to `packages/$name/$name.pacscript`.
 
