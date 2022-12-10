@@ -251,6 +251,14 @@ Make sure you are on the latest commit (fetch upstream) and change the `version`
 
 #### Other
 
+You **must** use Git (not GitHub) to manage your branch. This is due to the pre-commit hooks required when creating Pacscripts.
+
 We have another page [here](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems) about best practices for certain build tools.
 
 If you join our discord, you can get the shiny `Pacscript Maintainer` role 🤩.
+
+#### Common PR etiquette
+
+Please **do not** click the *Update branch* button every time your branch is out of date. This will cause unnecessary spam to our Discord, will waste the CIs time, and clutter the squash commit.
+
+Please test your package locally on as many systems as you reasonably can before creating a PR. We are **not** your package testers, nor should you expect us to be. We may help you along the way, but do not ask us to test. That is your job.
