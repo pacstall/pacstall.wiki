@@ -62,8 +62,8 @@ removescript() {
 LOGDIR="/var/log/pacstall/metadata" # Package log file directory
 SRCDIR="/tmp/pacstall" # Package installation temporary directory, automatically cleared at the end of install
 STGDIR="/usr/share/pacstall" # Pacstall scripts directory
-STOWDIR="/usr/src/pacstall" # Staging area for Pacscripts. Do not use unless combined with `$name`: `$STOWDIR/$name`, but at that point you should use `$pkgdir`
-pkgdir="/usr/src/pacstall/$name" # Will be turned into a Deb at the end of install
+STOWDIR="/usr/src/pacstall" # General staging directory.
+pkgdir="/usr/src/pacstall/$name" # Staging area for your Pacscript.
 ```
 
 #### `name`
@@ -97,11 +97,11 @@ It's a function that retrieves the new version of the package for autoupdates. `
 
 #### `url`
 
-It's the url of the package. It can it can end in `.tar.xz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller file format.
+It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller file format.
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool written in bash 3.2+`.). Do not mention the name of the program in the description, along with any features the program provides. Do not end with a period.
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. Do not end with a period.
 
 #### `maintainer`
 
