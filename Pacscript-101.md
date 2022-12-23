@@ -5,6 +5,7 @@ name="foo"
 pkgname="foo"
 repology=("project: bar")
 version="1.0"
+epoch="1"
 url="https://github.com/Henryws/foo/archive/refs/tags/${version}.zip"
 build_depends="vim gcc"
 depends="neofetch plasma"
@@ -21,6 +22,7 @@ maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
+incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
 
 pkgver() {
     # Retrieve the new package version here.
@@ -91,6 +93,10 @@ It's recommended to use as an auxiliary variable, in case the package name ends 
 
 It's the version number (obviously). It should ideally (but not required) be using [SemVer](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `pacstall -Up`.
 
+#### `epoch`
+
+It's a variable used to forcibly downgrade a package. If it is included, the version will end up looking like this: `$epoch:$version`. If you do not need it, leave it out.
+
 #### `pkgver`
 
 It's a function that retrieves the new version of the package for autoupdates. `pkgver` should only be used for git packages. The hash should be 8 characters long.
@@ -157,6 +163,10 @@ It's an array that contains urls to patches you may need. Pacstall will download
 
 #### `provides`
 This is an array that will make the Deb provide multiple packages. For instance the package [Elvis](https://en.wikipedia.org/wiki/Elvis_(text_editor)), which is an enhanced Vi, provides `vi`, which means that if some other package depends on `vi` and Elvis is installed, that packages dependency on `vi` will be satisfied.
+
+#### `incompatible`
+
+This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (*) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Using a glob for both sides (*:*) is invalid.
 
 #### `prepare`
 
