@@ -166,7 +166,7 @@ This is an array that will make the Deb provide multiple packages. For instance 
 
 #### `incompatible`
 
-This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (*) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Using a glob for both sides (*:*) is invalid.
+This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (`*`) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Using a glob for both sides (`*:*`) is invalid.
 
 #### `prepare`
 
