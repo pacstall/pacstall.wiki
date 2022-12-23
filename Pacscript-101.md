@@ -12,7 +12,7 @@ depends="neofetch plasma"
 breaks="libfoo-git libfoo-bin libfoo-app"
 replace="alacritty"
 gives="libfoo"
-description="foo is the ultimate program capable of foo and bar!"
+description="Ultimate program capable of foo and bar!"
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 optdepends=("bar: not foo"
             "alacritty: a blazing fast terminal")
