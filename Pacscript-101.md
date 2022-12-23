@@ -1,5 +1,5 @@
 ## Creating a pacscript
-### This is an example of pacscript
+### This is an example of pacscript with every key shown
 ```bash
 name="foo"
 pkgname="foo"
