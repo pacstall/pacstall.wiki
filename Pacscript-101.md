@@ -210,6 +210,8 @@ You can test it by cd'ing into the directory holding `$name.pacscript` and runni
 
 ### Other
 
+You must not use features that are not in the master branch (latest release of Pacstall).
+
 Pacscripts should ideally be feature complete with their respective PKGBUILDs if available.
 
 Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
