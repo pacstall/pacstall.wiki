@@ -78,6 +78,10 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 - Pacscripts that install the binary of the package should be called `pkgname-bin`
 - If a Pacscript does not fall under any of the categories above, use `pkgname`
 
+##### Important
+
+The package suffix (`-deb`, `-git`, etc) must match the filename. If `name="foo-deb"`, you must name the `file foo-deb.pacscript`.
+
 #### `repology`
 
 This is what [Pacup](https://github.com/pacstall/pacup) uses to get the latest version of your packaged program for updating the pacscript.
