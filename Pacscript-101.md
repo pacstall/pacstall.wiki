@@ -80,7 +80,7 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 
 ##### Important
 
-The package suffix (`-deb`, `-git`, etc) must match the filename. If `name="foo-deb"`, you must name the `file foo-deb.pacscript`.
+The package suffix (`-deb`, `-git`, etc) must match the filename. If `name="foo-deb"`, you must name the file `foo-deb.pacscript`.
 
 #### `repology`
 
