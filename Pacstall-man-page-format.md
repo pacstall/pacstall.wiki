@@ -131,6 +131,7 @@ The following are valid examples:
 # ENVIRONMENT
 **DISABLE_PROMPTS**
 : Equivalent of the **-P** flag.
+
 **PACSTALL_SUPPRESS_SOLUTIONS**
 : Set this to remove suggestions given by Pacstall to fix problems.
 
