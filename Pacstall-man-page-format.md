@@ -135,6 +135,9 @@ The following are valid examples:
 **PACSTALL_SUPPRESS_SOLUTIONS**
 : Set this to remove suggestions given by Pacstall to fix problems.
 
+**PACSTALL_BUILD_CORES**
+: Set this to an integer to override the `nproc` command in any Pacscript.
+
 **PACSTALL_EDITOR**
 : Sets the editor used by pacstall.
 
