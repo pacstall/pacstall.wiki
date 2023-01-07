@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.1.1 Coconut
-date: December 27, 2022
+footer: Pacstall 3.3.0 Jade
+date: January 6, 2023
 ---
 
 # NAME
