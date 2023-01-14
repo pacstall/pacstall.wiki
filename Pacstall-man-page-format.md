@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.3.0 Jade
-date: January 6, 2023
+footer: Pacstall 3.3.0 Iris
+date: January 14, 2023
 ---
 
 # NAME
