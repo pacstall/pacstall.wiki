@@ -214,6 +214,10 @@ You can test it by cd'ing into the directory holding `$name.pacscript` and runni
 
 ### Other
 
+You can use the function [ask](https://github.com/pacstall/pacstall-programs/blob/35a956766dba8f325b24f801d80ac9733efcba70/packages/librewolf-app/librewolf-app.pacscript#L42-L44) to get user input.
+
+Try not to use the `fancy_message` function.
+
 You must not use features that are not in the master branch (latest release of Pacstall).
 
 Pacscripts should ideally be feature complete with their respective PKGBUILDs if available.
