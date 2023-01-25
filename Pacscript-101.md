@@ -218,6 +218,8 @@ You can use the function [ask](https://github.com/pacstall/pacstall-programs/blo
 
 Try not to use the `fancy_message` function.
 
+If you *must* modify the user's home directory in `postinst` or `removescript`, use the `$homedir` variable as a substitute for `$HOME` or `~`.
+
 You must not use features that are not in the master branch (latest release of Pacstall).
 
 Pacscripts should ideally be feature complete with their respective PKGBUILDs if available.
