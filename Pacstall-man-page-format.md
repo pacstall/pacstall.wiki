@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.4.0 Hibiscus
-date: January 25, 2023
+footer: Pacstall 3.5.0 Cardinal
+date: February 19, 2023
 ---
 
 # NAME
@@ -142,7 +142,7 @@ The following are valid examples:
 : Sets the editor used by pacstall.
 
 **PACSTALL_DOWNLOADER**
-: Sets the downloading tool used. Can be set to `axel`, `wget`, or `curl`.
+: Sets the downloading tool used. Can be set to `axel`, `wget`, `quiet-wget`, or `curl`.
 
 # FILES
 **/usr/share/pacstall/repo/pacstallrepo.txt**
