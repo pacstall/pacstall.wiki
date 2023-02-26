@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.5.0 Cardinal
-date: February 19, 2023
+footer: Pacstall 3.6.0 Arctic
+date: February 26, 2023
 ---
 
 # NAME
