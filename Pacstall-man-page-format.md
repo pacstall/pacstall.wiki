@@ -3,7 +3,7 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.6.0 Arctic
+footer: Pacstall 3.6.1 Permafrost
 date: February 26, 2023
 ---
 
