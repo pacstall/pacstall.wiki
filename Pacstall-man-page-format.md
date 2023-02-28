@@ -1,10 +1,9 @@
-```md
 ---
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.6.1 Permafrost
-date: February 26, 2023
+footer: Pacstall 3.7.0 Malachite
+date: February 27, 2023
 ---
 
 # NAME
@@ -144,6 +143,9 @@ The following are valid examples:
 **PACSTALL_DOWNLOADER**
 : Sets the downloading tool used. Can be set to `axel`, `wget`, `quiet-wget`, or `curl`.
 
+**NO_COLOR**
+: Turns off all colors.
+
 # FILES
 **/usr/share/pacstall/repo/pacstallrepo.txt**
 : Repository database.
@@ -173,10 +175,3 @@ The Pacstall team (pacstall@pm.me)
 - saenai255
 
 - NarutoXY
-```
-
-Run
-```bash
-pandoc --standalone --to man pacstall.md -o pacstall.8 && gzip -9n pacstall.8 && rm pacstall.md
-```
-to create the man page and then gzip it
