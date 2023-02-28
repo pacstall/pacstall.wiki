@@ -235,7 +235,7 @@ If you need (for some reason) to download files that aren't part of the package 
 
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
-As for styling, please use 4 spaces as a tab.
+As for styling, please use 2 spaces as a tab.
 
 ### Updating the packagelist
 
@@ -282,7 +282,7 @@ Make sure you are on the latest commit (fetch upstream) and change the `version`
 
 You **must** use Git (not GitHub) to manage your branch. This is due to the pre-commit hooks required when creating Pacscripts.
 
-We have another page [here](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems) about best practices for certain build tools.
+We have another page [here](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems) about best practices for certain build tools and [here](https://github.com/pacstall/pacstall/wiki/Common-Pacscript-practices) for standard Pacscript practices.
 
 If you join our discord, you can get the shiny `Pacscript Maintainer` role 🤩.
 
