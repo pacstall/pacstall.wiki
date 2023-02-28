@@ -48,7 +48,7 @@ install() {
   sudo make install DESTDIR="${pkgdir}"
 
   # If the package comes already compiled, use 'install'
-  sudo install -Dm755 $name -t "${pkgdir}/usr/bin"
+  sudo install -Dm755 "${name}" -t "${pkgdir}/usr/bin"
 }
 
 postinst() {
