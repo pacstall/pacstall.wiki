@@ -4,7 +4,7 @@
 name="foo"
 pkgname="foo"
 repology=("project: bar")
-arch=('all' 'amd64' 'arm64')
+arch=('any' 'amd64' 'arm64')
 version="1.0"
 epoch="1"
 url="https://github.com/Henryws/foo/archive/refs/tags/${version}.zip"
@@ -92,7 +92,7 @@ If the `repology` variable isn't present in the pacscript, Pacup will refuse to 
 
 #### `arch`
 
-This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out or put `arch=('all')`. The variable `$CARCH` is now available and linked to the current running architecture.
+This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out or put `arch=('any')`. The variable `$CARCH` is now available and linked to the current running architecture.
 
 #### `pkgname`
 
