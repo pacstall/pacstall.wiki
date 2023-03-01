@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.7.0 Malachite
-date: February 27, 2023
+footer: Pacstall 3.7.1 Evergreen
+date: February 28, 2023
 ---
 
 # NAME
