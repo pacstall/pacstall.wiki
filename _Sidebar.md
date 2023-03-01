@@ -1,6 +1,7 @@
 # Pacstall Wiki
 
-#### [FAQ](https://github.com/pacstall/pacstall/wiki/FAQ)
+## [Home](https://github.com/pacstall/pacstall/wiki/)
+## [FAQ](https://github.com/pacstall/pacstall/wiki/FAQ)
 
 ### Pacscripts
 * [Pacscript 101](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
