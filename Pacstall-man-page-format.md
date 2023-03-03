@@ -89,6 +89,8 @@ The following are valid examples:
 
 >> $ **pacstall -U** *pacstall* *develop* # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>
 
+>> $ **pacstall -U** *pacstall*:*develop* # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>
+
 >> $ **pacstall -U** # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>, because the previous arguments were saved
 
 >> $ **pacstall -U** *user* # This will update pacstall from <**https://github.com/user/pacstall/tree/master**>
