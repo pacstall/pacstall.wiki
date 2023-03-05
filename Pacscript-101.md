@@ -79,8 +79,7 @@ It is what Pacstall records and is the most important. The contents of `name`, (
 - Pacscripts that install the binary of the package should be called `pkgname-bin`
 - If a Pacscript does not fall under any of the categories above, use `pkgname`
 
-##### Important
-
+##### Important ❗
 The package suffix (`-deb`, `-git`, etc) must match the filename. If `name="foo-deb"`, you must name the file `foo-deb.pacscript`.
 
 #### `repology`
@@ -231,7 +230,7 @@ Pacscripts should ideally be feature complete with their respective PKGBUILDs if
 
 Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
 
-If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name.pacscript`, and using `wget -q <file>` so there is no output. If you need to upload an image (for whatever reason), use [postimg.cc](https://postimg.cc).
+If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name.pacscript`, and using `wget -q <file>` so there is no output. If you need to upload an image, please upload that image to a personal GitHub repo.
 
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
