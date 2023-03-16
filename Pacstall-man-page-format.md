@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.8.0 Citrine
-date: March 6, 2023
+footer: Pacstall 3.8.1 Granola
+date: March 16, 2023
 ---
 
 # NAME
