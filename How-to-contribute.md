@@ -7,6 +7,7 @@ Hello! Thanks for checking this out! There are many ways to contribute to Pacsta
 
 ### Features
 * If you have a great idea that you want in Pacstall, you should first create an issue on GitHub, so that Pacstall developers can assess whether your idea is feasible and worth it to add. If a developer agrees with your idea, create a fork, make your idea, then create a PR.
+* You can also adopt an orphaned Pacscript.
 
 ### Refactoring
 * If a part of our code is not up to par with formatting or general issues, you can fix it, and make a pull request.
