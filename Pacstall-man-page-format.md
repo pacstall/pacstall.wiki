@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.8.1 Granola
-date: March 16, 2023
+footer: Pacstall 3.9.0 Denim
+date: March 21, 2023
 ---
 
 # NAME
@@ -84,7 +84,7 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 **-U**, **\--update**
 : Updates **pacstall** and needed scripts. Arguments to this flag are as follows: The *first* flag is the *username*, while the *second* flag is the *branch*. The second argument is optional as long as the first argument is given, however both the first and second arguments are optional together. If no argument for the *branch* is given, it will default to **master**.
-When updating to a specific repository, the arguments used will be saved so that the next time the **-U** flag is used, if no arguments are given, **pacstall** will update through the same user and branch. If there is a typo in *username* or *branch*, **pacstall** will not update, and your current state will not be touched.
+When updating to a specific repository, the arguments used will be saved so that the next time the **-U** flag is used, if no arguments are given, **pacstall** will update through the same user and branch. If there is a typo in *username* or *branch*, **pacstall** will not update, and your current state will not be touched. You may also replace the *username* and *branch* arguments with a *.*, which will update from a local Pacstall repository.
 The following are valid examples:
 
 >> $ **pacstall -U** *pacstall* *develop* # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>
@@ -94,6 +94,8 @@ The following are valid examples:
 >> $ **pacstall -U** # This will update pacstall from <**https://github.com/pacstall/pacstall/tree/develop**>, because the previous arguments were saved
 
 >> $ **pacstall -U** *user* # This will update pacstall from <**https://github.com/user/pacstall/tree/master**>
+
+>> $ **pacstall -U .** # This will update pacstall from a local Pacstall repository
 
 **-Up**, **\--upgrade**
 : Upgrade packages that have a newer version.
@@ -145,6 +147,9 @@ The following are valid examples:
 
 **PACSTALL_DOWNLOADER**
 : Sets the downloading tool used. Can be set to `axel`, `wget`, `quiet-wget`, or `curl`.
+
+**PACSTALL_PAYLOAD**
+: Sets the path to a pre-downloaded package archive.
 
 **NO_COLOR**
 : Turns off all colors.
