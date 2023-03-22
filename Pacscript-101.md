@@ -59,6 +59,10 @@ removescript() {
   # remove directories that are not removed during removal
   rm -rf somedir
 }
+
+preinst() {
+  echo "Do pre-unpacking stuff here"
+}
 ```
 ### Built-in variables
 ```bash
@@ -198,6 +202,9 @@ It's a series of commands that should be run after pkg is installed. If you don'
 #### `removescript`
 
 It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to clean up possible leftovers of the package. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done.
+
+#### `preinst`
+This function will be run before the Deb unpacks, **not** right after Pacstall sources the Pacscript.
 
 ### Pacscript name
 
