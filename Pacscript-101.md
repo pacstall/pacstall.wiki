@@ -16,9 +16,9 @@ gives="libfoo"
 description="Ultimate program capable of foo and bar!"
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 optdepends=("bar: not foo"
-  "alacritty: a blazing fast terminal")
+            "alacritty: a blazing fast terminal")
 ppa=("graphics-drivers/ppa"
-  "webupd8team/y-ppa-manager")
+     "webupd8team/y-ppa-manager")
 maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
@@ -107,7 +107,7 @@ It's the version number (obviously). It should ideally (but not required) be usi
 
 #### `epoch`
 
-It's a variable used to forcibly downgrade a package. If it is included, the version will end up looking like this: `$epoch:$version`. If you do not need it, leave it out.
+It's a variable used to forcibly upgrade a package. If it is included, the version will end up looking like this: `$epoch:$version`. If you do not need it, leave it out.
 
 #### `pkgver`
 
