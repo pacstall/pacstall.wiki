@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.9.0 Denim
-date: March 21, 2023
+footer: Pacstall 3.10.0 Elsie
+date: March 23, 2023
 ---
 
 # NAME
