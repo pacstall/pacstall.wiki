@@ -7,6 +7,7 @@ repology=("project: bar")
 arch=('any' 'amd64' 'arm64')
 version="1.0"
 epoch="1"
+homepage='https://foo.com/bar'
 url="https://github.com/Henryws/foo/archive/refs/tags/${version}.zip"
 build_depends="vim gcc"
 depends="neofetch plasma"
@@ -108,6 +109,10 @@ It's the version number (obviously). It should ideally (but not required) be usi
 #### `epoch`
 
 It's a variable used to forcibly upgrade a package. If it is included, the version will end up looking like this: `$epoch:$version`. If you do not need it, leave it out.
+
+#### `homepage`
+
+This is a variable used to show the packages main website (if any).
 
 #### `pkgver`
 
