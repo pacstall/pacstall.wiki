@@ -12,3 +12,22 @@ removescript() {
   sudo rm -f "/usr/bin/mypackage"
 }
 ```
+
+## Handling `$CARCH`
+Handling `CARCH` should be done with a case statement:
+```bash
+case "${CARCH}" in
+    amd64)
+        url="..."
+        hash="..."
+        arch=("amd64")
+        ;;
+    arm64)
+        url="..."
+        hash="..."
+        arch=("arm64")
+        ;;
+    *)
+        return 1 ;;
+esac
+```
