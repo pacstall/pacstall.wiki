@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.11.1 Thulian
-date: April 09, 2023
+footer: Pacstall 3.12.0 Lily
+date: April 23, 2023
 ---
 
 # NAME
