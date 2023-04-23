@@ -9,10 +9,10 @@ version="1.0"
 epoch="1"
 homepage='https://foo.com/bar'
 url="https://github.com/Henryws/foo/archive/refs/tags/${version}.zip"
-build_depends="vim gcc"
-depends="neofetch plasma"
-breaks="libfoo-git libfoo-bin libfoo-app"
-replace="alacritty"
+build_depends=("vim" "gcc")
+depends=("neofetch" "plasma")
+breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
+replace=("alacritty")
 gives="libfoo"
 description="Ultimate program capable of foo and bar!"
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
@@ -155,7 +155,7 @@ This is where you put the packages that would break if you install this package.
 
 #### `replace` 
 
-It's the name of the apt package that this package replaces, the user will be asked to continue before the apt package is removed. Often useful for `-deb` packages. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
+It's the name of apt packages that this package replaces. The user will be asked to continue before the apt package is removed. Often useful for `-deb` packages. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
 ```bash
 replace="foo"
 breaks="foo foo-git foo-bin foo-app foo-deb"
