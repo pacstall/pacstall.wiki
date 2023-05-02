@@ -2,7 +2,6 @@
 ### This is an example of pacscript with every key shown
 ```bash
 name="foo"
-pkgname="foo"
 repology=("project: bar")
 arch=('any' 'amd64' 'arm64')
 version="1.0"
@@ -96,11 +95,7 @@ If the `repology` variable isn't present in the pacscript, Pacup will refuse to 
 
 #### `arch`
 
-This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out or put `arch=('any')`. The variable `$CARCH` is now available and linked to the current running architecture.
-
-#### `pkgname`
-
-It's recommended to use as an auxiliary variable, in case the package name ends with one of the cases cited above. If the package name name was `foo-bin`, using `pkgname="foo"` would help during installation.
+This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out or put `arch=('any')`. The variable `$CARCH` is now available and linked to the current running architecture. You can get your architecture by running `dpkg --print-architecture`.
 
 #### `version`
 
