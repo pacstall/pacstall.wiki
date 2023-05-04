@@ -13,7 +13,8 @@ depends=("neofetch" "plasma")
 breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
 replace=("alacritty")
 gives="libfoo"
-description="Ultimate program capable of foo and bar!"
+description="Ultimate program capable of foo and bar!
+Long description for foo."
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 optdepends=("bar: not foo"
             "alacritty: a blazing fast terminal")
@@ -119,7 +120,7 @@ It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. Do not end with a period.
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. This variable can be multi-lined for extended descriptions. Do not end with a period.
 
 #### `maintainer`
 
@@ -134,7 +135,7 @@ They are the packages needed to compile the package. They must be Ubuntu apt pac
 
 #### `pacdeps`
 
-It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [soundux](https://github.com/pacstall/pacstall-programs/blob/master/packages/soundux/soundux.pacscript)). The keys in the `pacdeps` array must be valid package names in the the [main repository](https://github.com/pacstall/pacstall-programs).
+It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [linux-kernel](https://github.com/pacstall/pacstall-programs/blob/c16add069146f1431881d61b356318d4737f342f/packages/linux-kernel/linux-kernel.pacscript#L4)). The keys in the `pacdeps` array must be valid package names in the the [main repository](https://github.com/pacstall/pacstall-programs).
 
 #### `ppa`
 
