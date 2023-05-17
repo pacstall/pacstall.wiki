@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.12.1 Diantha
-date: May 02, 2023
+footer: Pacstall 3.13.0 Immortelle
+date: May 16, 2023
 ---
 
 # NAME
@@ -140,7 +140,7 @@ The following are valid examples:
 : Set this to remove suggestions given by Pacstall to fix problems.
 
 **PACSTALL_BUILD_CORES**
-: Set this to an integer to override the `nproc` command in any Pacscript.
+: Set this to an integer to override the `nproc` command and `${NCPU}` variable in any Pacscript.
 
 **PACSTALL_EDITOR**
 : Sets the editor used by pacstall.
