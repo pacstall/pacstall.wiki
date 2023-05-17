@@ -40,7 +40,7 @@ prepare() {
 
 build() {
   ./configure
-  make -j"$(nproc)"
+  make -j"${NCPU}" # Use this wherever you'd usually use $(nproc)
 }
 
 install() {
