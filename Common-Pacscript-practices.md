@@ -6,8 +6,17 @@ We recommend the following order of packages:
 * `-git`
 
 ## Handling symlinks
-Symlinks cannot be installed during `{prepare,build,install}`. If we did that, it would leave an error like this:
-![Example of broken symlink](https://user-images.githubusercontent.com/58742515/221713977-f5bb1662-a6ca-4d47-b5d8-455549fbfcda.png)
+Symlinks cannot be installed during `{prepare,build,install}`. If we had a pacscript that looked like this:
+```bash
+install() {
+  sudo ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
+}
+```
+
+```bash
+$ file /usr/bin/brokenlink
+/usr/bin/brokenlink: broken symbolic link to /usr/src/pacstall/neofetch/usr/bin/neofetch
+```
 
 How we handle it is to create symlinks in `postinst` and remove them in `removescript`, like so:
 ```bash
@@ -24,18 +33,19 @@ removescript() {
 Handling `CARCH` should be done with a case statement:
 ```bash
 case "${CARCH}" in
-    amd64)
-        url="..."
-        hash="..."
-        arch=("amd64")
-        ;;
-    arm64)
-        url="..."
-        hash="..."
-        arch=("arm64")
-        ;;
-    *)
-        return 1 ;;
+  amd64)
+    url="..."
+    hash="..."
+    arch=("amd64")
+    ;;
+  arm64)
+    url="..."
+    hash="..."
+    arch=("arm64")
+    ;;
+  *)
+    return 1
+    ;;
 esac
 ```
 
@@ -43,13 +53,13 @@ esac
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to, you can handle files like so:
 ```bash
 install() {
-    sudo cp .config/* /etc/skel/.config/
+  sudo cp .config/* /etc/skel/.config/
 }
 
 postinst() {
-    # Note the absence of sudo
-    # Use ${homedir} instead of trying to get the users home directory
-    # by trying `/home/$USER` or things in that nature
-    cp -r "/etc/skel/.config/foobar" "${homedir}/.config"
+  # Note the absence of sudo
+  # Use ${homedir} instead of trying to get the users home directory
+  # by trying `/home/$USER` or things in that nature
+  cp -r "/etc/skel/.config/foobar" "${homedir}/.config"
 }
 ```
