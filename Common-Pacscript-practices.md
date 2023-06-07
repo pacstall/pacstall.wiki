@@ -53,7 +53,7 @@ esac
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to, you can handle files like so:
 ```bash
 install() {
-  sudo cp .config/* /etc/skel/.config/
+  sudo cp -r .config/* /etc/skel/.config/
 }
 
 postinst() {
