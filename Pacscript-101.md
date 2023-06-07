@@ -187,7 +187,7 @@ The `prepare` function is what you run to prepare a package. You don’t need to
 
 #### `build`
 
-The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j$(nproc)` to compile on multicore (`make -j$(nproc)`). If the package does not need to be compiled, remove the function.
+The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j"${NCPU}"` to compile on multicore (`make -j"${NCPU}"`). If the package does not need to be compiled, remove the function.
 
 #### `install`
 
