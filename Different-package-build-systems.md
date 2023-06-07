@@ -32,16 +32,16 @@ install() {
 All together, your Pacscript should look similar to this:
 ```bash
 prepare() {
-    # Use `build` as the build directory
-    meson build --buildtype=release --prefix=/usr
+  # Use `build` as the build directory
+  meson build --buildtype=release --prefix=/usr
 }
 
 build() {
-    ninja -C build -j"$(nproc)"
+  ninja -C build -j"$(nproc)"
 }
 
 install() {
-    sudo DESTDIR="${pkgdir}" ninja -C build install
+  sudo DESTDIR="${pkgdir}" ninja -C build install
 }
 ```
 
@@ -53,10 +53,20 @@ Generally, `make` follows a cycle that is very easy to follow. Check with upstre
 All together your Pacscript might look like this:
 ```bash
 build() {
-    make -j"$(nproc)"
+  make -j"$(nproc)"
 }
 
 install() {
-    sudo make DESTDIR="${pkgdir}" install
+  sudo make DESTDIR="${pkgdir}" install
+}
+```
+
+#### Binary
+Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
+```bash
+install() {
+  sudo install -Dm755 "binary" -t "${pkgdir}/usr/bin/"
+  # Or to install to another name
+  sudo install -Dm755 "binary" "${pkgdir}/usr/bin/other_name"
 }
 ```
