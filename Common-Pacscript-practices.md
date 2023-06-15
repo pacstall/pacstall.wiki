@@ -18,6 +18,8 @@ $ file /usr/bin/brokenlink
 /usr/bin/brokenlink: broken symbolic link to /usr/src/pacstall/neofetch/usr/bin/neofetch
 ```
 
+The reason this happens is because `${pkgdir}` is a staging area that will eventually be removed after the deb is created. You can think of `${pkgdir}` as a temporary `/` for package files.
+
 How we handle it is to create symlinks in `postinst` and remove them in `removescript`, like so:
 ```bash
 postinst() {
