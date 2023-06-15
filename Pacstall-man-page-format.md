@@ -3,7 +3,7 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.14.0 Payton
+footer: Pacstall 3.14.1 Pine
 date: June 15, 2023
 ---
 
