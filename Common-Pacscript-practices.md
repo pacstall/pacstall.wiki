@@ -6,9 +6,9 @@ We recommend the following order of packages:
 * `-git`
 
 ## Handling symlinks
-Symlinks cannot be installed during `{prepare,build,install}`. If we had a pacscript that looked like this:
+Symlinks cannot be installed during `{prepare,build,package}`. If we had a pacscript that looked like this:
 ```bash
-install() {
+package() {
   sudo ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
 }
 ```
@@ -54,7 +54,7 @@ esac
 ## Handling user files
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to, you can handle files like so:
 ```bash
-install() {
+package() {
   sudo cp -r .config/* /etc/skel/.config/
 }
 
