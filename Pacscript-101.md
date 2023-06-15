@@ -43,7 +43,7 @@ build() {
   make -j"${NCPU}" # Use this wherever you'd usually use $(nproc)
 }
 
-install() {
+package() {
   # It is recommended for paths to be condensed with
   # variables and to be wrapped by double quotes
   sudo make install DESTDIR="${pkgdir}"
@@ -179,7 +179,7 @@ This is an array that will make the Deb provide multiple packages. For instance 
 
 #### `incompatible`
 
-This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (`*`) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Identifiers such as `stable`, `lts`, and `testing` do not work, however an exception was made to allow `sid` as an identifier. Using a glob for both sides (`*:*`) is invalid.
+This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (`*`) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Identifiers such as `stable`, `lts`, and `testing` do not work, however an exception was made to allow `sid` as an identifier. Using a glob for both sides (`*:*`) is invalid. The variable `${DISTRO}` is available which takes the form: `${distro_name}:${version_name}`.
 
 #### `prepare`
 
@@ -189,9 +189,9 @@ The `prepare` function is what you run to prepare a package. You don’t need to
 
 The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j"${NCPU}"` to compile on multicore (`make -j"${NCPU}"`). If the package does not need to be compiled, remove the function.
 
-#### `install`
+#### `package`
 
-The `install` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`. If a package does not have an automated method to install such as `make`, you should instead use the `install` command. An example to install a binary could look like this:
+The `package` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`. If a package does not have an automated method to install such as `make`, you should instead use the `install` command. An example to install a binary could look like this:
 ```bash
 sudo install -Dm755 path/to/binary -t "${pkgdir}/usr/bin"
 ```
