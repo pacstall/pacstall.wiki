@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.13.0 Immortelle
-date: May 16, 2023
+footer: Pacstall 3.14.0 Payton
+date: June 15, 2023
 ---
 
 # NAME
