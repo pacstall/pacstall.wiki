@@ -19,7 +19,7 @@ build() {
   cargo build -j"${NCPU}" --release --locked
 }
 
-install() {
+package() {
   sudo install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
 }
 ```
@@ -40,7 +40,7 @@ build() {
   ninja -C build -j"${NCPU}"
 }
 
-install() {
+package() {
   sudo DESTDIR="${pkgdir}" ninja -C build install
 }
 ```
@@ -56,7 +56,7 @@ build() {
   make -j"${NCPU}"
 }
 
-install() {
+package() {
   sudo make DESTDIR="${pkgdir}" install
 }
 ```
@@ -64,7 +64,7 @@ install() {
 #### Binary
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
 ```bash
-install() {
+package() {
   sudo install -Dm755 "binary" -t "${pkgdir}/usr/bin/"
   # Or to install to another name
   sudo install -Dm755 "binary" "${pkgdir}/usr/bin/other_name"
