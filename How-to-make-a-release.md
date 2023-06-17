@@ -19,6 +19,19 @@
 6. `git checkout master`.
 7. `git merge develop && git push origin master`.
 8. Publish the release draft.
-9. Create the pacstall deb and attach it.
+9. Create the pacstall deb and attach it with the name `pacstall-${version}.deb`.
 10. If any features/deprecations happened, look in all our docs and update them accordingly.
-11. Create the new docker by 
+
+##### Docker
+1. Create the new docker by going into repo-maintain and running:
+```bash
+docker build --no-cache -t pacstall .
+docker tag pacstall ghcr.io/pacstall/pacstall:latest
+docker tag pacstall ghcr.io/pacstall/pacstall:<version>
+docker push ghcr.io/pacstall/pacstall:latest
+docker push ghcr.io/pacstall/pacstall:<version>
+```
+2. Push the updated `Dockerfile` with the same commit used to update pacstall.
+
+##### Discord
+1. Make an announcement linking to the release page.
