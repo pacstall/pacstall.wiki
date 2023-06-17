@@ -13,3 +13,4 @@
 
 ### For devs
 * [Manpage format](https://github.com/pacstall/pacstall/wiki/Pacstall-man-page-format)
+* [How to make a release](https://github.com/pacstall/pacstall/wiki/How-to-make-a-release)
