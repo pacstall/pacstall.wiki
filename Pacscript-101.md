@@ -36,6 +36,16 @@ pkgver() {
 
 prepare() {
   ./autogen.sh
+  case "${CARCH}" in
+    amd64) ;;
+    arm64) ;;
+    *) ;;
+  esac
+  case "${DISTRO}" in
+    ubuntu:*) ;;
+    debian:sid) ;;
+    *) ;;
+  esac
 }
 
 build() {
