@@ -23,7 +23,7 @@
 10. If any features/deprecations happened, look in all our docs and update them accordingly.
 
 ##### Docker
-1. Create the new docker by going into repo-maintain and running:
+1. Create the new docker by going into repo-maintain, editing the `Dockerfile` description, then running:
 ```bash
 docker build --no-cache -t pacstall .
 docker tag pacstall ghcr.io/pacstall/pacstall:latest
