@@ -174,7 +174,7 @@ The main method Pacstall developers and users uses to communicate with each othe
 # AUTHORS
 The Pacstall team (pacstall@pm.me)
 
-- Henryws
+- Elsie19
 
 - wizard-28
 
