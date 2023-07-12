@@ -25,7 +25,6 @@ pacdeps=("dmenu" "tuner")
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
 incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
-
 pkgver() {
   # Retrieve the new package version here.
   # Should be used for -git packages and
