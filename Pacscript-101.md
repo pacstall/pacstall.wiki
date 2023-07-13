@@ -162,12 +162,12 @@ This is where you put the packages that would break if you install this package.
 
 It's the name of apt packages that this package replaces. The user will be asked to continue before the apt package is removed. Often useful for `-deb` packages. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
 ```bash
-replace="foo"
+replace=(foo)
 breaks=(foo foo-git foo-bin foo-app foo-deb)
 ```
 You can still have something like:
 ```bash
-replace="foo"
+replace=(foo)
 breaks=(foo-git foo-bin foo-app foo-deb)
 ```
 
