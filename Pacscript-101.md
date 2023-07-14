@@ -300,7 +300,7 @@ You **must** use Git (not GitHub) to manage your branch. This is due to the pre-
 
 We have another page [here](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems) about best practices for certain build tools and [here](https://github.com/pacstall/pacstall/wiki/Common-Pacscript-practices) for standard Pacscript practices.
 
-If you join our discord, you can get the shiny `Pacscript Maintainer` role 🤩.
+If you join our discord, you can get the shiny <kbd>Pacscript Maintainer</kbd> role 🤩.
 
 #### Common PR etiquette
 
