@@ -105,7 +105,7 @@ If the `repology` variable isn't present in the pacscript, Pacup will refuse to 
 
 #### `arch`
 
-This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out or put `arch=('any')`. The variable `$CARCH` is now available and linked to the current running architecture. You can get your architecture by running `dpkg --print-architecture`.
+This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out, as `arch=('any')` is implicit if left out. The variable `$CARCH` is now available and linked to the current running architecture. You can get your architecture by running `dpkg --print-architecture`.
 
 #### `version`
 
@@ -125,15 +125,15 @@ It's a function that retrieves the new version of the package for autoupdates. `
 
 #### `url`
 
-It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller file format.
+It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller download size.
 
 #### `description`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `A command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. This variable can be multi-lined for extended descriptions. Do not end with a period.
+It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `Command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. This variable can be multi-lined for extended descriptions. Do not end with a period.
 
 #### `maintainer`
 
-It's where you put yourself in the format shown above: `username <email@example.com>`. This makes it easy for people to contact maintainers about issues.
+It's where you put yourself in the format shown above: `gh_username <email@example.com>`. This makes it easy for people to contact maintainers about issues.
 
 #### `build_depends`
 
@@ -148,7 +148,7 @@ It's an array of pacscripts dependencies. Should be used when the Pacscript need
 
 #### `ppa`
 
-It's an array that you can use to install ppa's. It is highly discouraged to use ppa's as they are fundamentaly broken. Consider making a pacscript instead and putting it in `pacdeps`. Only use one if it's absolutely necessary. You do not need to include `ppa:` in the array as Pacstall does that for you and it's easier for the end user.
+It's an array that you can use to install ppa's. It is highly discouraged to use ppa's as they are fundamentaly broken. Consider making a pacscript instead and putting it in `pacdeps`. Only use one if it's absolutely necessary. You should not include `ppa:` in the array as Pacstall does that for you and it's less redundant.
 
 #### `optdepends`
 
@@ -196,7 +196,7 @@ The `prepare` function is what you run to prepare a package. You don’t need to
 
 #### `build`
 
-The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j"${NCPU}"` to compile on multicore (`make -j"${NCPU}"`). If the package does not need to be compiled, remove the function.
+The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j"${NCPU}"` to compile on multicore (`make -j"${NCPU}"`). If the package does not need to be compiled, remove the function. `${NCPU}` will be set to `nproc` unless the user sets `PACSTALL_BUILD_CORES` to something else.
 
 #### `package`
 
@@ -218,7 +218,7 @@ This function will be run before the Deb unpacks, **not** right after Pacstall s
 
 ### Pacscript name
 
-You need to save your script file as `$name`.pacscript. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name`.pacscript inside it. Then Create a pull request.
+You need to save your script file as `$name.pacscript`. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name.pacscript` inside it. Then Create a pull request.
 
 Example of script placement:
 ```tree
@@ -251,7 +251,7 @@ If you need (for some reason) to download files that aren't part of the package 
 
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
-As for styling, please use 2 spaces as a tab.
+As for styling, please use 2 spaces as a tab. You should format all scripts with `shfmt -bn -ci -sr -s -i 2 -w $name.pacscript`.
 
 ### Updating the packagelist
 
