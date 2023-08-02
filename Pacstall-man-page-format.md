@@ -55,7 +55,7 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 >> $ **pacstall -R** *neofetch*
 
 **-S**, **\--search**
-: Searches for a given package from all avaiable repositories. A clickable hyperlink to the repositories containing the packages are displayed in VTE terminals. Other repositories can be added using the **-A** flag.
+: Searches for a given package from all available repositories. A clickable hyperlink to the repositories containing the packages are displayed in VTE terminals. Other repositories can be added using the **-A** flag.
 
 >> $ **pacstall -S** *-git* # search for all git packages
 
