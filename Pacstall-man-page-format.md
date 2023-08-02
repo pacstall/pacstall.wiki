@@ -11,7 +11,7 @@ date: June 30, 2023
 Pacstall - The AUR for Ubuntu
 
 # SYNOPSIS
-**pacstall -V** [*package*]
+**pacstall -V**
 
 **pacstall** [**-P -K -B**] **-I** *package* ...
 
@@ -29,7 +29,7 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall** [**-P -K**] **-Up**
 
-**pacstall -Qi** *package*
+**pacstall -Qi** *package* [*key*]
 
 **pacstall -T** *package*
 
@@ -107,11 +107,7 @@ The following are valid examples:
 : Display a tree graph of a package.
 
 **-V**, **\--version**
-: Lists **pacstall** version and name. Supply a package name to display it's version. The following examples are valid:
-
->> $ **pacstall -V** *neofetch*
-
->> $ **pacstall -V**
+: Lists **pacstall** version and name.
 
 **-D**, **\--download**
 : Download pacscript to current directory. You can specify an arbitrary repository like so:
@@ -119,7 +115,9 @@ The following are valid examples:
 >> $ **pacstall -D neofetch**@*user*/*reponame* # This downloads the neofetch pacscript from <**https://github.com/user/reponame**>
 
 **-Qi**, **\--query-info**
-: Display metadata of an installed package.
+: Display metadata of an installed package. Supply a key from the output to get it's value. If a key has spaces in it, replace them with an underscore. For example:
+
+>> $ **pacstall -Qi** *neofetch* *install_type*
 
 **-P**, **\--disable-prompts**
 : Add this flag alongside other commands to disable prompts and accept all defaults. For example:
@@ -181,6 +179,8 @@ The Pacstall team (pacstall@pm.me)
 - D-Brox
 
 - saenai255
+
+- oklopfer
 
 - NarutoXY
 ```
