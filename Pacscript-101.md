@@ -5,6 +5,7 @@ name="foo"
 repology=("project: bar")
 arch=('any' 'amd64' 'arm64')
 pkgver="1.0"
+pkgrel="3"
 epoch="1"
 homepage='https://foo.com/bar'
 url="https://github.com/Henryws/foo/archive/refs/tags/${pkgver}.zip"
@@ -110,6 +111,10 @@ This array is used to define what architectures your Pacscript will work on. If 
 #### `pkgver`
 
 It's the version number (obviously). It should ideally (but not required) be using [SemVer](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `pacstall -Up`.
+
+#### `pkgrel`
+
+This is a variable when you want to update a pacscript and trigger an update on users computers but without updating `pkgver`. It is implicitly set to `1` if not included.
 
 #### `epoch`
 
