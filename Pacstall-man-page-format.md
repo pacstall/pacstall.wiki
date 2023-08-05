@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 3.15.0 Rhythm
-date: June 30, 2023
+footer: Pacstall 4.0.0 Popstar
+date: August 05, 2023
 ---
 
 # NAME
