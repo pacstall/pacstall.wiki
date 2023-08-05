@@ -4,11 +4,11 @@
 name="foo"
 repology=("project: bar")
 arch=('any' 'amd64' 'arm64')
-version="1.0"
+pkgver="1.0"
 epoch="1"
 homepage='https://foo.com/bar'
 url="https://github.com/Henryws/foo/archive/refs/tags/${version}.zip"
-build_depends=("vim" "gcc")
+makedepends=("vim" "gcc")
 depends=("neofetch" "plasma")
 breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
 replace=("alacritty")
@@ -61,16 +61,16 @@ package() {
   sudo install -Dm755 "${name}" -t "${pkgdir}/usr/bin"
 }
 
-postinst() {
+post_install() {
   echo "Do post-install stuff here"
 }
 
-removescript() {
+post_remove() {
   # remove directories that are not removed during removal
   rm -rf somedir
 }
 
-preinst() {
+pre_install() {
   echo "Do pre-unpacking stuff here"
 }
 ```
@@ -85,7 +85,7 @@ pkgdir="/usr/src/pacstall/$name" # Staging area for your Pacscript.
 
 #### `name`
 
-It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall stages files to be turned into a Deb later) and `/var/log/pacstall/metadata/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
+It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall stages files to be turned into a Deb later) and `/var/lib/pacstall/metadata/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
 - Keep it lowercase
 - Pacscripts that install from a `deb` file should be called `pkgname-deb`
 - Pacscripts that install from a git repository should be called `pkgname-git`
@@ -107,21 +107,21 @@ If the `repology` variable isn't present in the pacscript, Pacup will refuse to 
 
 This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out, as `arch=('any')` is implicit if left out. The variable `$CARCH` is now available and linked to the current running architecture. You can get your architecture by running `dpkg --print-architecture`.
 
-#### `version`
+#### `pkgver`
 
 It's the version number (obviously). It should ideally (but not required) be using [SemVer](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `pacstall -Up`.
 
 #### `epoch`
 
-It's a variable used to forcibly upgrade a package. If it is included, the version will end up looking like this: `$epoch:$version`. If you do not need it, leave it out.
+It's a variable used to forcibly upgrade a package. If it is included, the version will end up looking like this: `$epoch:$pkgver`. If you do not need it, leave it out.
 
 #### `homepage`
 
 This is a variable used to show the packages main website (if any).
 
-#### `pkgver`
+#### `pkgver()`
 
-It's a function that retrieves the new version of the package for autoupdates. `pkgver` should only be used for git packages. The hash should be 8 characters long.
+It's a function that retrieves the new version of the package for autoupdates. `pkgver()` should only be used for git packages. The hash should be 8 characters long.
 
 #### `url`
 
@@ -135,7 +135,7 @@ It's a description of the package. Try to keep the description as close to the o
 
 It's where you put yourself in the format shown above: `gh_username <email@example.com>`. This makes it easy for people to contact maintainers about issues.
 
-#### `build_depends`
+#### `makedepends`
 
 They are the packages needed to compile the package. They must be Ubuntu apt package names.
 
@@ -205,15 +205,15 @@ The `package` function is what installs the package. The most important thing is
 sudo install -Dm755 path/to/binary -t "${pkgdir}/usr/bin"
 ```
 
-#### `postinst` 
+#### `post_install` 
 
 It's a series of commands that should be run after pkg is installed. If you don't need it, leave it out.
 
-#### `removescript`
+#### `post_remove`
 
 It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to clean up possible leftovers of the package. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done.
 
-#### `preinst`
+#### `pre_install`
 This function will be run before the Deb unpacks, **not** right after Pacstall sources the Pacscript.
 
 ### Pacscript name
@@ -292,7 +292,7 @@ Use an automated tool like [Pacup](https://github.com/pacstall/pacup).
 
 OR
 
-Make sure you are on the latest commit (fetch upstream) and change the `version`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
+Make sure you are on the latest commit (fetch upstream) and change the `pkgver`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
 
 #### Other
 
