@@ -20,13 +20,13 @@ $ file /usr/bin/brokenlink
 
 The reason this happens is because `${pkgdir}` is a staging area that will eventually be removed after the deb is created. You can think of `${pkgdir}` as a temporary `/` for package files.
 
-How we handle it is to create symlinks in `postinst` and remove them in `removescript`, like so:
+How we handle it is to create symlinks in `post_install` and remove them in `post_remove`, like so:
 ```bash
-postinst() {
+post_install() {
   sudo ln -sf "/opt/mypackage/mypackage" "/usr/bin/mypackage"
 }
 
-removescript() {
+post_remove() {
   sudo rm -f "/usr/bin/mypackage"
 }
 ```
@@ -58,7 +58,7 @@ package() {
   sudo cp -r .config/* /etc/skel/.config/
 }
 
-postinst() {
+post_install() {
   # Note the absence of sudo
   # Use ${homedir} instead of trying to get the users home directory
   # by trying `/home/$USER` or things in that nature
