@@ -23,6 +23,7 @@ ppa=("graphics-drivers/ppa"
      "webupd8team/y-ppa-manager")
 maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
+mask=('fizzle')
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
 incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
@@ -150,6 +151,10 @@ They are the packages needed to compile the package. They must be Ubuntu apt pac
 #### `pacdeps`
 
 It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [linux-kernel](https://github.com/pacstall/pacstall-programs/blob/c16add069146f1431881d61b356318d4737f342f/packages/linux-kernel/linux-kernel.pacscript#L4)). The keys in the `pacdeps` array must be valid package names in the the [main repository](https://github.com/pacstall/pacstall-programs).
+
+#### `mask`
+
+Mask is a very powerful array that should be used with *extreme* discretion. It takes in pacstall package names, and when the package is installed, it will prevent anything in `mask` from showing up in searches or being able to be installed. Once removed, the effect reverses.
 
 #### `ppa`
 
