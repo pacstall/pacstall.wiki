@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 4.1.0 Purpure
-date: August 22, 2023
+footer: Pacstall 4.1.1 Amethyst
+date: August 26, 2023
 ---
 
 # NAME
