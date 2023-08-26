@@ -17,6 +17,7 @@ gives="libfoo"
 description="Ultimate program capable of foo and bar!
 Long description for foo."
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+backup=('usr/share/pacstall/repo/pacstallrepo')
 optdepends=("bar: not foo"
             "alacritty: a blazing fast terminal")
 ppa=("graphics-drivers/ppa"
@@ -184,6 +185,10 @@ breaks=("foo-git" "foo-bin" "foo-app" "foo-deb")
 #### `gives` 
 
 The name of the apt dependency which this package provides for. Often used in tandem with `replace`. Generally this is what `name` is, minus the suffix. For instance if `name="foo-bin"`, `gives` would be `gives="foo"`.
+
+#### `backup`
+
+An array that takes in file paths without a starting `/`. Those files will now follow [this](https://www.man7.org/linux/man-pages/man5/deb-conffiles.5.html) behavior. You can prefix a path with `r:` to remove a config file before the package installs. Paths with `r:` must not be in the deb file.
 
 #### `hash`
 
