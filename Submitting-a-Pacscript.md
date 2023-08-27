@@ -37,3 +37,5 @@ We have a few questions for you:
 Please **do not** click the *Update branch* button every time your branch is out of date. This will cause unnecessary spam to our Discord, will waste the CIs time, and clutter the squash commit.
 
 Please test your package locally on as many systems as you reasonably can before creating a PR. We are **not** your package testers, nor should you expect us to be. We may help you along the way, but do not ask us to test. That is your job.
+
+##### [ [Go to previous section](https://github.com/pacstall/pacstall/wiki/Pacscript-101) | [Go to next section](https://github.com/pacstall/pacstall/wiki/Maintaining-a-package) ]
