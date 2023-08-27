@@ -5,6 +5,8 @@
 
 ### Pacscripts
 * [Pacscript 101](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
+    - [Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/Submitting-a-Pacscript)
+    - [Maintaining a package](https://github.com/pacstall/pacstall/wiki/Maintaining-a-package)
 * [Build systems](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems)
 * [Common Pacscript practices](https://github.com/pacstall/pacstall/wiki/Common-Pacscript-practices)
 
