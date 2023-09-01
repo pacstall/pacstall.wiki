@@ -153,7 +153,7 @@ The following are valid examples:
 : Turns off all colors.
 
 # FILES
-**/usr/share/pacstall/repo/pacstallrepo.txt**
+**/usr/share/pacstall/repo/pacstallrepo**
 : Repository database.
 
 **/usr/share/pacstall/repo/update**
