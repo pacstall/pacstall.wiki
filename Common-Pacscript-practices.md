@@ -51,7 +51,7 @@ esac
 ```
 
 ## Handling user files
-Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to (and only as a last ditch attempt), you can handle files like so:
+Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to (and only as a last ditch attempt), you can handle files (such as configs, but never application data) like so:
 ```bash
 package() {
   sudo cp -r .config/* /etc/skel/.config/
