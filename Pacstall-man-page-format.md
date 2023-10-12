@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 4.1.1 Amethyst
-date: August 26, 2023
+footer: Pacstall 4.2.0 Weed
+date: October 11, 2023
 ---
 
 # NAME
