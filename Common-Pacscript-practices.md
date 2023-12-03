@@ -1,9 +1,10 @@
 ## Choosing a package type
 We recommend the following order of packages:
-* No-suffix
-* `-bin/-app`
-* `-deb`
-* `-git`
+
+* No-suffix (targets tagged releases, builds from source)
+* `-bin/-app` (targets a precompiled binary)
+* `-deb` (targets a tagged releases built deb file)
+* `-git` (targets a branch)
 
 ## Handling symlinks
 Symlinks cannot be installed during `{prepare,build,package}`. If we had a pacscript that looked like this:
@@ -64,3 +65,4 @@ post_install() {
   cp -r "/etc/skel/.config/foobar" "${homedir}/.config"
 }
 ```
+If a package will create a configuration file in the home directory on first run, do not manually create one in the pacscript.
