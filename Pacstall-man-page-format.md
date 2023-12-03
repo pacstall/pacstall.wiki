@@ -182,7 +182,7 @@ The Pacstall team (pacstall@pm.me)
 
 - oklopfer
 
-- NarutoXY
+- 0oAstro
 ```
 
 Then run:
