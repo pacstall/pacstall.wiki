@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 4.2.1 Kelp
-date: October 24, 2023
+footer: Pacstall 4.2.2 Clover
+date: December 2, 2023
 ---
 
 # NAME
