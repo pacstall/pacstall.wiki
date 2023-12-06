@@ -28,6 +28,7 @@ mask=('fizzle')
 patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
 incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
+compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
 pkgver() {
   # Retrieve the new package version here.
   # Should be used for -git packages and
@@ -204,6 +205,10 @@ This is an array that will make the Deb provide multiple packages. For instance 
 #### `incompatible`
 
 This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (`*`) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Identifiers such as `stable`, `lts`, and `testing` do not work, however an exception was made to allow `sid` as an identifier. Using a glob for both sides (`*:*`) is invalid. The variable `${DISTRO}` is available which takes the form: `${distro_name}:${version_name}`.
+
+#### `compatible`
+
+This array functions inversely to `incompatible`. It will restrict *every* system except for the ones listed in the array. You cannot have both `compatible` and `incompatible` at the same time.
 
 #### `prepare`
 
