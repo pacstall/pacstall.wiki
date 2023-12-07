@@ -14,7 +14,7 @@ depends=("neofetch" "plasma")
 breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
 replace=("alacritty")
 gives="libfoo"
-description="Ultimate program capable of foo and bar!
+pkgdesc="Ultimate program capable of foo and bar!
 Long description for foo."
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 backup=('usr/share/pacstall/repo/pacstallrepo')
