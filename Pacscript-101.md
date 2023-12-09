@@ -135,7 +135,7 @@ It's a function that retrieves the new version of the package for autoupdates. `
 
 It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller download size.
 
-#### `description`
+#### `pkgdesc`
 
 It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `Command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. This variable can be multi-lined for extended descriptions. Do not end with a period.
 
