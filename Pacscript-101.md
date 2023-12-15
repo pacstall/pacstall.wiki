@@ -18,6 +18,7 @@ pkgdesc="Ultimate program capable of foo and bar!
 Long description for foo."
 hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
 backup=('usr/share/pacstall/repo/pacstallrepo')
+priority='essential'
 optdepends=("bar: not foo"
             "alacritty: a blazing fast terminal")
 ppa=("graphics-drivers/ppa"
@@ -190,6 +191,10 @@ The name of the apt dependency which this package provides for. Often used in ta
 #### `backup`
 
 An array that takes in file paths without a starting `/`. Those files will now follow [this](https://www.man7.org/linux/man-pages/man5/deb-conffiles.5.html) behavior. You can prefix a path with `r:` to remove a config file before the package installs. Paths with `r:` must not be in the deb file.
+
+#### `priority`
+
+This variable should be used *only* when you know exactly what you're doing. This will tell `apt` that once installed, it cannot be removed.
 
 #### `hash`
 
