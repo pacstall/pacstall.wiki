@@ -11,6 +11,8 @@ The first step is make sure if we know about it already. Check https://github.co
 We've heard it a lot: Just use the official repos; why do you have to make [another standard](https://www.reddit.com/r/linux/comments/o1zys7/comment/h24p5eh/?utm_source=share&utm_medium=web2x&context=3); or even: [just use PPAs](https://www.reddit.com/r/linux/comments/o1zys7/comment/h2dr91a/?utm_source=share&utm_medium=web2x&context=3)! We believe that all these alternative methods are very lacking at the moment. The official repos don't always have your favorite software, and even if they do, it's usually not up to date. And PPAs are so atrocious, it's hard to believe they lasted so long. From Ubuntu's own [website](https://ubuntu.com/blog/snaps-how-we-got-here):
 > In short, PPAs were never designed or envisaged to be a primary distribution method for software to Ubuntu and derivatives
 
+We believe Pacstall to be complementary to the official repos of your respective distro, and we try to ensure that every package in our repo is high quality and will integrate well with your system.
+
 ## Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
 
 We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
