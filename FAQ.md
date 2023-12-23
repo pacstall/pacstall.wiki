@@ -34,6 +34,4 @@ Flatpaks were made as a method of solving the issue with Linux distributions dif
 They have minimal overhead on the system, have decent theming support, are endorsed by many distributions, can have multiple “stores”, and integrate with the system way better than Snaps.
 
 ## The AUR is a security nightmare! Why should I trust you?
-The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing from shady sources. But unlike the AUR where anyone can submit something, we do a small review beforehand to check for any suspicious activity. And if you're using the AUR, you already trust them enough, so in using Pacstall, you trust us just the same.
-
-We review packages before they get merged into the official repository, meaning that instead of having to trust both us and the maintainer to not sneak in malicious code, you only have to trust us, whereas on a platform like the AUR, you must trust that the site hasn't been hijacked by a malicious actor, _and_ that the PKGBUILD maintainer has not snuck in malicious code.
+The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing extremely outdated packages. But unlike the AUR where anyone can push a package, we do a small review beforehand to check for any suspicious activity, and that the package is up to reasonable standards like formatting, bash safety, etc.
