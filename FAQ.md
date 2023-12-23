@@ -2,7 +2,7 @@
 Pacstall is intended for use on Ubuntu based distributions, however most of the packages in our repository work on Debian. A couple Pacscripts may not work as they might have outdated dependencies or a dependency name change, but for the most part, Pacstall does work fine on Debian.
 
 ### Does Pacstall work on non-systemd distros, such as Devuan?
-Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system or manually run the program after.
+Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system or manually run those commands.
 
 ### What should I do if I found a bug in Pacstall?
 The first step is make sure if we know about it already. Check https://github.com/pacstall/pacstall/issues first. If you do not find anything related to your issue, you should run `pacstall -U pacstall:develop` in order to update Pacstall to our developer branch (think of it like Debian Sid). Test your issue again, and if it is gone, you can either notify us of the severity if we don't know already, or wait for the next release (or just keep using the developer branch). If your issue is still occurring on the developer branch, make an issue on GitHub or notify us through Discord/Matrix.
