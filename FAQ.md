@@ -15,7 +15,7 @@ We believe Pacstall to be complementary to the official repos of your respective
 
 ## Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
 
-We support AppImages in Pacstall, as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
+[We support AppImages in Pacstall](https://pacstall.dev/packages?page=0&size=25&sortBy=default&sort=asc&filter=-app&filterBy=name), as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
 
 Next are Snaps.
 They have many problems:
