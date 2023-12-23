@@ -25,7 +25,7 @@ They have many problems:
 6. They are notoriously difficult to uninstall, especially the snap daemon.
 7. ~~They update the applications automatically by default, and the *only* way to delay (you cannot fully prevent updates) them is to set your connection to metered, which can have other unintended side-effects.~~ Snap will soon allow packages to not be upgraded automatically.
 8. They require systemd to function.
-9. If AppArmor is not installed on your system, snaps will run in *devel* mode, meaning they have the same system access as native packages.
+9. If AppArmor is not installed on your system, snaps will run in *devel* mode, meaning they have the same system access as native packages, and will silently function like so without warning.
 
 Flatpaks now.
 
