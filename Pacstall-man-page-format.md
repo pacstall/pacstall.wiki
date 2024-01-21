@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 4.3.1 Firebrick2
-date: December 16, 2023
+footer: Pacstall 4.3.2 Firebrick4
+date: January 21, 2024
 ---
 
 # NAME
