@@ -21,7 +21,7 @@ $ file /usr/bin/brokenlink
 
 The reason this happens is because `${pkgdir}` is a staging area that will eventually be removed after the deb is created. You can think of `${pkgdir}` as a temporary `/` for package files.
 
-How we handle it is to pre-suppose the destinations of the symlinks in `package`, like so:
+How we handle it is to pre-suppose the destinations of the symlinks, like so:
 ```bash
 package() {
   sudo ln -sf "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
@@ -30,7 +30,7 @@ package() {
 In this example:
  - Our file is currently at `${pkgdir}/usr/bin/neofetch`, but will end up at `/usr/bin/neofetch`, so we make the link to the end destination.
  - Additionally, because we want our symlink to be contained within the package, we create it inside of `${pkgdir}`.
- - This means created symlinks cannot be run inside of `package`, only once installed.
+ - This means created symlinks cannot be run inside of `{prepare,build,package}`, only once installed.
 
 ## Handling `$CARCH`
 Handling `CARCH` should be done with a case statement:
