@@ -7,7 +7,7 @@ We recommend the following order of packages:
 * `-git` (targets a branch)
 
 ## Handling symlinks
-Symlinks cannot be installed during `{prepare,build,package}`. If we had a pacscript that looked like this:
+Pay attention to how symlinks are installed in `{prepare,build,package}`. If we had a pacscript that looked like this:
 ```bash
 package() {
   sudo ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
