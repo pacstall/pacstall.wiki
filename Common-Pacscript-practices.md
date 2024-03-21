@@ -24,6 +24,7 @@ The reason this happens is because `${pkgdir}` is a staging area that will event
 How we handle it is to pre-suppose the destinations of the symlinks, like so:
 ```bash
 package() {
+  sudo mkdir -p "${pkgdir}/usr/bin"
   sudo ln -s "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
 }
 ```
