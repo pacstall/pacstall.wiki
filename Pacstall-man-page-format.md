@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 4.3.2 Firebrick4
-date: January 21, 2024
+footer: Pacstall 5.0.0 Canary
+date: May 1, 2024
 ---
 
 # NAME
@@ -13,7 +13,7 @@ Pacstall - The AUR for Ubuntu
 # SYNOPSIS
 **pacstall -V**
 
-**pacstall** [**-P -K -B**] **-I** *package* ...
+**pacstall** [**-P -K -B -Nc -Q**] **-I** *package* ...
 
 **pacstall -S** *term*
 
@@ -30,6 +30,8 @@ Pacstall - The AUR for Ubuntu
 **pacstall** [**-P -K**] **-Up**
 
 **pacstall -Qi** *package* [*key*]
+
+**pacstall -Qa** *package*#*number*(@*metalink*)
 
 **pacstall -T** *package*
 
@@ -119,6 +121,19 @@ The following are valid examples:
 
 >> $ **pacstall -Qi** *neofetch* *install_type*
 
+**-Qa**, **\--quality-assurance**
+: Test a package from a PR downstream, before it is merged. Used like:
+
+>> $ **pacstall -Qa** *firefox-bin*#*5853*
+>> $ **pacstall -Qa** *firefox-bin*#*5853*@*github:pacstall/pacstall-programs*
+>> $ **pacstall -Qa** *firefox-bin*@*github:pacstall/pacstall-programs*#*5853*
+
+: Where the *package* is given first, followed by the pull request *NUM*, separated by a *#*.
+: Optionally, a *metalink* separated by a *@* may be provided before or after the *#NUM*.
+: The *metalink* is broken down into 3 parts: *provider*, *owner*, and *repo*.
+: The *owner* should be the owner of the repository the PR is being merged into, *not* the user who created the PR.
+: No other flags should be provided to this command.
+
 **-P**, **\--disable-prompts**
 : Add this flag alongside other commands to disable prompts and accept all defaults. For example:
 
@@ -129,6 +144,12 @@ The following are valid examples:
 
 **-B**, **\--build-only**
 : Add this flag alongside **-I** and **-Up** to just build the deb, and not install.
+
+**-Q**, **\--quiet**
+: Add this flag alongside **-I** and **-Up** to silence downloading.
+
+**-Nc**, **\--nocheck**
+: Add this flag alongside **-I** and **-Up** to skip the check() function when building.
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
