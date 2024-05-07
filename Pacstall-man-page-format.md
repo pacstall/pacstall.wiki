@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.0.0 Canary
-date: May 1, 2024
+footer: Pacstall 5.0.1 Toucan
+date: May 7, 2024
 ---
 
 # NAME
