@@ -25,11 +25,11 @@ How we handle it is to pre-suppose the destinations of the symlinks, like so:
 ```bash
 package() {
   sudo mkdir -p "${pkgdir}/usr/bin"
-  sudo ln -s "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
+  sudo ln -sf "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
 }
 ```
 In this example:
- - Our file is currently at `${pkgdir}/usr/bin/neofetch`, but will end up at `/usr/bin/neofetch`, so we make the link to the end destination.
+ - Our file is currently at `${pkgdir}/usr/bin/neofetch`, but will end up at `/usr/bin/neofetch`, so we make the link to the end destination. We add `-f` for this declaration. 
  - Additionally, because we want our symlink to be contained within the package, we create it inside of `${pkgdir}`.
  - This means created symlinks cannot be run inside of `{prepare,build,package}`, only once installed.
 
