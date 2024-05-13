@@ -1,22 +1,22 @@
 ## Creating a pacscript
 ### This is an example of pacscript with every key shown
 ```bash
-name="foo"
+pkgname="foo"
 repology=("project: bar")
 arch=('any' 'amd64' 'arm64')
 pkgver="1.0"
 pkgrel="3"
 epoch="1"
-homepage='https://foo.com/bar'
-url="https://github.com/Elsie19/foo/archive/refs/tags/${pkgver}.zip"
+url='https://foo.com/bar'
+source=("https://github.com/Elsie19/foo/archive/refs/tags/${pkgver}.zip")
 makedepends=("vim" "gcc")
 depends=("neofetch" "plasma")
 breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
-replace=("alacritty")
+replaces=("alacritty")
 gives="libfoo"
 pkgdesc="Ultimate program capable of foo and bar!
 Long description for foo."
-hash="2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+sha256sums=("2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae")
 backup=('usr/share/pacstall/repo/pacstallrepo')
 priority='essential'
 optdepends=("bar: not foo"
@@ -26,17 +26,9 @@ ppa=("graphics-drivers/ppa"
 maintainer="Mr. Person <mr.person@protonmail.com>"
 pacdeps=("dmenu" "tuner")
 mask=('fizzle')
-patch=("https://dwm.suckless.org/patches/anybar/dwm-anybar-20200810-bb2e722.diff")
 provides=('baz' 'bar')
 incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
 compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
-pkgver() {
-  # Retrieve the new package version here.
-  # Should be used for -git packages and
-  # packages that supply the hash of the
-  # newer version.
-  # Usually `git ls-remote "${url}" master | cut -f1 | cut -c1-8` works
-}
 
 prepare() {
   ./autogen.sh
