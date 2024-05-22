@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.0.1 Toucan
-date: May 7, 2024
+footer: Pacstall 5.1.0 Periwinkle
+date: May 22, 2024
 ---
 
 # NAME
@@ -13,7 +13,7 @@ Pacstall - The AUR for Ubuntu
 # SYNOPSIS
 **pacstall -V**
 
-**pacstall** [**-P -K -B -Nc -Q**] **-I** *package* ...
+**pacstall** [**-P -K -B -Q -Nc -Ns**] **-I** *package* ...
 
 **pacstall -S** *term*
 
@@ -22,6 +22,8 @@ Pacstall - The AUR for Ubuntu
 **pacstall -D** *package* ...
 
 **pacstall -A** *repository*
+
+**pacstall -Rr** *repository*
 
 **pacstall -U** [*username branch*]
 
@@ -70,6 +72,10 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A https://github.com**/*user*/*repo*/**tree**/*branch*
 
+>> $ **pacstall -A github:user/repo**
+
+>> $ **pacstall -A github:user/repo#branch**
+
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*
 
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**tree**/*branch*
@@ -78,11 +84,20 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master*
 
+>> $ **pacstall -A gitlab:user/repo**
+
+>> $ **pacstall -A gitlab:user/repo#branch**
+
 >> $ **pacstall -A file:///home/user/local-repository**
 
 >> $ **pacstall -A /home/user/local-repository**
 
+>> $ **pacstall -A local:/home/user/local-repository**
+
 >> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist**
+
+**-Rr**, **\--remove-repo**
+: Remove a given repository from **pacstall**. See *-A*, *\--add-repo* for syntax usage, swapping *-A* with *-Rr*.
 
 **-U**, **\--update**
 : Updates **pacstall** and needed scripts. Arguments to this flag are as follows: The *first* flag is the *username*, while the *second* flag is the *branch*. The second argument is optional as long as the first argument is given, however both the first and second arguments are optional together. If no argument for the *branch* is given, it will default to **master**.
@@ -150,6 +165,9 @@ The following are valid examples:
 
 **-Nc**, **\--nocheck**
 : Add this flag alongside **-I** and **-Up** to skip the check() function when building.
+
+**-Ns**, **\--nosandbox**
+: Add this flag alongside **-I** and **-Up** to build without bwrap. This flag should be used with caution, and can lead to potential unwanted harm on a system. It is intended for use in environments such as chroot which have other levels of isolation.
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
