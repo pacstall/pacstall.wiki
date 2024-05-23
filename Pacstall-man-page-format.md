@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.1.0 Periwinkle
-date: May 22, 2024
+footer: Pacstall 5.1.1 Indigo
+date: May 23, 2024
 ---
 
 # NAME
