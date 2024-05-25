@@ -326,8 +326,8 @@ A list of packages that this package can satisfy as a dependency. For instance, 
 ```bash
 provides=("foobar")
 ```
-  > [!NOTE]  
-  > This array has optional `$arch` and `$DISTRO` extensions
+
+This array can be enhanced by `$arch` and/or `$DISTRO`.
 
 #### `incompatible`
 
