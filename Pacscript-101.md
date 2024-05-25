@@ -102,8 +102,9 @@ This is what Pacstall records as the name of the built package. Use the followin
 - Pacscripts that install an appimage should be called `pkgname-app`
 - Pacscripts that install the binary of the package should be called `pkgname-bin`
 - If a Pacscript does not fall under any of the categories above, use `pkgname`
-  > [!IMPORTANT]  
-  > The package suffix (`-deb`, `-git`, etc) must match the filename of the pacscript. If `pkgname="foo-deb"`, the file must be named `foo-deb.pacscript`. If there is no suffix, the file should be named `foo.pacscript`.
+
+> [!IMPORTANT]  
+> The package suffix (`-deb`, `-git`, etc) must match the filename of the pacscript. If `pkgname="foo-deb"`, the file must be named `foo-deb.pacscript`. If there is no suffix, the file should be named `foo.pacscript`.
 
 #### `repology`
 
