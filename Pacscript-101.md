@@ -1,61 +1,64 @@
 ## Creating a pacscript
-### This is an example of pacscript with every key shown
+
+This page is a reference page containing most variables/arrays/functions that a person should reasonably expect to have when creating a pacscript. Below is a list of every base variable/function/array, and each will be explained later down.
+
 ```bash
-pkgname="foo"
-repology=("project: bar")
-arch=('any' 'amd64' 'arm64')
-pkgver="1.0"
-pkgrel="3"
-epoch="1"
-url='https://foo.com/bar'
-source=("https://github.com/Elsie19/foo/archive/refs/tags/${pkgver}.zip")
-makedepends=("vim" "gcc")
-depends=("neofetch" "plasma")
-breaks=("libfoo-git" "libfoo-bin" "libfoo-app")
-replaces=("alacritty")
-gives="libfoo"
-pkgdesc="Ultimate program capable of foo and bar!
-Long description for foo."
-sha256sums=("2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae")
-backup=('usr/share/pacstall/repo/pacstallrepo')
-priority='essential'
+pkgname="foo" # Package name
+repology=("project: bar") # Repology reference for pacup
+arch=('any' 'amd64' 'arm64') # Architectures that this program can build on
+pkgver="1.0.0" # Upstream package version
+pkgrel="3" # Counter for pacscript modifications past $pkgver
+epoch="4" # Force a package to be seen as newer than any previous version
+url='https://foo.com/bar' # Homepage for package
+source=(
+  "https://github.com/Elsie19/foo/archive/refs/tags/${pkgver}.zip"
+  "https://github.com/Elsie19/foo/archive/refs/tags/foo.desktop"
+) # A list of downloadable files
+{b2 sha512 sha384 sha256 sha224 sha1 md5}sums=("9cc57f2ca39c2d81aed7e3d82af0b5711863bd3403bb8f024c4c3b4ecf9652a4" 'SKIP') # A list of sums based on a given hash type
+nosubmodules=("foo") # List of sources that should not clone submodules
+noextract=("bar") # List of sources that should not be extracted
+depends=("kdenlive") # Dependencies needed during runtime
+makedepends=("ed>=1.20.1" "gcc") # List of dependencies only needed to build
+checkdepends=("just") # List of dependencies only needed for testing
 optdepends=("bar: not foo"
-            "alacritty: a blazing fast terminal")
-ppa=("graphics-drivers/ppa"
-     "webupd8team/y-ppa-manager")
-maintainer="Mr. Person <mr.person@protonmail.com>"
-pacdeps=("dmenu" "tuner")
-mask=('fizzle')
-provides=('baz' 'bar')
-incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
-compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04')
+  "alacritty: a blazing fast terminal"
+) # A list of optional dependencies and a description
+pacdeps=("dmenu" "tuner") # List of packages from pacstall to be used as dependencies
+breaks=("libbar-git") # Packages that conflict with this package
+conflicts=("libfoo-git" "libfoo-bin" "libfoo-app") # Packages that cannot be installed at the same time as $pkgname
+replaces=("alacritty") # This package can overwrite files from packages in replaces
+gives="libfoo" # Override $pkgname to create a package with name $gives
+pkgdesc="Ultimate program capable of foo and bar
+Here is a long description started on a newline." # Description for package
+backup=('usr/share/pacstall/repo/pacstallrepo') # A list of files without the leading '/' that tell dpkg to consider them configuration files
+priority='essential' # Tells dpkg to set a package priority
+maintainer=("Mr. Person <mr.person@protonmail.com>" "Other person <other@gmail.com>") # List of maintainers of a package
+mask=('fizzle') # Prevent apt packages from being installed with this name
+provides=('foo') # Provides virtual package that satisfies $provides as a dependency
+incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04') # List of incompatible distros/versions
+compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04') # Inverse of $incompatible
+license=('LGPL-2.1-or-later') # Array of licenses
 
 prepare() {
   ./autogen.sh
-  case "${CARCH}" in
-    amd64) ;;
-    arm64) ;;
-    *) ;;
-  esac
-  case "${DISTRO}" in
-    ubuntu:*) ;;
-    debian:sid) ;;
-    *) ;;
-  esac
+  ./configure
 }
 
 build() {
-  ./configure
   make -j"${NCPU}" # Use this wherever you'd usually use $(nproc)
+}
+
+check() {
+  make checks
 }
 
 package() {
   # It is recommended for paths to be condensed with
   # variables and to be wrapped by double quotes
-  sudo make install DESTDIR="${pkgdir}"
+  make install DESTDIR="${pkgdir}"
 
   # If the package comes already compiled, use 'install'
-  sudo install -Dm755 "${name}" -t "${pkgdir}/usr/bin"
+  install -Dm755 "${pkgname}" -t "${pkgdir}/usr/bin"
 }
 
 post_install() {
@@ -71,27 +74,36 @@ pre_install() {
   echo "Do pre-unpacking stuff here"
 }
 ```
-### Built-in variables
-```bash
-LOGDIR="/var/log/pacstall/metadata" # Package log file directory
-SRCDIR="/tmp/pacstall" # Package installation temporary directory, automatically cleared at the end of install
-STGDIR="/usr/share/pacstall" # Pacstall scripts directory
-STOWDIR="/usr/src/pacstall" # General staging directory.
-pkgdir="/usr/src/pacstall/$name" # Staging area for your Pacscript.
-```
 
-#### `name`
+### Built-in Variables
 
-It is what Pacstall records and is the most important. The contents of `name`, (`pkgname` is the auxiliary name) will be in `/usr/src/pacstall/$name` (where Pacstall stages files to be turned into a Deb later) and `/var/lib/pacstall/metadata/$name` (a file which holds metadata like version number, date installed, description, etc). Use the following naming schema for `$name`:
+| Variable Name   | Purpose                                                            | Value                                                                 | Notes                                                                                     |
+| --------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `pkgdir`        | Staging area for pacscripts                                        | `/usr/src/pacstall/${pkgname}`                                        |                                                                                           |
+| `srcdir`        | Download area for pacscripts and starting area for functions       | `/tmp/pacstall/${pkgname}~${pkgver}`                                  |                                                                                           |
+| `_archive`      | Directory of first source key                                      | `${srcdir}/location`, where `location` is directory of `${source[0]}` | Deprecated for new scripts.                                                               |
+| `homedir`       | The home directory of the running user regardless of who calls it. | `/home/$USER/`                                                        |                                                                                           |
+| `CARCH`         | Current architecture running                                       | `$ dpkg --print-architecture`                                         |                                                                                           |
+| `NCPU`          | User overridable core count                                        | `$ nproc` or set by `${PACSTALL_BUILD_CORES}`                         |                                                                                           |
+| `DISTRO`        | Value of the current distro and codename                           | `$base:$codename`, such as `ubuntu:jammy` or `debian:bookworm`        | Should only be used inside of packaging functions. Use distro enhanced variables instead. |
+| `PACSTALL_USER` | User who invokes pacstall                                          | `$ logname 2> /dev/null \|\| echo "${SUDO_USER:-${USER:-$(whoami)}}`  |                                                                                           |
+
+---
+
+### Variable Descriptions
+
+#### `pkgname`
+
+This is what Pacstall records as the name of the built package. Use the following naming schema:
+
 - Keep it lowercase
 - Pacscripts that install from a `deb` file should be called `pkgname-deb`
 - Pacscripts that install from a git repository should be called `pkgname-git`
 - Pacscripts that install an appimage should be called `pkgname-app`
 - Pacscripts that install the binary of the package should be called `pkgname-bin`
 - If a Pacscript does not fall under any of the categories above, use `pkgname`
-
-##### Important ❗
-The package suffix (`-deb`, `-git`, etc) must match the filename. If `name="foo-deb"`, you must name the file `foo-deb.pacscript`.
+  > [!IMPORTANT]  
+  > The package suffix (`-deb`, `-git`, etc) must match the filename of the pacscript. If `pkgname="foo-deb"`, the file must be named `foo-deb.pacscript`. If there is no suffix, the file should be named `foo.pacscript`.
 
 #### `repology`
 
@@ -102,153 +114,293 @@ If the `repology` variable isn't present in the pacscript, Pacup will refuse to 
 
 #### `arch`
 
-This array is used to define what architectures your Pacscript will work on. If it will work on any architecture, leave it out, as `arch=('any')` is implicit if left out. The variable `$CARCH` is now available and linked to the current running architecture. You can get your architecture by running `dpkg --print-architecture`.
+This array is used to define what architectures your pacscripts will work on. If your package works on any architecture, leave it out completely, or if you really want to, put `arch=('any')`. The variable `$CARCH` is also available to you, and is linked to the current running architecture. You can get the value that this would be on your system by running `dpkg --print-architecture`. Pacstall supports all architectures that have an [official Debian port](https://www.debian.org/ports/). These are currently:
+
+- `amd64`
+- `arm64`
+- `armel`
+- `armhf`
+- `i386`
+- `mips64el`
+- `ppc64el`
+- `riscv64`
+- `s390x`
 
 #### `pkgver`
 
-It's the version number (obviously). It should ideally (but not required) be using [SemVer](https://semver.org). As long as the version number can be incremented, it works. When you change this version to a higher number, it will trigger an upgrade when you run `pacstall -Up`.
+This is the version number. It should ideally (but not required) be using [semver](https://semver.org). As long as the version number can be handled by `dpkg --validate-version`, it is valid.
 
 #### `pkgrel`
 
-This is a variable when you want to update a pacscript and trigger an update on users computers but without updating `pkgver`. It is implicitly set to `1` if not included.
+This is used when you wish to trigger an update on users computers but [pkgver](#pkgver) has not been updated. This could be used if you fix a dependency in a pacscript, or perhaps you forgot to add a line to the building process. It is implicitly set to `1` if not included, and should not be included by default. Every time [pkgver](#pkgver) is updated, `pkgrel` should be removed.
 
 #### `epoch`
 
-It's a variable used to forcibly upgrade a package. If it is included, the version will end up looking like this: `$epoch:$pkgver`. If you do not need it, leave it out.
-
-#### `homepage`
-
-This is a variable used to show the packages main website (if any).
-
-#### `pkgver()`
-
-It's a function that retrieves the new version of the package for autoupdates. `pkgver()` should only be used for git packages. The hash should be 8 characters long.
+This variable is used to forcibly upgrade a package in any circumstance. Use this _sparingly_, as any package using `epoch` cannot remove the `epoch` on the next `pkgver` update.
 
 #### `url`
 
-It's the url of the package. It can generally end in `.tar.xz`, `tar.gz`, `.zip`,`.deb`, `.app`, or `.git`, or be an executable or a binary, like `.sh` or`.jar`. When using github, use releases or tags (but try in that order). In the same way, executables are only recommended if that's the **only** form of release of the package. Remember that having multiple types of installation methods for a program can help many users, as some may want a quick and easy to install binary, while others might prefer it to be compiled, however that is up to you. If you are given the choice between a `zip` and a `tar.gz` for example, always choose the smaller download size.
+This variable is used to show the homepage/website of the package (if any).
 
-#### `pkgdesc`
+#### `source`
 
-It's a description of the package. Try to keep the description as close to the original as possible (e.g neofetch’s is `Command-line system information tool`.). Do not mention the name of the program in the description, along with any features the program provides. This variable can be multi-lined for extended descriptions. Do not end with a period.
+This is an array with URLs as elements. These will be downloaded by pacstall before the [prepare](#prepare) function. `source` can be created many different ways, and is incredibly powerful in functionality.
 
-#### `maintainer`
+Inside a `source` array, you have the following schema:
 
-It's where you put yourself in the format shown above: `gh_username <email@example.com>`. This makes it easy for people to contact maintainers about issues.
+- Elements can be optionally prefixed with `dest::` which will instruct pacstall to download that source into a file/directory of the name `dest`.
+- Git sources must have their URL prefixed with `git+` if the URL does not end with `.git`.
+- Git sources may end in `#branch=`, `#tag=`, or `#commit=`, followed by their respective contents.
+  An example with every option added (not functional) would look like:
+
+```bash
+custom-location.zip::git+file://example.com/archive.tar.xz?h=file#branch=master
+```
+
+You may define architecture specific sources like `source_$arch`, and you can define distro sources like `source_$DISTRO`, where `$DISTRO` can be either `ubuntu` or `debian`, or a codename of a release, such as `jammy` or `bookworm`. If you want to combine both a distro and architecture, you may do `source_${DISTRO}_${arch}`. A CI maintained file in [pacstall/pacstall-programs](https://github.com/pacstall/pacstall-programs/blob/master/distrolist) will provide an up-to-date list of the supported releases.
+
+Enhanced arrays can also be used in conjunction with the existing normal arrays, as a way to append. They append in order of increasing specificity:
+
+| order          | array                        |
+|----------------|------------------------------|
+| Least specific | `source`                     |
+|                | `source_$arch`               |
+|                | `source_$distrobase`         |
+|                | `source_$distrorel`          |
+|                | `source_${distrobase}_$arch` |
+| Most specific  | `source_${distrorel}_$arch`  |
+  > [!IMPORTANT]  
+  > `-deb` packages can only use one source entry. Use the enhanced arrays to provide for multiple targets.
+
+#### `*sums`
+
+These sets of arrays are used in relation to [source](#source) and are used to verify the integrity of the downloaded package. The following hashing programs can be used for the name of the sums array:
+
+1. `sha256sums`
+2. `sha512sums`
+3. `sha384sums`
+4. `sha224sums`
+5. `sha1sums`
+6. `md5sums`
+7. `b2sums`
+
+Along with these sums arrays, the same `$arch` and `$DISTRO` rules from [source](#source) apply.
+
+If you do not wish to check the hash of a certain file, you may put `SKIP` as the element corresponding to the location of the file in `source`.
+
+#### `nosubmodules`
+
+Use this array to prevent pacstall from cloning submodules for any source array with `dest` where `dest` is included in this array. For example:
+
+```bash
+source=(
+  "rpk::https://github.com/rhino-linux/rhino-pkg.git"
+  "https://github.com/tamton-aquib/stuff.nvim.git"
+)
+nosubmodules=("rpk")
+```
+
+#### `noextract`
+
+Use this array like you would with [nosubmodules](#nosubmodules) except this is for when you do not want a source to be extracted.
+
+#### `depends`
+
+This is an array used to declare runtime dependencies of a package. As with [source](#source), this array can be enhanced by `$arch` and/or `$DISTRO`. Along with that, you can _also_ add version constraints, which take the following schema:
+
+1. Any dependency can optionally have the following format:
+   1. `pkg>=version`
+   2. `pkg<=version`
+   3. `pkg>version`
+   4. `pkg<version`
+   5. `pkg=version`
+2. Dependencies can be alternative, so that if the first package cannot be found or it's dependency constraints cannot be satisfied, will attempt to find the alternative package:
+		- `pkg | pkg2`
+   These constraints apply to all dependency arrays, with the exception of [pacdeps](#pacdeps).
 
 #### `makedepends`
 
-They are the packages needed to compile the package. They must be Ubuntu apt package names.
+This is an array used to declare build-time dependencies. Everything from [depends](#depends) apply here.
 
-#### `depends`
-`depends` are packages that are required to run, but not to compile. If a github page just says ‘here are the dependencies’, try to sort them first, but if not, put them in `depends`.
+#### `checkdepends`
 
-#### `pacdeps`
-
-It's an array of pacscripts dependencies. Should be used when the Pacscript needs a package that is not present in the `apt`repositories (see [linux-kernel](https://github.com/pacstall/pacstall-programs/blob/c16add069146f1431881d61b356318d4737f342f/packages/linux-kernel/linux-kernel.pacscript#L4)). The keys in the `pacdeps` array must be valid package names in the the [main repository](https://github.com/pacstall/pacstall-programs).
-
-#### `mask`
-
-Mask is a very powerful array that should be used with *extreme* discretion. It takes in pacstall package names, and when the package is installed, it will prevent anything in `mask` from showing up in searches or being able to be installed. Once removed, the effect reverses.
-
-#### `ppa`
-
-It's an array that you can use to install ppa's. It is highly discouraged to use ppa's as they are fundamentaly broken. Consider making a pacscript instead and putting it in `pacdeps`. Only use one if it's absolutely necessary. You should not include `ppa:` in the array as Pacstall does that for you and it's less redundant.
+This is an array used to declare dependencies only needed for testing in the [check](#check) function. Everything from [depends](#depends) apply here.
 
 #### `optdepends`
 
-It's where you put optional dependencies. Pacstall will ask the user if they want to install them before the package starts installing. Each key must include a short description of what that package will do.
+This is an array used to declare optional dependencies. Everything from [depends](#depends) apply here, with one addition, that being the requirement of a description, which takes the form of `pkg: description here`. Remember that `pkg` in this case can be any version constraint, including an alternative, so this is valid:
 
-#### `breaks` 
-
-This is where you put the packages that would break if you install this package. An example would be `foo` and `foo-git`. They both install to the same files, but different sources. It is not needed unless you are making a `-git`, `-bin` or `-deb` package.
-
-#### `replace` 
-
-It's the name of apt packages that this package replaces. The user will be asked to continue before the apt package is removed. Often useful for `-deb` packages. You cannot have the same key in `replace` as you have in `breaks`, so you can't have, let's say:
 ```bash
-replace=("foo")
-breaks=("foo" "foo-git" "foo-bin" "foo-app" "foo-deb")
-```
-You can still have something like:
-```bash
-replace=("foo")
-breaks=("foo-git" "foo-bin" "foo-app" "foo-deb")
+"libidk:i386<5.2.3 | libidk:i386>1.2.5: provides libidk support"
 ```
 
-#### `gives` 
+#### `pacdeps`
 
-The name of the apt dependency which this package provides for. Often used in tandem with `replace`. Generally this is what `name` is, minus the suffix. For instance if `name="foo-bin"`, `gives` would be `gives="foo"`.
+This is an array that is used to declare dependencies on other pacstall packages. Functionally, they will be installed like [makedepends](#makedepends) (before building) and will be logged like [depends](#depends) (required).
+
+#### `breaks`
+
+This is an array that declares packages that cannot be installed alongside this package. Any package declared in `breaks` can be unpacked alongside this package, but both cannot exist. Essentially, this is what you should use to declare incompatibilities between packages that do _not_ have file path conflicts. 
+
+This array can be enhanced by `$arch` and/or `$DISTRO`.
+
+#### `conflicts`
+
+This is an array similar to [breaks](#breaks), except it declares that packages _cannot_ be unpacked at the same time, likely due to having files in the same locations.
+
+This array can be enhanced by `$arch` and/or `$DISTRO`.
+
+#### `replaces`
+
+This is an array that declares packages to be replaced. This functionality is available only in conjunction with [conflicts](#conflicts), and will automatically append to the `conflicts` array if `replaces` is used.
+
+This array can be enhanced by `$arch` and/or `$DISTRO`.
+
+#### `gives`
+
+This variable is used generally in conjunction with [pkgname](#pkgname), in which `gives` will override the name that the package will take. General examples look like:
+
+```bash
+pkgname="foo-git"
+gives="foo"
+```
+
+In order to distinct the pacstall name and the installed package name.
+
+This variable can be enhanced by `$arch` and/or `$DISTRO`. *However*, unlike the arrays, entries do not append, but instead override. They override in order of increasing specificity:
+
+| order          | variable                    |
+|----------------|-----------------------------|
+| Least specific | `gives`                     |
+|                | `gives_$arch`               |
+|                | `gives_$distrobase`         |
+|                | `gives_$distrorel`          |
+|                | `gives_${distrobase}_$arch` |
+| Most specific  | `gives_${distrorel}_$arch`  |
+
+#### `pkgdesc`
+
+This is a variable that sets the description of the package. Try to keep it as close as possible to upstream. This variable can be multi-lined for extended descriptions. Do not end the short description (first line) with a period. For example:
+
+```bash
+pkgdesc="Provide limited super user privileges to specific users
+Sudo is a program designed to allow a sysadmin to give limited root
+privileges to users and log root activity. The basic philosophy is to give
+as few privileges as possible but still allow people to get their work done."
+```
 
 #### `backup`
 
-An array that takes in file paths without a starting `/`. Those files will now follow [this](https://www.man7.org/linux/man-pages/man5/deb-conffiles.5.html) behavior. You can prefix a path with `r:` to remove a config file before the package installs. Paths with `r:` must not be in the deb file.
+In dpkg, files in `/etc` are set as "configuration files", meaning that by default they will not be removed when one runs `apt remove pkg`, but will with `apt purge pkg`. This array should be filled with file paths (without the leading slash), and every file in it will be set as a configuration file. Do not include any files that will be unpacked in `/etc`, as that is already handled by dpkg. There is one special exception you may add to a key, and that is a leading `r:`, which instructs dpkg to **delete** that file on the next upgrade. If you include `r:` in a key, that file _cannot_ appear in the binary package.
 
 #### `priority`
 
-This variable should be used *only* when you know exactly what you're doing. This will tell `apt` that once installed, it cannot be removed.
+Sets the [priority](https://www.debian.org/doc/debian-policy/ch-archive.html#s-priorities) of a package. Do not include this unless you know what you're attempting to do. It can have the following values if included:
 
-#### `hash`
+1. `essential`
+2. `required`
+3. `important`
+4. `standard`
+5. `optional`
 
-It's the output of running `sha256sum 1.0.zip` (from the example above). You just need the checksum and not the number + file name.
+#### `maintainer`
 
-#### `patch`
+An array of keys that contain the name and contact email of the package maintainer(s). The primary maintainer of the package should be listed first, and others after them. The keys take the form like this:
 
-It's an array that contains urls to patches you may need. Pacstall will download patches to `PACSTALL_patchesdir` in the root of your source (eg if you have the directory `kvantum/build`, Pacstall will make a directory like this: `kvantum/PACSTALL_patchesdir`). You can run the patches in the `prepare` function. Pacstall does not automatically patch files.
+```bash
+"my name <email here>"
+```
+
+#### `mask`
+
+An array containing `apt` or `pacstall` package names. Once this package is installed, anything inside `mask` will be prevented from showing up in `apt` and `pacstall` search results, or anything relating to `dpkg`. Once the package is removed, the effect reverses and `mask` contents will be visible again.
+
+> [!CAUTION]
+> Do not use this unless you know what you're doing.
 
 #### `provides`
-This is an array that will make the Deb provide multiple packages. For instance the package [Elvis](https://en.wikipedia.org/wiki/Elvis_(text_editor)), which is an enhanced Vi, provides `vi`, which means that if some other package depends on `vi` and Elvis is installed, that packages dependency on `vi` will be satisfied.
+
+A list of packages that this package can satisfy as a dependency. For instance, the package `foobar-plus` could satisfy `foobar`, so you would have this:
+
+```bash
+provides=("foobar")
+```
+  > [!NOTE]  
+  > This array has optional `$arch` and `$DISTRO` extensions
 
 #### `incompatible`
 
-This array is used to prevent certain distros and versions from being able to run your script. This could be used for a variety of reasons, but the most common are missing or outdated dependencies on those distros (maybe make a Pacscript for those!). You may specify a glob (`*`) for a catch all selection, or the full name. Lowercase distro names go on the lefthand side of the colon, while codenames and version numbers go on the righthand side. Identifiers such as `stable`, `lts`, and `testing` do not work, however an exception was made to allow `sid` as an identifier. Using a glob for both sides (`*:*`) is invalid. The variable `${DISTRO}` is available which takes the form: `${distro_name}:${version_name}`.
+This array is a list of distros/versions that cannot be used to build this package, for example due to outdated dependencies. Elements follow a schema of `$distro:$version`, where either `$distro` or `$version` can be a glob character ('\*'), but not both. `$version` can be a distro name (`jammy`, `noble`, `sid`, etc) or a version number (`22.04`, `16.04`, etc).
 
 #### `compatible`
 
-This array functions inversely to `incompatible`. It will restrict *every* system except for the ones listed in the array. You cannot have both `compatible` and `incompatible` at the same time.
+This is the opposite of [incompatible](#incompatible). `compatible` will only build on distros/versions found inside.
+
+#### `license`
+
+An array of licenses that this package is licensed under. Valid licenses are listed in https://spdx.org/licenses/. Custom licenses can be included with the prefix `custom:`.
+
+---
 
 #### `prepare`
 
-The `prepare` function is what you run to prepare a package. You don’t need to cd into the package source directory because Pacstall will do that already. If nothing needs to be prepared, remove the function.
+This function is run to prepare a package for building.
 
 #### `build`
 
-The `build` function is what compiles the package. Use multicore as much as possible. To get the number of cores in a system, run `nproc`. You can use that in combination with `-j"${NCPU}"` to compile on multicore (`make -j"${NCPU}"`). If the package does not need to be compiled, remove the function. `${NCPU}` will be set to `nproc` unless the user sets `PACSTALL_BUILD_CORES` to something else.
+This function is run to compile/build a package. Use multicore building whenever possible. You get get the amount of cores with the variable `${NCPU}`.
+
+#### `check`
+
+This function is run to run sanity checks on packages, typically coming from the projects testing suite.
 
 #### `package`
 
-The `package` function is what installs the package. The most important thing is to install to `${pkgdir}`. An example with make would be `sudo make install DESTDIR="${pkgdir}"`. If a package does not have an automated method to install such as `make`, you should instead use the `install` command. An example to install a binary could look like this:
-```bash
-sudo install -Dm755 path/to/binary -t "${pkgdir}/usr/bin"
-```
+This function is used to install the package to its staging area. The most important part of this function is to install to `${pkgdir}`. Check your build system for how to install to a certain root directory.
 
-#### `post_install` 
+#### `pre_remove`
 
-It's a series of commands that should be run after pkg is installed. If you don't need it, leave it out.
+This function is run before the a package is removed.
+
+#### `pre_install`
+
+This function is run before the deb unpacks onto the system.
+
+#### `pre_upgrade`
+
+This function is run before a package upgrade.
 
 #### `post_remove`
 
-It's a series of commands that should be run after pkg is uninstalled. The contents will be sourced when you trigger a `-R pkg` flag. This is NOT a script uninstalls the package, just what should be run to clean up possible leftovers of the package. [Here's an example](https://github.com/pacstall/pacstall-programs/blob/master/packages/tuner/tuner.pacscript) of how that would be done.
+This function is run after the package is removed.
 
-#### `pre_install`
-This function will be run before the Deb unpacks, **not** right after Pacstall sources the Pacscript.
+#### `post_install`
+
+This function is run after the package is installed.
+
+#### `post_upgrade`
+
+This function is run after a package upgrade.
+
+---
 
 ### Pacscript name
 
-You need to save your script file as `$name.pacscript`. To add a package to `pacstall-programs`, fork it and create a directory in packages named whatever `name` is and add the `$name.pacscript` inside it. Then Create a pull request.
+You need to save your script file as `${pkgname}.pacscript`. To add a package to `pacstall-programs`, fork the repository, and create a directory `packages/${pkgname}`; then, add `${pkgname}.pacscript` inside it. You also must edit the file at the head of the repository called [packagelist](https://github.com/pacstall/pacstall-programs/blob/master/packagelist), and add your new `${pkgname}` to the list. Finally, create a pull request.
 
 Example of script placement:
+
 ```tree
 .
 ├── packagelist
 └── packages
-    └── foo
-        └── foo.pacscript
+    └── foo-bin
+        └── foo-bin.pacscript
 ```
 
-### Remember to wrap everything in double quotes
+### Remember to wrap everything in brackets and quotes
 
-You can test it by cd'ing into the directory holding `$name.pacscript` and running `pacstall -I $name.pacscript`. If it works, good! If not, Pacstall should tell you what went wrong.
+You can test your package by cd'ing into the directory containing `${pkgname}.pacscript` and running `pacstall -I ${pkgname}.pacscript`. If it works, good! If not, Pacstall should tell you what went wrong.
 
 ### Other
 
@@ -256,7 +408,7 @@ You can use the function [ask](https://github.com/pacstall/pacstall-programs/blo
 
 Try not to use the `fancy_message` function.
 
-If you *must* modify the user's home directory in `postinst` or `removescript`, use the `$homedir` variable as a substitute for `$HOME` or `~`.
+If you _must_ modify the user's home directory in `post_install` or `post_remove`, use the `$homedir` variable provided by pacstall as a substitute for `$HOME` or `~`.
 
 You must not use features that are not in the master branch (latest release of Pacstall).
 
@@ -264,10 +416,8 @@ Pacscripts should ideally be feature complete with their respective PKGBUILDs if
 
 Look at other [Pacscripts](https://github.com/pacstall/pacstall-programs/tree/master/packages) for reference.
 
-If you need (for some reason) to download files that aren't part of the package (if it didn't ship a `.desktop`, for example), we suggest putting files in the directory containing `$name.pacscript`, and using `wget -q <file>` so there is no output. If you need to upload an image, please upload that image to a personal GitHub repo.
-
 Lastly, do not ask the user for any input unless **absolutely** necessary, because we will not accept scripts otherwise. Use external variables to detect what you need to know before asking the user.
 
-As for styling, please use 2 spaces as a tab. You should format all scripts with `shfmt -bn -ci -sr -s -i 2 -w $name.pacscript`.
+As for styling, please use 2 spaces as a tab. You should format all scripts with `shfmt -bn -ci -sr -s -i 2 -w $pkgname.pacscript`.
 
 ##### [ [Go to next section](https://github.com/pacstall/pacstall/wiki/Submitting-a-Pacscript) ]
