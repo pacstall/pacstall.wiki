@@ -88,6 +88,7 @@ post_remove() {
 | `srcdir`        | Download area for pacscripts and starting area for functions       | `/tmp/pacstall/${pkgname}~${pkgver}`                                  |                                                                                           |
 | `_archive`      | Directory of first source key                                      | `${srcdir}/location`, where `location` is directory of `${source[0]}` extracted | Deprecated for new scripts, unless defined explicitly in the pacscript.        |
 | `homedir`       | The home directory of the running user regardless of who calls it. | `/home/$USER/`                                                        |                                                                                           |
+| `git_pkgver`    | Commit hash of first source key                                    | e.g. `1a2b3c4d` | Only works if `$pkgname` ends in `-git`        |
 | `CARCH`         | Current architecture running                                       | `$ dpkg --print-architecture`                                         |                                                                                           |
 | `NCPU`          | User overridable core count                                        | `$ nproc` or set by `${PACSTALL_BUILD_CORES}`                         |                                                                                           |
 | `DISTRO`        | Value of the current distro and codename                           | `$base:$codename`, such as `ubuntu:jammy` or `debian:bookworm`        | Should only be used inside of packaging functions. Use distro enhanced variables instead. |
@@ -460,9 +461,18 @@ You can test your package by cd'ing into the directory containing `${pkgname}.pa
 
 ### Other
 
-You can use the function [ask](https://github.com/pacstall/pacstall-programs/blob/35a956766dba8f325b24f801d80ac9733efcba70/packages/librewolf-app/librewolf-app.pacscript#L42-L44) to get user input.
+A few internal functions *may* be used, but are advised against unless absolutely necessary:
 
-Try not to use the `fancy_message` function.
+- The function [ask](https://github.com/pacstall/pacstall-programs/blob/35a956766dba8f325b24f801d80ac9733efcba70/packages/librewolf-app/librewolf-app.pacscript#L42-L44) will get user input for Y or N.
+
+- The function [fancy_message](https://github.com/pacstall/pacstall-programs/blob/a7b865490e052e19a34865c07fa3c80c409065fd/packages/android-studio/android-studio.pacscript#L39) will print text inline with pacstall's formatted output.
+
+- The functions `parse_source_entry` and `calc_git_pkgver`, in conjunction with each other, will calculate a commit hash from a source, and return it to `comp_git_pkgver`. Example:
+
+```bash
+parse_source_entry "${source[4]}"
+calc_git_pkgver && echo "${comp_git_pkgver}"
+```
 
 If you _must_ modify the user's home directory in `post_install`, `post_upgrade`, or `post_remove`, use the `$homedir` variable provided by pacstall as a substitute for `$HOME` or `~`.
 
