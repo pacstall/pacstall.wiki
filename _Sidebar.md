@@ -4,7 +4,7 @@
 ### [FAQ](https://github.com/pacstall/pacstall/wiki/FAQ)
 
 ### Pacscripts
-* [Pacscript 101](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
+* [Pacscript 101: Creating a Pacscript](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
     - [101.1 Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables)
     - [101.2 Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions)
     - [101.3 Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling)
