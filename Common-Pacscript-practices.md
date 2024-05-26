@@ -1,5 +1,5 @@
 ## Handling symlinks
-Pay attention to how symlinks are installed in `{prepare,build,package}`. If we had a pacscript that looked like this:
+Pay attention to how symlinks are installed in `{prepare,build,check,package}`. If we had a pacscript that looked like this:
 ```bash
 package() {
   ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
