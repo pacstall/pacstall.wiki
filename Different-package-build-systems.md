@@ -20,7 +20,7 @@ build() {
 }
 
 package() {
-  sudo install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
+  install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
 }
 ```
 
@@ -41,14 +41,14 @@ build() {
 }
 
 package() {
-  sudo DESTDIR="${pkgdir}" ninja -C build install
+  DESTDIR="${pkgdir}" ninja -C build install
 }
 ```
 
 #### Make
 Generally, `make` follows a cycle that is very easy to follow. Check with upstream first if they use anything else before running `make`, but if they don't have that, generally you run:
 * `make -j"${NCPU}"` to build the package with all cores.
-* `sudo make DESTDIR="${pkgdir}" install` to install the package to the staging area for package creation.
+* `make DESTDIR="${pkgdir}" install` to install the package to the staging area for package creation.
 
 All together your Pacscript might look like this:
 ```bash
@@ -57,7 +57,7 @@ build() {
 }
 
 package() {
-  sudo make DESTDIR="${pkgdir}" install
+  make DESTDIR="${pkgdir}" install
 }
 ```
 
@@ -65,8 +65,8 @@ package() {
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
 ```bash
 package() {
-  sudo install -Dm755 "binary" -t "${pkgdir}/usr/bin/"
+  install -Dm755 "binary" -t "${pkgdir}/usr/bin/"
   # Or to install to another name
-  sudo install -Dm755 "binary" "${pkgdir}/usr/bin/other_name"
+  install -Dm755 "binary" "${pkgdir}/usr/bin/other_name"
 }
 ```
