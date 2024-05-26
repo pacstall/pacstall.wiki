@@ -1,16 +1,8 @@
-## Choosing a package type
-We recommend the following order of packages:
-
-* No-suffix (targets tagged releases, builds from source)
-* `-bin/-app` (targets a precompiled binary)
-* `-deb` (targets a tagged releases built deb file)
-* `-git` (targets a branch)
-
 ## Handling symlinks
 Pay attention to how symlinks are installed in `{prepare,build,package}`. If we had a pacscript that looked like this:
 ```bash
 package() {
-  sudo ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
+  ln -s "${pkgdir}/usr/bin/neofetch" "/usr/bin/brokenlink"
 }
 ```
 
@@ -24,8 +16,8 @@ The reason this happens is because `${pkgdir}` is a staging area that will event
 How we handle it is to pre-suppose the destinations of the symlinks, like so:
 ```bash
 package() {
-  sudo mkdir -p "${pkgdir}/usr/bin"
-  sudo ln -sf "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
+  mkdir -p "${pkgdir}/usr/bin"
+  ln -sf "/usr/bin/neofetch" "${pkgdir}/usr/bin/fixedlink"
 }
 ```
 In this example:
@@ -37,7 +29,7 @@ In this example:
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to (and only as a last ditch attempt), you can handle files (such as configs, but never application data) like so:
 ```bash
 package() {
-  sudo cp -r .config/* /etc/skel/.config/
+  cp -r .config/* /etc/skel/.config/
 }
 
 post_install() {
