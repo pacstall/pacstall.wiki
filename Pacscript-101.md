@@ -1,4 +1,4 @@
-## Creating a pacscript
+## Creating a Pacscript
 
 This page is a reference page containing most variables/arrays/functions that a person should reasonably expect to have when creating a pacscript. Below is a list of every base variable/function/array. Each will be explained in the sections that follow.
 
