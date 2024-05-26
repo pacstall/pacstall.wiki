@@ -137,7 +137,10 @@ This is used when you wish to trigger an update on users computers but [pkgver](
 
 #### `epoch`
 
-This variable is used to forcibly upgrade a package in any circumstance. Use this _sparingly_, as any package using `epoch` cannot remove the `epoch` on the next `pkgver` update.
+This variable is used to forcibly upgrade a package in any circumstance. In most cases, a `pkgrel` bump will work just fine, but certain circumstances may require an upgrade that breaks [normal comparison logic](https://wiki.archlinux.org/title/PKGBUILD#epoch). It is assumed to be 0 [by default](https://www.debian.org/doc/debian-policy/ch-controlfields.html#version), and if used, should be a small integer.
+
+> [!CAUTION]  
+> Use this _sparingly_, as any package using `epoch` cannot remove the `epoch` on the next `pkgver` update.
 
 #### `url`
 
