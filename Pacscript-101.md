@@ -97,5 +97,5 @@ post_remove() {
   rm -rf somedir
 }
 ```
-
+---
 ### [ [Next Section: Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables) ]
