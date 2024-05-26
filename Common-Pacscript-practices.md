@@ -23,7 +23,7 @@ package() {
 In this example:
  - Our file is currently at `${pkgdir}/usr/bin/neofetch`, but will end up at `/usr/bin/neofetch`, so we make the link to the end destination. We add `-f` for this declaration. 
  - Additionally, because we want our symlink to be contained within the package, we create it inside of `${pkgdir}`.
- - This means created symlinks cannot be run inside of `{prepare,build,package}`, only once installed.
+ - This means created symlinks cannot be run inside of `{prepare,build,check,package}`, only once installed.
 
 ## Handling user files
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to (and only as a last ditch attempt), you can handle files (such as configs, but never application data) like so:
