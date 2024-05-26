@@ -95,7 +95,7 @@ post_remove() {
 
 ---
 
-### Variable Descriptions
+### Variable Descriptions: Package Info
 
 #### `pkgname`
 
@@ -150,6 +150,41 @@ This variable is used to forcibly upgrade a package in any circumstance. In most
 #### `url`
 
 This variable is used to show the homepage/website of the package (if any).
+
+#### `incompatible`
+
+This array is a list of distros/versions that cannot be used to build this package, for example due to outdated dependencies. Elements follow a schema of `$distro:$version`, where either `$distro` or `$version` can be a glob character ('\*'), but not both. `$version` can be a distro name (`jammy`, `noble`, `sid`, etc) or a version number (`22.04`, `16.04`, etc).
+
+#### `compatible`
+
+This is the opposite of [incompatible](#incompatible). `compatible` will only build on distros/versions found inside.
+
+#### `pkgdesc`
+
+This is a variable that sets the description of the package. Try to keep it as close as possible to upstream. This variable can be multi-lined for extended descriptions. Do not end the short description (first line) with a period. For example:
+
+```bash
+pkgdesc="Provide limited super user privileges to specific users
+Sudo is a program designed to allow a sysadmin to give limited root
+privileges to users and log root activity. The basic philosophy is to give
+as few privileges as possible but still allow people to get their work done."
+```
+
+#### `license`
+
+An array of licenses that this package is licensed under. Valid licenses are listed in [https://spdx.org/licenses/](https://spdx.org/licenses/). Custom licenses can be included with the prefix `custom:`.
+
+#### `maintainer`
+
+An array of keys that contain the name and contact email of the package maintainer(s). The primary maintainer of the package should be listed first, and others after them. Subsequent maintainers will be marked as "Uploaders" in the final package. The keys take the form like this:
+
+```bash
+"my name <email here>"
+```
+
+---
+
+### Variable Descriptions: Package Sources
 
 #### `source`
 
@@ -239,6 +274,14 @@ nosubmodules=("rpk")
 
 Use this array like you would with [nosubmodules](#nosubmodules) except this is for when you do not want a source to be extracted.
 
+#### `backup`
+
+In dpkg, files in `/etc` are set as "configuration files", meaning that by default they will not be removed when one runs `apt remove pkg`, but will with `apt purge pkg`. This array should be filled with file paths (without the leading slash), and every file in it will be set as a configuration file. Do not include any files that will be unpacked in `/etc`, as that is already handled by dpkg. There is one special exception you may add to a key, and that is a leading `r:`, which instructs dpkg to **delete** that file on the next upgrade. If you include `r:` in a key, that file _cannot_ appear in the binary package.
+
+---
+
+### Variable Descriptions: Package Dependencies
+
 #### `depends`
 
 This is an array used to declare runtime dependencies of a package. As with [source](#source), this array can be enhanced by `$arch` and/or `$DISTRO`. Along with that, you can _also_ add version constraints, which take the following schema:
@@ -273,6 +316,10 @@ This is an array used to declare optional dependencies. Everything from [depends
 
 This is an array that is used to declare dependencies on other pacstall packages. Functionally, they will be installed like [makedepends](#makedepends) (before building) and will be logged like [depends](#depends) (required). Unlike the other `*depends` arrays, these **cannot** use version constraints, but may still be enhanced by `$arch` and/or `$DISTRO`.
 
+---
+
+### Variable Descriptions: Package Relations
+
 #### `breaks`
 
 This is an array that declares packages that cannot be installed alongside this package. Any package declared in `breaks` can be unpacked alongside this package, but both cannot exist. Essentially, this is what you should use to declare incompatibilities between packages that do _not_ have file path conflicts. 
@@ -291,6 +338,16 @@ This is an array that declares packages to be replaced. This functionality is av
 
 This array can be enhanced by `$arch` and/or `$DISTRO`.
 
+#### `provides`
+
+A list of packages that this package can satisfy as a dependency. For instance, the package `foobar-plus` could satisfy `foobar`, so you would have this:
+
+```bash
+provides=("foobar")
+```
+
+This array can be enhanced by `$arch` and/or `$DISTRO`.
+
 #### `gives`
 
 This variable is used generally in conjunction with [pkgname](#pkgname), in which `gives` will override the name that the package will take. General examples look like:
@@ -300,7 +357,7 @@ pkgname="foo-git"
 gives="foo"
 ```
 
-In order to distinct the pacstall name and the installed package name.
+In order to distinguish the pacstall name and the installed package name.
 
 This variable can be enhanced by `$arch` and/or `$DISTRO`. *However*, unlike the arrays, entries do not append, but instead override. They override in order of increasing specificity:
 
@@ -312,21 +369,6 @@ This variable can be enhanced by `$arch` and/or `$DISTRO`. *However*, unlike the
 |                | `gives_$distrorel`          |
 |                | `gives_${distrobase}_$arch` |
 | Most specific  | `gives_${distrorel}_$arch`  |
-
-#### `pkgdesc`
-
-This is a variable that sets the description of the package. Try to keep it as close as possible to upstream. This variable can be multi-lined for extended descriptions. Do not end the short description (first line) with a period. For example:
-
-```bash
-pkgdesc="Provide limited super user privileges to specific users
-Sudo is a program designed to allow a sysadmin to give limited root
-privileges to users and log root activity. The basic philosophy is to give
-as few privileges as possible but still allow people to get their work done."
-```
-
-#### `backup`
-
-In dpkg, files in `/etc` are set as "configuration files", meaning that by default they will not be removed when one runs `apt remove pkg`, but will with `apt purge pkg`. This array should be filled with file paths (without the leading slash), and every file in it will be set as a configuration file. Do not include any files that will be unpacked in `/etc`, as that is already handled by dpkg. There is one special exception you may add to a key, and that is a leading `r:`, which instructs dpkg to **delete** that file on the next upgrade. If you include `r:` in a key, that file _cannot_ appear in the binary package.
 
 #### `priority`
 
@@ -341,14 +383,6 @@ Sets the [priority](https://www.debian.org/doc/debian-policy/ch-archive.html#s-p
 > [!CAUTION]
 > Do not include `priority` unless you know what you're attempting to do.
 
-#### `maintainer`
-
-An array of keys that contain the name and contact email of the package maintainer(s). The primary maintainer of the package should be listed first, and others after them. The keys take the form like this:
-
-```bash
-"my name <email here>"
-```
-
 #### `mask`
 
 An array containing `apt` or `pacstall` package names. Once this package is installed, anything inside `mask` will be prevented from showing up in `apt` and `pacstall` search results, or anything relating to `dpkg`. Once the package is removed, the effect reverses and `mask` contents will be visible again.
@@ -356,29 +390,9 @@ An array containing `apt` or `pacstall` package names. Once this package is inst
 > [!CAUTION]
 > Do not use `mask` unless you know what you're doing.
 
-#### `provides`
-
-A list of packages that this package can satisfy as a dependency. For instance, the package `foobar-plus` could satisfy `foobar`, so you would have this:
-
-```bash
-provides=("foobar")
-```
-
-This array can be enhanced by `$arch` and/or `$DISTRO`.
-
-#### `incompatible`
-
-This array is a list of distros/versions that cannot be used to build this package, for example due to outdated dependencies. Elements follow a schema of `$distro:$version`, where either `$distro` or `$version` can be a glob character ('\*'), but not both. `$version` can be a distro name (`jammy`, `noble`, `sid`, etc) or a version number (`22.04`, `16.04`, etc).
-
-#### `compatible`
-
-This is the opposite of [incompatible](#incompatible). `compatible` will only build on distros/versions found inside.
-
-#### `license`
-
-An array of licenses that this package is licensed under. Valid licenses are listed in https://spdx.org/licenses/. Custom licenses can be included with the prefix `custom:`.
-
 ---
+
+### Function Descriptions: Packaging Functions
 
 #### `prepare`
 
@@ -395,6 +409,10 @@ This function is run to run sanity checks on packages, typically coming from the
 #### `package`
 
 This function is used to install the package to its staging area. The most important part of this function is to install to `${pkgdir}`. Check your build system for how to install to a certain root directory. The starting location will always be `${srcdir}`.
+
+---
+
+### Function Descriptions: Maintainer Scripts
 
 #### `pre_remove`
 
@@ -422,7 +440,7 @@ This function is run after a package upgrade. The same rules from `pre_upgrade` 
 
 ---
 
-### Pacscript name
+### Pacscript Name and Formatting
 
 You need to save your script file as `${pkgname}.pacscript`. To add a package to `pacstall-programs`, fork the repository, and create a directory `packages/${pkgname}`; then, add `${pkgname}.pacscript` inside it. You also must edit the file at the head of the repository called [packagelist](https://github.com/pacstall/pacstall-programs/blob/master/packagelist), and add your new `${pkgname}` to the list. Finally, create a pull request.
 
