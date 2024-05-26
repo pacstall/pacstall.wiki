@@ -11,7 +11,6 @@
     - [101.4 Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)
     - [101.5 Maintaining a Package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-Package)
 * [Tips: Build Systems](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems)
-* [Tips: Common Practices](https://github.com/pacstall/pacstall/wiki/Common-Pacscript-practices)
 
 ### Contributing
 * [How to contribute](https://github.com/pacstall/pacstall/wiki/How-to-contribute)
