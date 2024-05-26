@@ -94,4 +94,4 @@ post_remove() {
 }
 ```
 
-### [ [Next Section: Variables](https://github.com/pacstall/pacstall/wiki/Variables) ]
+### [ [Next Section: Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables) ]
