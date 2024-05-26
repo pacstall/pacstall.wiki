@@ -152,14 +152,40 @@ This is an array with URLs as elements. These will be downloaded by pacstall bef
 
 Inside a `source` array, you have the following schema:
 
-- Elements can be optionally prefixed with `dest::` which will instruct pacstall to download that source into a file/directory of the name `dest`.
+- Elements can be optionally prefixed with `dest::` which will instruct pacstall to download (or copy) that archive to the name `dest`.
+    - Note that `dest` is **not** where the final *extracted* output of a download would be, but where the download is *going to*.
 - Git sources must have their URL prefixed with `git+` if the URL does not end with `.git`.
 - Git sources may end in `#branch=`, `#tag=`, or `#commit=`, followed by their respective contents.
-  An example with every option added (not functional) would look like:
+    - If this is not provided, then it is assumed to clone from `HEAD` of the repository. This is often the `master` or `main` branch.
+- To use sources relative in location to the pacscript, there are two main options:
+    - Use `file://` for installing local archives relative to the pacscript. Generally will look like `file://${PWD}/example.zip` or `file:///home/pacstall/example.zip`.
+    - For installing files relative to the pacscript from the `pacstall-programs` repository, list the file plainly, like `"example.desktop"`. The file should be stored in the same folder as the pacscript, in `packages/${pkgname}/`. This is useful for avoiding large echos in pacscripts, but should only be used for standard text files, or potentially small images for icons. Larger archives should be stored externally.
+- Deb sources can only be provided one entry. More complex array options are described below.
+
+An example with every option added (not functional) would look like:
 
 ```bash
 custom-location.zip::git+file://example.com/archive.tar.xz?h=file#branch=master
 ```
+
+Extraction method is calculated from the initial url basename and not `dest`, so an example like above would still extract with the correct method. The following extensions can be extracted by default:
+- `*.zip`
+- `*.tar.gz`/`*.tgz`
+- `*.tar.bz2`/`*.tbz2`
+- `*.tar.xz`/`*.txz`
+- `*.tar.zst`/`*.tzst`
+- `*.gz`
+- `*.bz2`
+- `*.xz`
+- `*.lz`
+- `*.lzma`
+- `*.zst`
+- `*.7z`
+- `*.rar`
+- `*.lz4`
+- `*.tar`
+
+If using an archive that contains a `*.tar.*` extension that is not covered by any of the above listed, pacstall will attempt to extract it with the regular `*.tar` method. If pacstall does not recognize the extension, it will not try to extract it. If you do not want to extract a certain source, see [noextract](#noextract).
 
 You may define architecture specific sources like `source_$arch`, and you can define distro sources like `source_$DISTRO`, where `$DISTRO` can be either `ubuntu` or `debian`, or a codename of a release, such as `jammy` or `bookworm`. If you want to combine both a distro and architecture, you may do `source_${DISTRO}_${arch}`. A CI maintained file in [pacstall/pacstall-programs](https://github.com/pacstall/pacstall-programs/blob/master/distrolist) will provide an up-to-date list of the supported releases.
 
@@ -240,7 +266,7 @@ This is an array used to declare optional dependencies. Everything from [depends
 
 #### `pacdeps`
 
-This is an array that is used to declare dependencies on other pacstall packages. Functionally, they will be installed like [makedepends](#makedepends) (before building) and will be logged like [depends](#depends) (required).
+This is an array that is used to declare dependencies on other pacstall packages. Functionally, they will be installed like [makedepends](#makedepends) (before building) and will be logged like [depends](#depends) (required). Unlike the other `*depends` arrays, these **cannot** use version constraints, but may still be enhanced by `$arch` and/or `$DISTRO`.
 
 #### `breaks`
 
