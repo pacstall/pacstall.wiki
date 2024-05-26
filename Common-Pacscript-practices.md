@@ -33,25 +33,6 @@ In this example:
  - Additionally, because we want our symlink to be contained within the package, we create it inside of `${pkgdir}`.
  - This means created symlinks cannot be run inside of `{prepare,build,package}`, only once installed.
 
-## Handling `$CARCH`
-Handling `CARCH` should be done with a case statement:
-```bash
-arch=('amd64' 'arm64')
-case "${CARCH}" in
-  amd64)
-    url="..."
-    hash="..."
-    ;;
-  arm64)
-    url="..."
-    hash="..."
-    ;;
-  *)
-    return 1
-    ;;
-esac
-```
-
 ## Handling user files
 Rarely will you ever need or want to touch the users home directory, and we encourage you to not touch it, however if you *need* to (and only as a last ditch attempt), you can handle files (such as configs, but never application data) like so:
 ```bash
