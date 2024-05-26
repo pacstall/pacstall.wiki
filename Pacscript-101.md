@@ -95,7 +95,7 @@ post_remove() {
 
 ---
 
-### Variable Descriptions: Package Info
+### Variables: Package Info
 
 #### `pkgname`
 
@@ -184,7 +184,7 @@ An array of keys that contain the name and contact email of the package maintain
 
 ---
 
-### Variable Descriptions: Package Sources
+### Variables: Package Sources
 
 #### `source`
 
@@ -280,7 +280,7 @@ In dpkg, files in `/etc` are set as "configuration files", meaning that by defau
 
 ---
 
-### Variable Descriptions: Package Dependencies
+### Variables: Package Dependencies
 
 #### `depends`
 
@@ -318,7 +318,7 @@ This is an array that is used to declare dependencies on other pacstall packages
 
 ---
 
-### Variable Descriptions: Package Relations
+### Variables: Package Relations
 
 #### `breaks`
 
@@ -392,7 +392,7 @@ An array containing `apt` or `pacstall` package names. Once this package is inst
 
 ---
 
-### Function Descriptions: Packaging Functions
+### Functions: Packaging Scripts
 
 #### `prepare`
 
@@ -412,7 +412,7 @@ This function is used to install the package to its staging area. The most impor
 
 ---
 
-### Function Descriptions: Maintainer Scripts
+### Functions: Maintainer Scripts
 
 #### `pre_remove`
 
