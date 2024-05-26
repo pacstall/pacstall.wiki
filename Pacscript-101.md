@@ -1,3 +1,7 @@
+#### [Pacscript 101: Creating a Pacscript](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
+##### [101.1 Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables) | [101.2 Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions) | [101.3 Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling) | [101.4 Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)  | [101.5 Maintaining a Package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-Package)
+---
+
 ## Creating a Pacscript
 
 This page is a reference page containing most variables/arrays/functions that a person should reasonably expect to have when creating a pacscript. Below is a list of every base variable/function/array. Each will be explained in the sections that follow.
