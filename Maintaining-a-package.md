@@ -3,7 +3,13 @@ Use an automated tool like [Pacup](https://github.com/pacstall/pacup).
 
 OR
 
-Make sure you are on the latest commit (fetch upstream) and change the `pkgver`, `url`, and `hash` (if used). Then make a PR and use the label `update pkg`.
+Make sure you are on the latest commit (fetch upstream) and change the `pkgver`, `source`, and `*sums` (if used).
+
+
+Either way, then make a PR and use the label:
+```
+upd(pkgname): `oldver` -> `newver`
+```
 
 #### Other
 
@@ -21,4 +27,4 @@ Our CI is pretty good at replicating a real environment, but it has some issues,
 - systemd in numerous regards, but especially with networking
 - Unprivileged user running (essentially root user privileges without being root)
 
-Some of these we can and are fixing, but some cannot be avoided. For this situation, we have a tool called [pacstall-qa](https://github.com/pacstall/pacstall-qa). It allows you to easily install package(s) from any open PR. If you know a certain package you are updating will have any issues in the CI, use `pacstall-qa` and upload the terminal output in your PR description.
+Some of these we can and are fixing, but some cannot be avoided. For this situation, we have the function `pacstall -Qa`. It allows you to easily install package(s) from any open PR. If you know a certain package you are updating will have any issues in the CI, use `pacstall -Qa` and upload the terminal output in your PR description.
