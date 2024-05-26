@@ -5,8 +5,8 @@
 
 ### Pacscripts
 * [Pacscript 101](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
-    - [Variables](https://github.com/pacstall/pacstall/wiki/Variables)
-    - [Functions](https://github.com/pacstall/pacstall/wiki/Functions)
+    - [Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables)
+    - [Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions)
     - [Styling](https://github.com/pacstall/pacstall/wiki/Styling)
     - [Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/Submitting-a-Pacscript)
     - [Maintaining a package](https://github.com/pacstall/pacstall/wiki/Maintaining-a-package)
