@@ -5,11 +5,11 @@
 
 ### Pacscripts
 * [Pacscript 101](https://github.com/pacstall/pacstall/wiki/Pacscript-101)
-    - [Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables)
-    - [Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions)
-    - [Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling)
-    - [Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)
-    - [Maintaining a package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-package)
+    - [101.1 Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables)
+    - [101.2 Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions)
+    - [101.3 Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling)
+    - [101.4 Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)
+    - [101.5 Maintaining a Package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-Package)
 * [Build systems](https://github.com/pacstall/pacstall/wiki/Different-package-build-systems)
 * [Common Pacscript practices](https://github.com/pacstall/pacstall/wiki/Common-Pacscript-practices)
 
