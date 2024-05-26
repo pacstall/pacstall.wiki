@@ -1,3 +1,5 @@
+## Variables
+
 ### Built-in Variables
 
 | Variable Name   | Purpose                                                            | Value                                                                 | Notes                                                                                     |
