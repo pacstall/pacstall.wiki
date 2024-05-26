@@ -40,19 +40,23 @@ compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04') # Inverse of $inc
 license=('LGPL-2.1-or-later') # Array of licenses
 
 prepare() {
+  cd "${pkgname}-${pkgver}"
   ./autogen.sh
   ./configure
 }
 
 build() {
+  cd "${pkgname}-${pkgver}"
   make -j"${NCPU}" # Use this wherever you'd usually use $(nproc)
 }
 
 check() {
+  cd "${pkgname}-${pkgver}"
   make checks
 }
 
 package() {
+  cd "${pkgname}-${pkgver}"
   # It is recommended for paths to be condensed with
   # variables and to be wrapped by double quotes
   make install DESTDIR="${pkgdir}"
@@ -61,17 +65,18 @@ package() {
   install -Dm755 "${pkgname}" -t "${pkgdir}/usr/bin"
 }
 
-post_install() {
-  echo "Do post-install stuff here"
+pre_install() {
+  echo "Do pre-unpacking stuff here"
+}
+
+post_upgrade() {
+  # run if a previous version of this package exists
+  echo "Do post-upgrade stuff here"
 }
 
 post_remove() {
   # remove directories that are not removed during removal
   rm -rf somedir
-}
-
-pre_install() {
-  echo "Do pre-unpacking stuff here"
 }
 ```
 
@@ -81,7 +86,7 @@ pre_install() {
 | --------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `pkgdir`        | Staging area for pacscripts                                        | `/usr/src/pacstall/${pkgname}`                                        |                                                                                           |
 | `srcdir`        | Download area for pacscripts and starting area for functions       | `/tmp/pacstall/${pkgname}~${pkgver}`                                  |                                                                                           |
-| `_archive`      | Directory of first source key                                      | `${srcdir}/location`, where `location` is directory of `${source[0]}` | Deprecated for new scripts.                                                               |
+| `_archive`      | Directory of first source key                                      | `${srcdir}/location`, where `location` is directory of `${source[0]}` extracted | Deprecated for new scripts, unless defined explicitly in the pacscript.        |
 | `homedir`       | The home directory of the running user regardless of who calls it. | `/home/$USER/`                                                        |                                                                                           |
 | `CARCH`         | Current architecture running                                       | `$ dpkg --print-architecture`                                         |                                                                                           |
 | `NCPU`          | User overridable core count                                        | `$ nproc` or set by `${PACSTALL_BUILD_CORES}`                         |                                                                                           |
@@ -325,13 +330,16 @@ In dpkg, files in `/etc` are set as "configuration files", meaning that by defau
 
 #### `priority`
 
-Sets the [priority](https://www.debian.org/doc/debian-policy/ch-archive.html#s-priorities) of a package. Do not include this unless you know what you're attempting to do. It can have the following values if included:
+Sets the [priority](https://www.debian.org/doc/debian-policy/ch-archive.html#s-priorities) of a package. It can have the following values if included:
 
 1. `essential`
 2. `required`
 3. `important`
 4. `standard`
 5. `optional`
+
+> [!CAUTION]
+> Do not include `priority` unless you know what you're attempting to do.
 
 #### `maintainer`
 
@@ -346,7 +354,7 @@ An array of keys that contain the name and contact email of the package maintain
 An array containing `apt` or `pacstall` package names. Once this package is installed, anything inside `mask` will be prevented from showing up in `apt` and `pacstall` search results, or anything relating to `dpkg`. Once the package is removed, the effect reverses and `mask` contents will be visible again.
 
 > [!CAUTION]
-> Do not use this unless you know what you're doing.
+> Do not use `mask` unless you know what you're doing.
 
 #### `provides`
 
@@ -374,43 +382,43 @@ An array of licenses that this package is licensed under. Valid licenses are lis
 
 #### `prepare`
 
-This function is run to prepare a package for building.
+This function is run to prepare a package for building. The starting location will always be `${srcdir}`.
 
 #### `build`
 
-This function is run to compile/build a package. Use multicore building whenever possible. You get get the amount of cores with the variable `${NCPU}`.
+This function is run to compile/build a package. Use multicore building whenever possible. You get get the amount of cores with the variable `${NCPU}`. The starting location will always be `${srcdir}`.
 
 #### `check`
 
-This function is run to run sanity checks on packages, typically coming from the projects testing suite.
+This function is run to run sanity checks on packages, typically coming from the projects testing suite. The starting location will always be `${srcdir}`.
 
 #### `package`
 
-This function is used to install the package to its staging area. The most important part of this function is to install to `${pkgdir}`. Check your build system for how to install to a certain root directory.
+This function is used to install the package to its staging area. The most important part of this function is to install to `${pkgdir}`. Check your build system for how to install to a certain root directory. The starting location will always be `${srcdir}`.
 
 #### `pre_remove`
 
-This function is run before the a package is removed.
+This function is run before the a package is removed. It is the [Debian `prerm` script](https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html).
 
 #### `pre_install`
 
-This function is run before the deb unpacks onto the system.
+This function is run before the deb unpacks onto the system. It is the Debian `preinst` script.
 
 #### `pre_upgrade`
 
-This function is run before a package upgrade.
+This function works just like `pre_install`, but runs instead if the package is already on the system. If `pre_install` is provided but not `pre_upgrade`, then `pre_install` runs as `pre_upgrade`. If only `pre_upgrade` is provided, then it will not run on initial install, but will on every upgrade after.
 
 #### `post_remove`
 
-This function is run after the package is removed.
+This function is run after the package is removed. It is the Debian `postrm` script.
 
 #### `post_install`
 
-This function is run after the package is installed.
+This function is run after the package is installed. It is the Debian `postinst` script.
 
 #### `post_upgrade`
 
-This function is run after a package upgrade.
+This function is run after a package upgrade. The same rules from `pre_upgrade` and `pre_install` apply for `post_upgrade` and `post_install`.
 
 ---
 
@@ -438,7 +446,7 @@ You can use the function [ask](https://github.com/pacstall/pacstall-programs/blo
 
 Try not to use the `fancy_message` function.
 
-If you _must_ modify the user's home directory in `post_install` or `post_remove`, use the `$homedir` variable provided by pacstall as a substitute for `$HOME` or `~`.
+If you _must_ modify the user's home directory in `post_install`, `post_upgrade`, or `post_remove`, use the `$homedir` variable provided by pacstall as a substitute for `$HOME` or `~`.
 
 You must not use features that are not in the master branch (latest release of Pacstall).
 
