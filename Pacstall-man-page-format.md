@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.2.0 Slime
-date: June 7, 2024
+footer: Pacstall 5.2.1 Lemon-Lime-Flavored Non-Caffeinated Soft Drink
+date: June 8, 2024
 ---
 
 # NAME
@@ -224,7 +224,7 @@ The Pacstall team (pacstall@pm.me)
 - 0oAstro
 ```
 
-Then run:
+Write this to `misc/pacstall.md`. Then run:
 ```bash
-pandoc --standalone --to man pacstall.md -o pacstall.8 && gzip --force -9n pacstall.8 && rm pacstall.md
+pandoc --standalone --to man pacstall.md -o pacstall.8 && rm pacstall.md
 ```
