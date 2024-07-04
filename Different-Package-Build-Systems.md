@@ -4,7 +4,7 @@ As you are making Pacscripts with certain build systems, such as Cargo, CMake, M
 
 #### Cargo
 There are a couple practices that should be used when using Cargo, such as:
-* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the `--locked` flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
+* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Use `-j"${NCPU}"` to build with all cores.
 
@@ -25,9 +25,9 @@ package() {
 ```
 
 #### Meson
-* Set the package prefix to `/usr` using `--prefix=/usr`.
-* Set the buildtype to `release`, using `--buildtype=release`.
-* Install using `DESTDIR`.
+* Set the package prefix to `/usr` using `--prefix=/usr` (as to not default to `/usr/local` as mandated by [Debian packaging guidelines](https://www.debian.org/doc/debian-policy/ch-opersys.html#site-specific-programs)).
+* Set the buildtype to `release`, using [`--buildtype=release`](https://mesonbuild.com/Builtin-options.html#core-options).
+* Install using [`DESTDIR`](https://www.gnu.org/software/make/manual/html_node/DESTDIR.html).
 
 All together, your Pacscript should look similar to this:
 ```bash
