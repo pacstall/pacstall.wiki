@@ -206,7 +206,7 @@ If you find any bugs in Pacstall itself, please submit a bug request at <**https
 
 If you find any bugs in a Pacscript, please submit a bug request at <**https://github.com/pacstall/pacstall-programs/issues**>.
 
-The main method Pacstall developers and users uses to communicate with each other is through Discord (<**https://discord.gg/yzrjXJV6K8**>), but we provide a Matrix instance as well (<**https://matrix.to/#/#pacstall:matrix.org**>).
+The main method Pacstall developers and users uses to communicate with each other is through Discord, but you may also communicate through GitHub issues.
 
 # AUTHORS
 The Pacstall team (pacstall@pm.me)
