@@ -42,6 +42,7 @@ provides=('foo') # Provides virtual package that satisfies $provides as a depend
 incompatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04') # List of incompatible distros/versions
 compatible=('debian:stretch' 'debian:sid' '*:jammy' '*:20.04') # Inverse of $incompatible
 license=('LGPL-2.1-or-later') # Array of licenses
+external_connection=true # Allow internet access during compilation process
 
 prepare() {
   cd "${pkgname}-${pkgver}"
