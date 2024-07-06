@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.2.1 Lemon-Lime-Flavored Non-Caffeinated Soft Drink
-date: June 8, 2024
+footer: Pacstall 5.3.0 Phthalo
+date: July 6, 2024
 ---
 
 # NAME
@@ -52,6 +52,10 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 >> $ **pacstall -I** "**alacritty**@*user*/*reponame*" # Install **alacritty** from <**https://github.com/user/reponame**>
 
 >> $ **pacstall -I neofetch.pacscript** # Install **neofetch** from local pacscript
+
+>> $ **pacstall -I parent:pkgbase** # Install all pkgnames in the pkgbase named **parent**
+
+>> $ **pacstall -I parent:child** # Install only the pkgname **child** from the pkgbase **parent**
 
 **-R**, **\--remove**
 : Removes a given package from system. For example:
