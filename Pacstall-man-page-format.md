@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.3.1 Skobeloff
-date: July 7, 2024
+footer: Pacstall 5.3.2 Verdigris
+date: July 8, 2024
 ---
 
 # NAME
