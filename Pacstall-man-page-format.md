@@ -3,7 +3,7 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.3.2 Verdigris
+footer: Pacstall 5.3.3 Keppel
 date: July 8, 2024
 ---
 
