@@ -268,9 +268,94 @@ The Pacstall team (pacstall@pm.me)
 - oklopfer
 
 - 0oAstro
+
+# SEE ALSO
+
+**pacstall(5)**
 ```
 
-Write this to `misc/pacstall.md`. Then run:
+```md
+---
+title: Pacstall
+section: 5
+header: General Commands Manual
+footer: Pacstall 5.4.0 Quinacridone
+date: August 4, 2024
+---
+
+# NAME
+
+Pacstall - Management Files
+
+# SYNOPSIS
+
+pacstallrepo - repository management file
+
+update - update management file
+
+# DESCRIPTION
+
+This manual page describes the format of the pacstallrepo and update file. These are
+simple text files which contain newline separated information. 
+
+
+# OPTIONS
+
+## pacstallrepo
+There is one optional component and one required component:
+
+> url @alias
+
+Where **alias** is optional.
+
+**url**
+
+This is the raw url to a git repository. 
+This should *not* end in **.git**. This *should* normally end in **user/reponame**.
+
+**alias**
+
+This takes the form of **@alias** where **alias** can be anything
+alphanumeric. This would be useful if you wanted to do something like
+**pacstall -I** pkg@pacstall vs **pacstall -I pkg@enhanced** where
+**pacstall** is the official repository and **enhanced** is your
+repository with additional modifications, instead of **pacstall** -I
+pkg@pacstall/pacstall-programs and **pacstall -I**
+pkg@me/pacstall-enhanced-repo.
+
+## update
+Usually this file does not need to be manually updated. If **pacstall -U .** on a
+local repository is run, it will be set to **pacstall master**. This is
+the format the update file takes:
+
+> username branch
+
+**username**
+
+Since Pacstall is hosted on GitHub, the update file does not support
+anything except GitHub, and **username** will take the username where a
+repository named **pacstall** is created inside.
+
+**branch**
+
+This is the branch name, usually master.
+
+# FILES
+
+/usr/share/pacstall/repo/pacstallrepo
+
+/usr/share/pacstall/repo/update
+
+# SEE ALSO
+
+**pacstall(8)**
+```
+
+Write the first to `misc/man/pacstall8.md`, and the second to `misc/man/pacstall5.md`. Then run:
 ```bash
-pandoc --standalone --to man pacstall.md -o pacstall.8 && rm pacstall.md
+# cd misc/man
+pandoc --standalone --to man pacstall8.md -o pacstall.8
+pandoc --standalone --to man pacstall5.md -o pacstall.5
+rm -f pacstall5.md pacstall8.md
+# cd ..
 ```
