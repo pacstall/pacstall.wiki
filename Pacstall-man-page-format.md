@@ -116,7 +116,7 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A https://raw.githubusercontent.com**/*user*/*repo*/*master*
 
->> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master* @*alias*
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master* *\@myrepo*
 
 >> $ **pacstall -A gitlab:user/repo**
 
@@ -136,12 +136,12 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A local:/home/user/local-repository**
 
->> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist** @*alias*
+>> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist** *\@myrepo*
 
 **-Rr**, **\--remove-repo**
 : Remove a given repository from **pacstall**. See *-A*, *\--add-repo* for syntax usage, swapping *-A* with *-Rr*. Passing just an alias can also prompt it to be removed:
 
->> $ **pacstall -Rr @*alias*
+>> $ **pacstall -Rr *\@myrepo*
 
 **-U**, **\--update**
 : Updates **pacstall** and needed scripts. Arguments to this flag are as follows: The *first* flag is the *username*, while the *second* flag is the *branch*. The second argument is optional as long as the first argument is given, however both the first and second arguments are optional together. If no argument for the *branch* is given, it will default to **master**.
@@ -303,7 +303,7 @@ simple text files which contain newline separated information.
 ## pacstallrepo
 There is one optional component and one required component:
 
-> *url* @*alias*
+> *url* *\@alias*
 
 Where **alias** is optional.
 
@@ -314,7 +314,7 @@ This should *not* end in **.git**. This *should* normally end in **user/reponame
 
 **alias**
 
-This takes the form of @**alias** where **alias** can be anything
+This takes the form of **\@alias** where **alias** can be anything
 alphanumeric. This would be useful if you wanted to do something like
 **pacstall -I** pkg@pacstall vs **pacstall -I pkg@enhanced** where
 **pacstall** is the official repository and **enhanced** is your
