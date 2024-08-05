@@ -298,13 +298,12 @@ update - update management file
 This manual page describes the format of the pacstallrepo and update file. These are
 simple text files which contain newline separated information. 
 
-
 # OPTIONS
 
 ## pacstallrepo
 There is one optional component and one required component:
 
-> url @alias
+> *url* @*alias*
 
 Where **alias** is optional.
 
@@ -315,7 +314,7 @@ This should *not* end in **.git**. This *should* normally end in **user/reponame
 
 **alias**
 
-This takes the form of **@alias** where **alias** can be anything
+This takes the form of @**alias** where **alias** can be anything
 alphanumeric. This would be useful if you wanted to do something like
 **pacstall -I** pkg@pacstall vs **pacstall -I pkg@enhanced** where
 **pacstall** is the official repository and **enhanced** is your
@@ -328,7 +327,7 @@ Usually this file does not need to be manually updated. If **pacstall -U .** on 
 local repository is run, it will be set to **pacstall master**. This is
 the format the update file takes:
 
-> username branch
+> *username* *branch*
 
 **username**
 
