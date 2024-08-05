@@ -318,9 +318,9 @@ This takes the form of **\@alias** where **alias** can be anything
 alphanumeric. This would be useful if you wanted to do something like
 **pacstall -I** pkg@pacstall vs **pacstall -I pkg@enhanced** where
 **pacstall** is the official repository and **enhanced** is your
-repository with additional modifications, instead of **pacstall** -I
-pkg@pacstall/pacstall-programs and **pacstall -I**
-pkg@me/pacstall-enhanced-repo.
+repository with additional modifications, instead of **pacstall -I**
+pkg@github:pacstall/pacstall-programs and **pacstall -I**
+pkg@github:me/pacstall-enhanced-repo, or other various long links.
 
 ## update
 Usually this file does not need to be manually updated. If **pacstall -U .** on a
