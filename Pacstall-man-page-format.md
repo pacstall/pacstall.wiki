@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 5.3.3 Keppel
-date: July 8, 2024
+footer: Pacstall 5.4.0 Quinacridone
+date: August 4, 2024
 ---
 
 # NAME
@@ -15,7 +15,9 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall** [**-P -K -B -Q -Nc -Ns**] **-I** *package* ...
 
-**pacstall -S** *term*
+**pacstall** [**-S -Sd**] *term*
+
+**pacstall -Si** *package*
 
 **pacstall** [**-P**] **-R** *package* ...
 
@@ -31,7 +33,7 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall** [**-P -K**] **-Up**
 
-**pacstall -Qi** *package* [*key*]
+**pacstall -Ci** *package* [*key*]
 
 **pacstall -Qa** *package*#*number*(@*metalink*)
 
@@ -45,11 +47,15 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 : Show the help message and exit.
 
 **-I**, **\--install**
-: Installs a given package from a repository, or a pacscript. The **-I** flag has the ability to install packages from an arbitrary repository, defaulting to GitHub. If multiple repositories are enabled, **pacstall** will default to **pacstall/pacstall-programs**, but you can still choose to install from another repository. You can also specify a local pacscript by including the '.pacscript' suffix. The following are valid examples of the **-I** flag:
+: Installs a given package from a repository, or a pacscript. The **-I** flag has the ability to install packages from the following repository providers: *github:*, *gitlab:*, *sourcehut:*, *codeberg:*. Other git providers may use a direct link. These must be added beforehand to the repository list with **-A**/**--add-repo**. If multiple repositories are enabled, **pacstall** will default to **pacstall/pacstall-programs**, but you can still choose to install from another repository. You can also specify a local pacscript by including the '.pacscript' suffix. The following are valid examples of the **-I** flag:
 
 >> $ **pacstall -I neofetch** # Install **neofetch**
 
->> $ **pacstall -I** "**alacritty**@*user*/*reponame*" # Install **alacritty** from <**https://github.com/user/reponame**>
+>> $ **pacstall -I** "**alacritty**@*github*:*user*/*reponame*" # Install **alacritty** from <**https://github.com/user/reponame**>
+
+>> $ **pacstall -I** "**alacritty**@**https://raw.githubusercontent.com/user/reponame/master** # Install **alacritty** from the raw link
+
+>> $ **pacstall -I** "**alacritty**@**myrepo** # Install **alacritty** from the @**myrepo** alias
 
 >> $ **pacstall -I neofetch.pacscript** # Install **neofetch** from local pacscript
 
@@ -65,14 +71,34 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 >> $ **pacstall -R** *neofetch*
 
 **-S**, **\--search**
-: Searches for a given package from all available repositories. A clickable hyperlink to the repositories containing the packages are displayed in VTE terminals. Other repositories can be added using the **-A** flag.
+: Searches for a given package from all available repositories. A clickable hyperlink to the repositories containing the packages are displayed in VTE terminals. Other repositories can be added using the **-A** flag. To search in a specific repository, use the **@** separator.
 
 >> $ **pacstall -S** *-git* # search for all git packages
 
->> $ **pacstall -S** *-bin* # search for all binary packages
+>> $ **pacstall -S** *-bin*@*github*:*user*/*reponame*" # search for all binary packages from <**https://github.com/user/reponame**>
+
+**-Sd**, **\--search-description**
+: Like search, but both displays descriptions on output, and searches through descriptions upon the query. To do a case-sensitive search, use quotes within quotes ("''" or '""').
+
+>> $ **pacstall -Sd** *browser* # search for all packages which have browser in their name or description
+
+>> $ **pacstall -Sd** *"'Browser'"* # search for all packages which have Browser in their description
+
+**-Si**, **\--search-info**
+: Display metadata (SRCINFO) of a remote package. Only accepts real package names.
+
+>> $ **pacstall -Si neofetch** # Search **neofetch** info
+
+>> $ **pacstall -Si** "**alacritty**@*github*:*user*/*reponame*" # Search **alacritty** info from <**https://github.com/user/reponame**>
+
+>> $ **pacstall -Si** "**alacritty**@**https://raw.githubusercontent.com/user/reponame/master** # Search **alacritty** info from the raw link
+
+>> $ **pacstall -Si ${parent}:pkgbase** # Search all pkgnames in the pkgbase named **parent**
+
+>> $ **pacstall -Si ${parent}:${child}** # Search only the pkgname **child** from the pkgbase **parent**
 
 **-A**, **\--add-repo**
-: Add a given repository to **pacstall**. If a plain GitHub or GitLab link is given without a *branch*, **pacstall** will default to **master**, but you can specify a *branch*. Local repositories are also supported, which can be useful for testing pacscripts without pushing remotely, having a portable repository on a USB stick, custom/private applications, etc. The following commands are valid ways to add a repository:
+: Add a given repository to **pacstall**. If a plain GitHub or GitLab link is given without a *branch*, **pacstall** will default to **master**, but you can specify a *branch*. Local repositories are also supported, which can be useful for testing pacscripts without pushing remotely, having a portable repository on a USB stick, custom/private applications, etc. Additionally, an alias can optionally be linked to an added repository, so that it is easier to search and install from. The following commands are valid ways to add a repository:
 
 >> $ **pacstall -A https://github.com**/*user*/*repo*
 
@@ -82,17 +108,27 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A github:user/repo#branch**
 
+>> $ **pacstall -A github:user/repo** @*alias*
+
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*
 
 >> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**tree**/*branch*
 
 >> $ **pacstall -A https://raw.githubusercontent.com**/*user*/*repo*/*master*
 
->> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master*
+>> $ **pacstall -A https://gitlab.com**/*user*/*repo*/**-**/**raw**/*master* @*alias*
 
 >> $ **pacstall -A gitlab:user/repo**
 
 >> $ **pacstall -A gitlab:user/repo#branch**
+
+>> $ **pacstall -A sourcehut:user/repo**
+
+>> $ **pacstall -A sourcehut:user/repo#branch**
+
+>> $ **pacstall -A codeberg:user/repo**
+
+>> $ **pacstall -A codeberg:user/repo#branch**
 
 >> $ **pacstall -A file:///home/user/local-repository**
 
@@ -100,10 +136,12 @@ Pacstall is the AUR Ubuntu wishes it had. It takes the AUR and puts a spin on it
 
 >> $ **pacstall -A local:/home/user/local-repository**
 
->> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist**
+>> $ **pacstall -A https://myonlinerepository.com/directory_containing_packagelist** @*alias*
 
 **-Rr**, **\--remove-repo**
-: Remove a given repository from **pacstall**. See *-A*, *\--add-repo* for syntax usage, swapping *-A* with *-Rr*.
+: Remove a given repository from **pacstall**. See *-A*, *\--add-repo* for syntax usage, swapping *-A* with *-Rr*. Passing just an alias can also prompt it to be removed:
+
+>> $ **pacstall -Rr @*alias*
 
 **-U**, **\--update**
 : Updates **pacstall** and needed scripts. Arguments to this flag are as follows: The *first* flag is the *username*, while the *second* flag is the *branch*. The second argument is optional as long as the first argument is given, however both the first and second arguments are optional together. If no argument for the *branch* is given, it will default to **master**.
@@ -137,10 +175,12 @@ The following are valid examples:
 
 >> $ **pacstall -D neofetch**@*user*/*reponame* # This downloads the neofetch pacscript from <**https://github.com/user/reponame**>
 
-**-Qi**, **\--query-info**
-: Display metadata of an installed package. Supply a key from the output to get it's value. If a key has spaces in it, replace them with an underscore. For example:
+**-Ci**, **\--cache-info**
+: Display metadata of an installed package. Supply a key from the output to get it's value, or no key to get all values. If a key has spaces in it, replace them with an underscore. For example:
 
->> $ **pacstall -Qi** *neofetch* *install_type*
+>> $ **pacstall -Ci** *neofetch* *install_type*
+
+>> $ **pacstall -Ci** *alacritty*
 
 **-Qa**, **\--quality-assurance**
 : Test a package from a PR downstream, before it is merged. Used like:
