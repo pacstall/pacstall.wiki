@@ -358,3 +358,14 @@ pandoc --standalone --to man pacstall5.md -o pacstall.5
 rm -f pacstall5.md pacstall8.md
 # cd ..
 ```
+
+To update `misc/po/pacstall.pot` (when new `fancy_message`s are added):
+
+```bash
+heading=('#, fuzzy' 'msgid ""' 'msgstr ""' '"MIME-Version: 1.0\n"' '"Content-Type: text/plain; charset=UTF-8\n"' '"Content-Transfer-Encoding: ENCODING\n"' '"Plural-Forms: nplurals=2; plural=n != 1;\n"')
+printf '%s\n' "${heading[@]}" > misc/po/pacstall.pot
+for i in pacstall misc/scripts/*.sh; do
+  bash --dump-po-strings "${i}" >> misc/po/pacstall.pot
+done
+msguniq misc/po/pacstall.pot -o misc/po/pacstall.pot
+```
