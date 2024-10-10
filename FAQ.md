@@ -37,3 +37,8 @@ They have minimal overhead on the system, have decent theming support, are endor
 
 ## The AUR is a security nightmare! Why should I trust you?
 The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing extremely outdated packages. But unlike the AUR where anyone can push a package, we do a small review beforehand to check for any suspicious activity, and that the package is up to reasonable standards like formatting, bash safety, etc.
+
+## Other Issues
+
+### Pacstall is not working on WSL
+This is a known "issue" and can be resolved usually by passing the `--no-sandbox` flag to pacstall ([#6497](https://github.com/pacstall/pacstall-programs/issues/6497), [#6301](https://github.com/pacstall/pacstall-programs/issues/6301)).
