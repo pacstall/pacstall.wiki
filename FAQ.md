@@ -1,5 +1,7 @@
 ## Does Pacstall work on Debian based distros?
-Pacstall is intended for use on Ubuntu based distributions, however most of the packages in our repository work on Debian. A couple Pacscripts may not work as they might have outdated dependencies or a dependency name change, but for the most part, Pacstall does work fine on Debian.
+Pacstall is intended for use on Ubuntu based distributions, however most of the packages in our repository work on Debian. A couple pacscripts may not work as they might have outdated dependencies or a dependency name change, but for the most part, Pacstall does work fine on Debian. We actively are working on making it easier to distinguish packages that work on Ubuntu and not Debian and vice-versa.
+
+If you want to make your own repository that is specialized for Debian, you can do that. Just remember that for the official repo, everything above applies.
 
 ### Does Pacstall work on non-systemd distros, such as Devuan?
 Some packages use systemd commands in their post-install hooks, so you can edit those out of the Pacscript before installing it. This will obviously mean that some packages will not function immediately after installation, but you could create the respective service files for your init system or manually run those commands.
@@ -15,7 +17,7 @@ We believe Pacstall to be complementary to the official repos of your respective
 
 ## Well what about universal packaging methods like AppImages, Snaps, and Flatpaks?
 
-[We support AppImages in Pacstall](https://pacstall.dev/packages?page=0&size=25&sortBy=default&sort=asc&filter=-app&filterBy=name), as they aren’t technically a packaging system, and more of just a universal method of executing software the same on all Linux distributions.
+[We support AppImages in Pacstall](https://pacstall.dev/packages?filter=-app&filterBy=name), as they aren’t technically an integrated packaging system, and more of just a universal method of executing software the same on all Linux distributions.
 
 Next are Snaps.
 They have many problems:
@@ -25,7 +27,7 @@ They have many problems:
 4. They have a main [proprietary store/server](https://snapcraft.io/), which means if you want to distribute your software as a snap, that is the only method of doing so.
 5. They do not integrate well with your theming and look foreign in your desktop environment.
 6. They are notoriously difficult to uninstall, especially the snap daemon.
-7. ~~They update the applications automatically by default, and the *only* way to delay (you cannot fully prevent updates) them is to set your connection to metered, which can have other unintended side-effects.~~ Snap will soon allow packages to not be upgraded automatically.
+7. ~~They update the applications automatically by default, and the *only* way to delay (you cannot fully prevent updates) them is to set your connection to metered, which can have other unintended side-effects.~~ Snap will soon allow packages to not be upgraded automatically (took 8 years to accomplish).
 8. They require systemd to function.
 9. If AppArmor is not installed on your system, snaps will run in *devel* mode, meaning they have the same system access as native packages, and will silently function like so without warning.
 
