@@ -7,6 +7,7 @@ There are a couple practices that should be used when using Cargo, such as:
 * Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Use `-j"${NCPU}"` to build with all cores.
+* Trying not to fiddle with build flags enabled in `Cargo.toml`. We believe that upstream knows best for their package and therefore try not to mess with their setup. The one exception is [feature flags](https://doc.rust-lang.org/cargo/reference/features.html).
 
 All together, your command to build the package should be this:
 ```bash
