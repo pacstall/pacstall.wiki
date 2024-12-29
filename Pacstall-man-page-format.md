@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.0.0 Phlox
-date: December 28, 2024
+footer: Pacstall 6.0.1 RazzleDazzle
+date: December 29, 2024
 ---
 
 # NAME
@@ -279,8 +279,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.0.0 Phlox
-date: December 28, 2024
+footer: Pacstall 6.0.1 RazzleDazzle
+date: December 29, 2024
 ---
 
 # NAME
