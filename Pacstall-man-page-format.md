@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.0.2 Bonbon
-date: December 30, 2024
+footer: Pacstall 6.1.0 Xanthous
+date: January 14, 2024
 ---
 
 # NAME
@@ -13,7 +13,7 @@ Pacstall - The AUR for Ubuntu
 # SYNOPSIS
 **pacstall -V**
 
-**pacstall** [**-P -K -B -Q -Nc -Ns**] **-I** *package* ...
+**pacstall** [**-x**] [**-P -K -B -Q -Nc -Ns**] **-I** *package* ...
 
 **pacstall** [**-S -Sd**] *term*
 
@@ -215,6 +215,13 @@ The following are valid examples:
 **-Ns**, **\--nosandbox**
 : Add this flag alongside **-I** and **-Up** to build without bwrap. This flag should be used with caution, and can lead to potential unwanted harm on a system. It is intended for use in environments such as chroot which have other levels of isolation.
 
+**-x**, **\--debug**
+: Add this flag alongside other commands to produce a verbose debug output for Pacstall's execution. Must be separate and used as the first argument. For example:
+
+>> $ **pacstall -x -I** *foobar* # produce debug output directly to terminal
+
+>> $ BASH_XTRACEFD=3 **pacstall -x -I** *foobar* 3>*/tmp/pac-debug.log* # produce debug output to external file
+
 # ENVIRONMENT
 **DISABLE_PROMPTS**
 : Equivalent of the **-P** flag.
@@ -279,8 +286,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.0.2 Bonbon
-date: December 30, 2024
+footer: Pacstall 6.1.0 Xanthous
+date: January 14, 2024
 ---
 
 # NAME
