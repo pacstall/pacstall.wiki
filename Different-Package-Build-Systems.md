@@ -1,8 +1,8 @@
-### Introduction
+## Introduction
 
 As you are making Pacscripts with certain build systems, such as Cargo, CMake, Make, Meson, Poetry, Shell, etc, you should know of some best practices in order to get the most out of your scripts.
 
-#### Cargo
+### Cargo
 There are a couple practices that should be used when using Cargo, such as:
 * Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
@@ -25,7 +25,7 @@ package() {
 }
 ```
 
-#### Meson
+### Meson
 * Set the package prefix to `/usr` using `--prefix=/usr` (as to not default to `/usr/local` as mandated by [Debian packaging guidelines](https://www.debian.org/doc/debian-policy/ch-opersys.html#site-specific-programs)).
 * Set the buildtype to `release`, using [`--buildtype=release`](https://mesonbuild.com/Builtin-options.html#core-options).
 * Install using [`DESTDIR`](https://www.gnu.org/software/make/manual/html_node/DESTDIR.html).
@@ -46,7 +46,7 @@ package() {
 }
 ```
 
-#### Make
+### Make
 Generally, `make` follows a cycle that is very easy to follow. Check with upstream first if they use anything else before running `make`, but if they don't have that, generally you run:
 * `make -j"${NCPU}"` to build the package with all cores.
 * `make DESTDIR="${pkgdir}" install` to install the package to the staging area for package creation.
@@ -62,7 +62,7 @@ package() {
 }
 ```
 
-#### Binary
+### Binary
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
 ```bash
 package() {
