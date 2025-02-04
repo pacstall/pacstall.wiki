@@ -15,6 +15,9 @@
 ### Contributing
 * [How to contribute](https://github.com/pacstall/pacstall/wiki/How-to-contribute)
 
+### Repositories
+* [Maintaining a private repository](https://github.com/pacstall/pacstall/wiki/Maintaining-a-Private-Repo)
+
 ### For devs
 * [Manpage format](https://github.com/pacstall/pacstall/wiki/Pacstall-man-page-format)
 * [How to make a release](https://github.com/pacstall/pacstall/wiki/How-to-make-a-release)
