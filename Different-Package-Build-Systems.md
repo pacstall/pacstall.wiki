@@ -34,15 +34,15 @@ All together, your Pacscript should look similar to this:
 ```bash
 prepare() {
   # Use `build` as the build directory
-  meson build --buildtype=release --prefix=/usr
+  meson setup build/ --buildtype=release --prefix=/usr
 }
 
 build() {
-  ninja -C build -j"${NCPU}"
+  ninja -C build/ -j"${NCPU}"
 }
 
 package() {
-  DESTDIR="${pkgdir}" ninja -C build install
+  DESTDIR="${pkgdir}" ninja -C build/ install
 }
 ```
 
