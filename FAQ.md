@@ -1,5 +1,5 @@
 ## Does Pacstall work on Debian based distros?
-Pacstall is intended for use on Ubuntu based distributions, however most of the packages in our repository work on Debian. A couple pacscripts may not work as they might have outdated dependencies or a dependency name change, but for the most part, Pacstall does work fine on Debian. We actively are working on making it easier to distinguish packages that work on Ubuntu and not Debian and vice-versa.
+Pacstall is designed to work on any Linux distro that uses dpkg/apt, so Debian will work. But what most people are probably asking is "does the official repo work with Debian?", and the answer is "mostly". Many pacscripts will work by default, but some may have outdated dependencies, or are strictly incompatible. You should go and check whatever packages you want yourself.
 
 If you want to make your own repository that is specialized for Debian, you can do that. Just remember that for the official repo, everything above applies.
 
