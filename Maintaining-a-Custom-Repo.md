@@ -52,3 +52,31 @@ package-repository/
 Where `example-package{1,2}` are obviously optional, but included as an example for how pacscripts must be named along with the required `.SRCINFO` files. We also *highly* recommend using [pre-commit](https://pre-commit.ci/) to make sure committers updated `.SRCINFO`, `packagelist`, `srclist`, etc automatically when they commit. We also highly recommend that you use [our repository's pre-commit file](https://github.com/pacstall/pacstall-programs/blob/master/.pre-commit-config.yaml), which ensures a consistent style, and automatically updates the proper files when needed.
 
 ### Minimizing Breaking Changes
+
+Since your repository is (most likely) uncoupled from our repository, your packages and repository will not be updated by the time a new pacstall release comes out, which may entail breaking changes.
+
+#### Keeping our CI Files up to date
+
+The first major thing that you should keep in line with our repository are CI changes, which fall into two categories:
+
+1. GitHub specific changes (workflows, issue templates)
+2. Agnostic changes
+
+If you are hosting your repository on GitHub (or anything that consumes GitHub action workflows), you should pull both, but if you only care about keeping pacstall satisfied, only pull in agnostic changes.
+
+You can find these types of commits by cloning our repository, and grep the commit messages for `ci`, or if you know [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), the *type* is `ci`.
+
+#### Monitoring Pacstall Commits
+
+The next biggest thing to do is to monitor what commits come into pacstall, specifically breaking changes. You can get a list by running this command from an up to date repository of https://github.com/pacstall/pacstall:
+
+```bash
+git log $(git describe --tags --abbrev=0)..HEAD --oneline
+```
+
+And check for breaking changes, which are denoted at the start of commits either as:
+
+1. `feat!:`
+2. `feat(*bla*)!`
+
+Basically anything that has an exclamation mark before the colon is a breaking change, and you should read the commit to make sure you understand what this change will do to pacstall and how to prepare your repository for the changes.
