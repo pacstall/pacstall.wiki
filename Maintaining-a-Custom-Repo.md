@@ -55,7 +55,7 @@ Where `example-package{1,2}` are obviously optional, but included as an example 
 
 Since your repository is (most likely) uncoupled from our repository, your packages and repository will not be updated by the time a new pacstall release comes out, which may entail breaking changes.
 
-#### Keeping our CI Files up to date
+#### Keeping your CI Files up to date
 
 The first major thing that you should keep in line with our repository are CI changes, which fall into two categories:
 
