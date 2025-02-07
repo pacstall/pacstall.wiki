@@ -2,6 +2,8 @@
 
 As you are making Pacscripts with certain build systems, such as Cargo, CMake, Make, Meson, Poetry, Shell, etc, you should know of some best practices in order to get the most out of your scripts.
 
+For this guide, we are using the hypothetical directory `source/` as the directory where our sources were extracted to.
+
 ### Cargo
 There are a couple practices that should be used when using Cargo, such as:
 * Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
@@ -17,10 +19,12 @@ cargo build -j"${NCPU}" --release --locked
 and all together for installation of the binary would be:
 ```bash
 build() {
+  cd source/
   cargo build -j"${NCPU}" --release --locked
 }
 
 package() {
+  cd source/
   install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
 }
 ```
@@ -33,16 +37,46 @@ package() {
 All together, your Pacscript should look similar to this:
 ```bash
 prepare() {
+  cd source/
   # Use `build` as the build directory
   meson setup build/ --buildtype=release --prefix=/usr
 }
 
 build() {
+  cd source/
   ninja -C build/ -j"${NCPU}"
 }
 
 package() {
+  cd source/
   DESTDIR="${pkgdir}" ninja -C build/ install
+}
+```
+
+### Cmake
+CMake can be a little tricky because some projects have very specific instructions for building their package, so please check with upstream first before using this guide.
+
+Generally, you will want to:
+* Setup a build directory in `prepare()`.
+* Build inside that directory with a release flag and compile it.
+* `make install` after.
+
+All together, your pacscript might look like this:
+```bash
+prepare() {
+  cd source/
+  mkdir build/
+}
+
+build() {
+  cd source/build/
+  cmake -DCMAKE_BUILD_TYPE=Release ..
+  make -j"${NCPU}"
+}
+
+package() {
+  cd source/
+  make DESTDIR="${pkgdir}" install
 }
 ```
 
@@ -54,10 +88,12 @@ Generally, `make` follows a cycle that is very easy to follow. Check with upstre
 All together your Pacscript might look like this:
 ```bash
 build() {
+  cd source/
   make -j"${NCPU}"
 }
 
 package() {
+  cd source/
   make DESTDIR="${pkgdir}" install
 }
 ```
@@ -66,6 +102,7 @@ package() {
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
 ```bash
 package() {
+  cd source/
   install -Dm755 "binary" -t "${pkgdir}/usr/bin/"
   # Or to install to another name
   install -Dm755 "binary" "${pkgdir}/usr/bin/other_name"
