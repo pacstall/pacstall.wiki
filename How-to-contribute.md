@@ -14,6 +14,7 @@ Hello! Thanks for checking this out! There are many ways to contribute to Pacsta
 
 ### Pacscripts
 * Making a Pacscript for our repos is another great way to contribute. We made a great guide on [how pacscripts work](https://github.com/pacstall/pacstall/wiki/Pacscript-101) that you can follow.
+* You can also (and are encouraged) to review other people's pacscripts once you have a good grasp of how pacscripts work. This removes a lot of work for the main reviewers and will make other's PRs get merged quicker.
 
 ### Good first issues
 * You can look [here](https://github.com/pacstall/pacstall/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [here](https://github.com/pacstall/pacstall-programs/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc+label%3A%22package+request%22) to find basic tasks that are a good gateway to your first potential contribution.
