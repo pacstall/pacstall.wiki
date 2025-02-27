@@ -2,6 +2,8 @@
 
 As you are making Pacscripts with certain build systems, such as Cargo, CMake, Make, Meson, Poetry, Shell, etc, you should know of some best practices in order to get the most out of your scripts.
 
+Whenever possible, make sure to use the upstream developers build system to install files as well.
+
 For this guide, we are using the hypothetical directory `source/` as the directory where our sources were extracted to.
 
 ### Cargo
