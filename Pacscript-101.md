@@ -99,5 +99,12 @@ post_remove() {
   rm -rf somedir
 }
 ```
+
+### Other useful links
+
+* https://elsie19.github.io/Elsie19/2025-02-27-making-a-pacscript/
+* https://wiki.archlinux.org/title/PKGBUILD
+
 ---
+
 ### [ [Next Section: Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables) ]
