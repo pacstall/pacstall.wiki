@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.1.1 Butterscotch
-date: February 9, 2025
+footer: Pacstall 6.2.0 Picton
+date: March 6, 2025
 ---
 
 # NAME
@@ -29,9 +29,11 @@ Pacstall - The AUR for Ubuntu
 
 **pacstall -U** [*username branch*]
 
-**pacstall -L**
+**pacstall** [**-L -Lu**]
 
 **pacstall** [**-P -K**] **-Up**
+
+**pacstall -M** *package* [**hold unhold**]
 
 **pacstall -Ci** *package* [*key*]
 
@@ -164,6 +166,9 @@ The following are valid examples:
 **-L**, **\--list**
 : List installed packages.
 
+**-Lu**, **\--list-upgrades**
+: List available upgrades for packages.
+
 **-T**, **\--tree**
 : Display a tree graph of a package.
 
@@ -174,6 +179,13 @@ The following are valid examples:
 : Download pacscript to current directory. You can specify an arbitrary repository like so:
 
 >> $ **pacstall -D neofetch**@*user*/*reponame* # This downloads the neofetch pacscript from <**https://github.com/user/reponame**>
+
+**-M**, **\--mark**
+: Prevent an installed package from being checked for upgrades. The hold will then remain until this command is used on the package, or if the package is manually reinstalled or upgraded. Used like so:
+
+>> $ **pacstall -M** *neofetch* *hold* # marks neofetch to be held from upgrades
+
+>> $ **pacstall -M** *neofetch* *unhold* # marks neofetch to check for upgrades again
 
 **-Ci**, **\--cache-info**
 : Display metadata of an installed package. Supply a key from the output to get it's value, or no key to get all values. If a key has spaces in it, replace them with an underscore. For example:
@@ -186,7 +198,9 @@ The following are valid examples:
 : Test a package from a PR downstream, before it is merged. Used like:
 
 >> $ **pacstall -Qa** *firefox-bin*#*5853*
+
 >> $ **pacstall -Qa** *firefox-bin*#*5853*@*github:pacstall/pacstall-programs*
+
 >> $ **pacstall -Qa** *firefox-bin*@*github:pacstall/pacstall-programs*#*5853*
 
 : Where the *package* is given first, followed by the pull request *NUM*, separated by a *#*.
@@ -239,7 +253,10 @@ The following are valid examples:
 : Sets the downloading tool used. Can be set to `axel`, `wget`, `quiet-wget`, or `curl`.
 
 **PACSTALL_PAYLOAD**
-: Sets the path to a pre-downloaded package archive.
+: Sets the path to a pre-downloaded package archive or archives to be used in place of `source` downloads. Multiple files should be listed in a single string, using `;:` as the separator.
+
+**PACSTALL_TMPDIR**
+: Sets the path to perform downloads, extractions, and builds. Should always be defined **without** a trailing (ending) slash. Defaults to `/tmp` if not specified.
 
 **NO_COLOR**
 : Turns off all colors.
@@ -286,8 +303,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.1.1 Butterscotch
-date: February 9, 2025
+footer: Pacstall 6.2.0 Picton
+date: March 6, 2025
 ---
 
 # NAME
