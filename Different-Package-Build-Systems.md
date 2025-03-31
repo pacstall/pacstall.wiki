@@ -12,6 +12,7 @@ There are a couple practices that should be used when using Cargo, such as:
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Use `-j"${NCPU}"` to build with all cores.
 * Trying not to fiddle with build flags enabled in `Cargo.toml`. We believe that upstream knows best for their package and therefore try not to mess with their setup. The one exception is [feature flags](https://doc.rust-lang.org/cargo/reference/features.html), which you can change if enabling (or disabling) a feature would allow for better system integration or a generally better user experience.
+* Use [`cargo msrv find`](https://github.com/foresterre/cargo-msrv) to find the lowest possible cargo version that can be used to build this package and version lock it in `makedepends`.
 
 All together, your command to build the package should be this:
 ```bash
