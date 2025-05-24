@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.3.0 Absinthe
-date: May 21, 2025
+footer: Pacstall 6.3.1 Chartreuse
+date: May 24, 2025
 ---
 
 # NAME
@@ -303,8 +303,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.3.0 Absinthe
-date: May 21, 2025
+footer: Pacstall 6.3.1 Chartreuse
+date: May 24, 2025
 ---
 
 # NAME
