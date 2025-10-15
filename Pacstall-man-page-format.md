@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.3.5 Divorce
-date: August 4, 2025
+footer: Pacstall 6.3.6 Banana
+date: October 15, 2025
 ---
 
 # NAME
@@ -303,8 +303,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.3.5 Divorce
-date: August 4, 2025
+footer: Pacstall 6.3.6 Banana
+date: October 15, 2025
 ---
 
 # NAME
