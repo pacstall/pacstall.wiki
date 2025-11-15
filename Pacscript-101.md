@@ -2,6 +2,12 @@
 ##### [101.1 Variables](https://github.com/pacstall/pacstall/wiki/101.1-Variables) | [101.2 Functions](https://github.com/pacstall/pacstall/wiki/101.2-Functions) | [101.3 Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling) | [101.4 Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)  | [101.5 Maintaining a Package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-Package)
 ---
 
+Pacscripts are our take on bringing the PKGBUILD format to deb systems with extra bells and whistles that are optimized for building deb packages. In theory, all PKGBUILDs can be built by Pacstall (provided all dependencies are satisfied), but not vice versa:
+
+$$
+\text{PKGBUILD} \subsetneq \text{Pacscript}
+$$
+
 ## Creating a Pacscript
 
 This page is a reference page containing most variables/arrays/functions that a person should reasonably expect to have when creating a pacscript. Below is a list of every base variable/function/array. Each will be explained in the sections that follow.
