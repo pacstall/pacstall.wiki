@@ -33,7 +33,7 @@ They have minimal overhead on the system, have decent theming support, are endor
 
 In fact, we like flatpaks so much we use their sandboxing solution (bubblewrap) to safely build programs in isolation from the host system ;)
 
-## The AUR is a security nightmare! Why should I trust you?
+## The AUR is a security nightmare! Why should I trust you, an even smaller package manager?
 The AUR isn't a security nightmare if you use common sense, such as reviewing PKGBUILDs before installing them, or not installing extremely outdated packages. But unlike the AUR where anyone can push a package, we do a small review beforehand to check for any suspicious activity, and that the package is up to reasonable standards like formatting, bash safety, etc.
 
 ## Other Issues
