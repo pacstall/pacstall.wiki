@@ -60,7 +60,7 @@ Since your repository is (most likely) uncoupled from our repository, your packa
 The first major thing that you should keep in line with our repository are CI changes, which fall into two categories:
 
 1. GitHub specific changes (workflows, issue templates)
-2. Agnostic changes
+2. Agnostic changes (editorconfig, etc)
 
 If you are hosting your repository on GitHub (or anything that consumes GitHub action workflows), you should pull both, but if you only care about keeping pacstall satisfied, only pull in agnostic changes.
 
