@@ -10,7 +10,7 @@
 2. Create Pac art for the release.
 3. Edit the [manpage template](https://github.com/pacstall/pacstall/wiki/Pacstall-man-page-format/_edit) and update it with any information.
 4. Create a branch to your fork from develop.
-    - Edit `pacstall` and update the color code (in RGB), the version number, and name.
+    - Edit `pacstall` and update the color code (in RGB, you should use https://colors.pacstall.dev/), the version number, and name.
     - Create a file in `misc/` called `pacstall.md`, and copy paste the manpage template into it. Run the command at the bottom of the manpage template page.
     - Commit it with the commit messages just like you would do an update on pacstall-programs (`upd(pacstall): old -> new`) with the backticks.
     - Push it.
