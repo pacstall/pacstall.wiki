@@ -71,7 +71,7 @@ You can find these types of commits by cloning our repository, and grep the comm
 The next biggest thing to do is to monitor what commits come into pacstall, specifically breaking changes. You can get a list by running this command from an up to date repository of https://github.com/pacstall/pacstall:
 
 ```bash
-git log $(git describe --tags --abbrev=0)..HEAD --oneline | grep '!:'
+git log --oneline | grep '!:'
 ```
 
 And check for breaking changes, which are denoted at the start of commits either as:
