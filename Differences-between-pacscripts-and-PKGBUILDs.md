@@ -1,4 +1,4 @@
-Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-based systems, there are of course subtle differences and additions that we have made to the PKGBUILD format that comprise a "pacscript", which are will be documented here, and will be split into two sections: [changes](#changes), and [enhancements](#enhancements).
+Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-based systems, there are of course subtle differences and additions that we have made to the PKGBUILD format that comprise a "pacscript", which are will be documented here, and will be split into two sections: [changes](#changes), and [enhancements](#enhancements), although many enhancements will also change functionality, so you should read through it all.
 
 # Changes
 ## `pkgver()` is internalized
