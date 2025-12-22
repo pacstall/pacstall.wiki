@@ -16,3 +16,11 @@ In a PKGBUILD, `arch=(any)` indicates that a package can be built on any archite
 In the pacscript format, `arch=('any')` *now* indicates that a package can be built for *any* architecture, but once built, only works on the architecture that it was built for. This is common for source packages. `arch=('all')` indicates that a package can be built for *all* architectures, and once built, works on *all* architectures.
 
 While a pacscript that is ported from the AUR using `arch=(any)` will work (at least locally), it is technically incorrect and should be fixed.
+
+### `AARCH`
+
+In order to keep relatively high compatibility with PKGBUILDs, we offer the `AARCH` variable alongside `CARCH`.
+
+`AARCH` will give the Arch Linux version of the current architecture, or the output of `$HOSTTYPE` otherwise.
+
+`CARCH` now is the output of `dpkg --print-architecture`.
