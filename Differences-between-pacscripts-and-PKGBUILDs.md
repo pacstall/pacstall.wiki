@@ -1,0 +1,14 @@
+Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-based systems, there are of course subtle differences and additions that we have made to the PKGBUILD format that comprise a "pacscript", which are will be documented here, and will be split into two sections: [changes](#changes), and [enhancements](#enhancements).
+
+# Changes
+## `pkgver()` is internalized
+`pkgver()` is usually defined explicitly in a PKGBUILD but has been internalized in the pacscript format, so you may use it in functions without defining it.
+
+# Enhancements
+## `arch` additions
+### `any`/`all` difference
+In a PKGBUILD, `arch=(any)` indicates that a package can be built on any architecture and once built, it can function on any other architecture. Examples include bash scripts, Java programs, etc. In the pacscript format, there is a subtle change to this alongside another key that can be used.
+
+In the pacscript format, `arch=('any')` *now* indicates that a package can be built for *any* architecture, but once built, only works on the architecture that it was built for. This is common for source packages. `arch=('all')` indicates that a package can be built for *all* architectures, and once built, works on *all* architectures.
+
+While a pacscript that is ported from the AUR using `arch=(any)` will work (at least locally), it is technically incorrect and should be fixed.
