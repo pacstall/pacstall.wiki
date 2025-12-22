@@ -10,6 +10,7 @@
     - [101.3 Styling](https://github.com/pacstall/pacstall/wiki/101.3-Styling)
     - [101.4 Submitting a Pacscript](https://github.com/pacstall/pacstall/wiki/101.4-Submitting-a-Pacscript)
     - [101.5 Maintaining a Package](https://github.com/pacstall/pacstall/wiki/101.5-Maintaining-a-Package)
+* [Differences between pacscripts and PKGBUILDs](https://github.com/pacstall/pacstall/wiki/Differences-between-pacscripts-and-PKGBUILDs)
 * [Tips: Build Systems](https://github.com/pacstall/pacstall/wiki/Different-Package-Build-Systems)
 
 ### Contributing
