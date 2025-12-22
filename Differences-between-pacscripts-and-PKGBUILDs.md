@@ -1,8 +1,15 @@
-Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-based systems, there are of course subtle differences and additions that we have made to the PKGBUILD format that comprise a "pacscript", which are will be documented here, and will be split into two sections: [changes](#changes), and [enhancements](#enhancements), although many enhancements will also change functionality, so you should read through it all.
+Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-based systems, there are of course subtle differences and additions that we have made to the PKGBUILD format that comprise a "pacscript", which are will be documented here, and will be split into three sections: [changes](#changes), [enhancements](#enhancements), and [missing](#missing), although many enhancements will also change functionality, so you should read through it all.
 
 # Changes
 ## `pkgver()` is internalized
 `pkgver()` is usually defined explicitly in a PKGBUILD but has been internalized in the pacscript format, so you may use it in functions without defining it.
+
+## `install` files
+
+> [!NOTE]
+> https://github.com/pacstall/pacstall/wiki/101.2-Functions#maintainer-scripts.
+
+These do not exist in pacscripts, instead they are functions.
 
 # Enhancements
 ## `arch` additions
@@ -24,3 +31,16 @@ In order to keep relatively high compatibility with PKGBUILDs, we offer the `AAR
 `AARCH` will give the Arch Linux version of the current architecture, or the output of `$HOSTTYPE` otherwise.
 
 `CARCH` now is the output of `dpkg --print-architecture`.
+
+# Missing
+## `depends` soname detection
+
+pacscripts do not currently support `.so` names as dependencies, nor clamping versions.
+
+## `groups`
+
+pacscripts do not support this array.
+
+## `options`
+
+pacscripts do not support this array.
