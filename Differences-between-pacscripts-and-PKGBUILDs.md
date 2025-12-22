@@ -7,6 +7,10 @@ Because pacscripts are not designed for Arch Linux and PKGBUILDs for Debian-base
 # Enhancements
 ## `arch` additions
 ### `any`/`all` difference
+
+> [!NOTE]
+> https://github.com/pacstall/pacstall/wiki/101.1-Variables#arch.
+
 In a PKGBUILD, `arch=(any)` indicates that a package can be built on any architecture and once built, it can function on any other architecture. Examples include bash scripts, Java programs, etc. In the pacscript format, there is a subtle change to this alongside another key that can be used.
 
 In the pacscript format, `arch=('any')` *now* indicates that a package can be built for *any* architecture, but once built, only works on the architecture that it was built for. This is common for source packages. `arch=('all')` indicates that a package can be built for *all* architectures, and once built, works on *all* architectures.
