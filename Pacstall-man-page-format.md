@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.3.8 Leukos
-date: December 9, 2025
+footer: Pacstall 6.3.9 Pegasus
+date: February 14, 2026
 ---
 
 # NAME
@@ -303,8 +303,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.3.8 Leukos
-date: December 9, 2025
+footer: Pacstall 6.3.9 Pegasus
+date: February 14, 2026
 ---
 
 # NAME
