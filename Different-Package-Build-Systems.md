@@ -106,7 +106,7 @@ While technically not a build system, there are some packaging guidelines for th
 
 1. Never extract appimages out of their compressed format to install to `/`.
 2. If you ship a [desktop file](https://wiki.archlinux.org/title/Desktop_entries), modify the `Exec` line to `Exec=env APPIMAGELAUNCHER_DISABLE=1 $COMMAND$` in order to prevent [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) from trying to integrate an already integrated appimage to the system.
-3. If you do not ship an external desktop file, you are permitted to extract it fro the appimage itself, then follow step #2.
+3. If you do not ship an external desktop file, you are permitted to extract it from the appimage itself, then follow step #2.
 
 ### Binary
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
