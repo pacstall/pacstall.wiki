@@ -12,6 +12,8 @@ For this guide, we are using the hypothetical directory `source/` as the directo
 
 We as reviewers *love* when you include dependency clamps! But even more importantly, people who install your script will love you too! Users hate when they have a really long build, and hate it even more when it fails 10 minutes in because a dependency listed in your pacscript had too small a version. Whenever you can, include dependency clamps, especially if upstream provides them to you in a `BUILD.md` or some file like that. This means that instead of failing at compile-time, pacstall will alert the user that a version found in their repositories is too small and will provide a nicer error.
 
+---
+
 ### Cargo
 
 There are a couple practices that should be used when using Cargo, such as:
