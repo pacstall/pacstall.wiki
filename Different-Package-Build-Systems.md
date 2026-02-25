@@ -6,8 +6,16 @@ Whenever possible, make sure to use the upstream developer's build system to ins
 
 For this guide, we are using the hypothetical directory `source/` as the directory where our sources were extracted to.
 
+## Best Practices
+
+### Dependency Clamping
+
+We as reviewers *love* when you include dependency clamps! But even more importantly, people who install your script will love you too! Users hate when they have a really long build, and hate it even more when it fails 10 minutes in because a dependency listed in your pacscript had too small a version. Whenever you can, include dependency clamps, especially if upstream provides them to you in a `BUILD.md` or some file like that. This means that instead of failing at compile-time, pacstall will alert the user that a version found in their repositories is too small and will provide a nicer error.
+
 ### Cargo
+
 There are a couple practices that should be used when using Cargo, such as:
+
 * Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
 * Using the `--release` flag, in order to build the fastest and smallest binary.
 * Use `-j"${NCPU}"` to build with all cores.
@@ -15,11 +23,13 @@ There are a couple practices that should be used when using Cargo, such as:
 * Use [`cargo msrv find`](https://github.com/foresterre/cargo-msrv) to find the lowest possible cargo version that can be used to build this package and version lock it in `makedepends`.
 
 All together, your command to build the package should be this:
+
 ```bash
 cargo build -j"${NCPU}" --release --locked
 ```
 
 and all together for installation of the binary would be:
+
 ```bash
 build() {
   cd source/
@@ -33,11 +43,13 @@ package() {
 ```
 
 ### Meson
+
 * Set the package prefix to `/usr` using `--prefix=/usr` (as to not default to `/usr/local` as mandated by [Debian packaging guidelines](https://www.debian.org/doc/debian-policy/ch-opersys.html#site-specific-programs)).
 * Set the buildtype to `release`, using [`--buildtype=release`](https://mesonbuild.com/Builtin-options.html#core-options).
 * Install using [`DESTDIR`](https://www.gnu.org/software/make/manual/html_node/DESTDIR.html).
 
 All together, your Pacscript should look similar to this:
+
 ```bash
 prepare() {
   cd source/
@@ -57,6 +69,7 @@ package() {
 ```
 
 ### Cmake
+
 CMake can be a little tricky because some projects have very specific instructions for building their package, so please check with upstream first before using this guide.
 
 Generally, you will want to:
@@ -65,6 +78,7 @@ Generally, you will want to:
 * `make install` after.
 
 All together, your pacscript might look like this:
+
 ```bash
 prepare() {
   cd source/
@@ -84,11 +98,13 @@ package() {
 ```
 
 ### Make
+
 Generally, `make` follows a cycle that is very easy to follow. Check with upstream first if they use anything else before running `make`, but if they don't have that, generally you run:
 * `make -j"${NCPU}"` to build the package with all cores.
 * `make DESTDIR="${pkgdir}" install` to install the package to the staging area for package creation.
 
 All together your Pacscript might look like this:
+
 ```bash
 build() {
   cd source/
@@ -102,6 +118,7 @@ package() {
 ```
 
 ### AppImages
+
 While technically not a build system, there are some packaging guidelines for these packages.
 
 1. Never extract appimages out of their compressed format to install to `/`.
@@ -109,7 +126,9 @@ While technically not a build system, there are some packaging guidelines for th
 3. If you do not ship an external desktop file, you are permitted to extract it from the appimage itself, then follow step #2.
 
 ### Binary
+
 Binary packages are one of the easiest package types to make besides `-deb`. Most binary packages will have one required command to install the program, and maybe a couple more for the license and documentation if provided. The `install` command is recommended because it can create the full directory you're installing to without needing `mkdir`, and it offers install permissions all in one command.
+
 ```bash
 package() {
   cd source/
