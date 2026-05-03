@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.3.11 Pegacorn
-date: March 4, 2026
+footer: Pacstall 6.4.0 Coral
+date: May 3, 2026
 ---
 
 # NAME
@@ -234,7 +234,7 @@ The following are valid examples:
 
 >> $ **pacstall -x -I** *foobar* # produce debug output directly to terminal
 
->> $ BASH_XTRACEFD=3 **pacstall -x -I** *foobar* 3>*/tmp/pac-debug.log* # produce debug output to external file
+>> $ PACSTALL_XTRACEFD=3 PACSTALL_XTRACELOG=/tmp/pac-debug.log **pacstall -x -I** *foobar* # produce debug output to external file
 
 # ENVIRONMENT
 **DISABLE_PROMPTS**
@@ -303,8 +303,8 @@ The Pacstall team (pacstall@pm.me)
 title: Pacstall
 section: 5
 header: File Management Manual
-footer: Pacstall 6.3.11 Pegacorn
-date: March 4, 2026
+footer: Pacstall 6.4.0 Coral
+date: May 3, 2026
 ---
 
 # NAME
