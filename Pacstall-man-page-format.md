@@ -4,7 +4,7 @@ title: Pacstall
 section: 8
 header: General Commands Manual
 footer: Pacstall 6.4.0 Coral
-date: May 3, 2026
+date: May 4, 2026
 ---
 
 # NAME
@@ -258,6 +258,12 @@ The following are valid examples:
 **PACSTALL_TMPDIR**
 : Sets the path to perform downloads, extractions, and builds. Should always be defined **without** a trailing (ending) slash. Defaults to `/tmp` if not specified.
 
+**PACSTALL_XTRACEFD**
+: Sets `BASH_XTRACEFD` for the `-x` parameter. Must be used with `PACSTALL_XTRACELOG`.
+
+**PACSTALL_XTRACELOG**
+: Sets log output for the `-x` parameter. Must be used with `PACSTALL_XTRACEFD`.
+
 **NO_COLOR**
 : Turns off all colors.
 
@@ -304,7 +310,7 @@ title: Pacstall
 section: 5
 header: File Management Manual
 footer: Pacstall 6.4.0 Coral
-date: May 3, 2026
+date: May 4, 2026
 ---
 
 # NAME
