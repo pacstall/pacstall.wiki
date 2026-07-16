@@ -21,6 +21,7 @@ pkgver="1.0.0" # Upstream package version
 pkgrel="3" # Counter for pacscript modifications past $pkgver
 epoch="4" # Force a package to be seen as newer than any previous version
 url='https://foo.com/bar' # Homepage for package
+bugs='https://foo.com/issues' # Bug tracker
 source=(
   "https://github.com/Elsie19/foo/archive/refs/tags/${pkgver}.zip"
   "https://github.com/Elsie19/foo/archive/refs/tags/foo.desktop"
