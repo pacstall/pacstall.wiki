@@ -44,6 +44,14 @@ package() {
 }
 ```
 
+For locking the dependencies in `makedepends`, the following scheme is used:
+
+```bash
+makedepends=("cargo-${ver} | cargo>=${ver} | rustup")
+```
+
+Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the global rust package to be bumped, and if some bespoke version is installed, it can easily be uninstalled. The next best is `cargo>=${ver}`, which will bump the global rust package version. Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
+
 ### Meson
 
 * Set the package prefix to `/usr` using `--prefix=/usr` (as to not default to `/usr/local` as mandated by [Debian packaging guidelines](https://www.debian.org/doc/debian-policy/ch-opersys.html#site-specific-programs)).
