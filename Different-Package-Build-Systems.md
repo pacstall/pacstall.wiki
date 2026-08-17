@@ -50,7 +50,18 @@ For locking the dependencies in `makedepends`, the following scheme is used:
 makedepends=("cargo-${ver} | cargo>=${ver} | rustup")
 ```
 
-Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the global rust package to be bumped, and if some bespoke version is installed, it can easily be uninstalled. The next best is `cargo>=${ver}`, which will bump the global rust package version. Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
+Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the global rust package to be bumped, and if some bespoke version is installed, it won't mess around with another package (`cargo`)'s version. For instance, as of August 17th, 2026, Ubuntu Noble carries the following packages:
+* `cargo-1.91`
+* `cargo-1.89`
+* `cargo-1.85`
+* `cargo-1.84`
+* `cargo-1.83`
+* ...
+* `cargo-1.74`
+
+The next best is `cargo>=${ver}`, which will bump the global rust package version.
+
+Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
 
 ### Meson
 
