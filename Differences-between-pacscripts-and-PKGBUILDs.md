@@ -35,7 +35,7 @@ In order to keep relatively high compatibility with PKGBUILDs, we offer the `AAR
 # Missing
 ## `depends` soname detection
 
-pacscripts do not currently support `.so` names as dependencies, nor clamping versions.
+pacscripts do not currently support `.so` names as dependencies.
 
 ## `groups`
 
