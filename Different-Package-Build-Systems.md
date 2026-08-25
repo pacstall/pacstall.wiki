@@ -21,10 +21,10 @@ We as reviewers *love* when you include dependency clamps! But even more importa
 For locking the dependencies in `makedepends`, the following scheme is used:
 
 ```bash
-makedepends=("cargo-${ver} | cargo>=${ver} | rustup")
+makedepends=("cargo-${_min_cargo} | cargo>=${_min_cargo} | rustup")
 ```
 
-Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the global rust package to be bumped, and if some bespoke version is installed, it won't mess around with another package (`cargo`)'s version. For instance, as of August 17th, 2026, Ubuntu Noble carries the following packages:
+Where `$_min_cargo` is the MSRV. `cargo-${_min_cargo}` is ideal because it doesn't require the global rust package to be bumped, and if some bespoke version is installed, it won't mess around with another package (`cargo`)'s version. For instance, as of August 17th, 2026, Ubuntu Noble carries the following packages:
 * `cargo-1.91`
 * `cargo-1.89`
 * `cargo-1.85`
@@ -33,7 +33,7 @@ Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the
 * ...
 * `cargo-1.74`
 
-The next best is `cargo>=${ver}`, which will bump the global rust package version.
+The next best is `cargo>=${_min_cargo}`, which will bump the global rust package version.
 
 Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
 
@@ -50,7 +50,7 @@ There are a couple practices that should be used when using Cargo, such as:
 All together, your command to build the package should be this:
 
 ```bash
-export PATH="/usr/lib/rust-${ver}/bin:${PATH}"
+export PATH="/usr/lib/rust-${_min_cargo}/bin:${PATH}"
 cargo build -j"${NCPU}" --release --locked
 ```
 
@@ -59,7 +59,7 @@ and all together for installation of the binary would be:
 ```bash
 build() {
   cd source/
-  export PATH="/usr/lib/rust-${ver}/bin:${PATH}"
+  export PATH="/usr/lib/rust-${_min_cargo}/bin:${PATH}"
   cargo build -j"${NCPU}" --release --locked
 }
 
