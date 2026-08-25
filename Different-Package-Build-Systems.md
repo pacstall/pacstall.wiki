@@ -47,6 +47,8 @@ Where `$_min_cargo` is the MSRV. `cargo-${_min_cargo}` is ideal because it doesn
 * ...
 * `cargo-1.74`
 
+The downside of this approach is that if the exact cargo version is not available (but newer versions are), pacstall cannot detect that. For instance, if you have `_min_cargo='1.83'` on a system that only carries `cargo-1.84` and newer, even though there are versioned packages that will work, pacstall cannot detect it, and will move onto the next constraint.
+
 The next best is `cargo>=${_min_cargo}`, which will bump the global rust package version.
 
 Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
