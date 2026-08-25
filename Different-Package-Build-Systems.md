@@ -6,11 +6,25 @@ Whenever possible, make sure to use the upstream developer's build system to ins
 
 For this guide, we are using the hypothetical directory `source/` as the directory where our sources were extracted to.
 
-## Best Practices
+## General Best Practices
 
 ### Dependency Clamping
 
 We as reviewers *love* when you include dependency clamps! But even more importantly, people who install your script will love you too! Users hate when they have a really long build, and hate it even more when it fails 10 minutes in because a dependency listed in your pacscript had too small a version. Whenever you can, include dependency clamps, especially if upstream provides them to you in a `BUILD.md` or some file like that. This means that instead of failing at compile-time, pacstall will alert the user that a version found in their repositories is too small and will provide a nicer error.
+
+### Specific Version Packages
+
+We also *love* when packages don't mess with other packages' versions! Let's use the imaginary package manager `foobar` as an example. On your system currently exists `foobar=1.0.0`, which you use for your job, but you install a pacscript that requires `foobar>=2.0.0` to build. Suddenly, you now have your global `foobar` at a version that you can't use for your work anymore, so you'll have to reinstall `foobar=1.0.0` manually afterwards.
+
+Many package managers in Ubuntu are shipped so that you can install specific localized versions of many package managers, without tampering with the global one:
+
+| Package Manager | Specific Version Scheme |      Example     |
+|:---------------:|:-----------------------:|:----------------:|
+|     `cargo`     |      `cargo-${ver}`     |   `cargo-1.94`   |
+|     `golang`    |    `golang-${ver}-go`   | `golang-1.23-go` |
+|      `zig`      |       `zig${ver}`       |     `zig0.16`    |
+
+By using one of these specific versions (when available), your users can rest happy knowing that their global package manager versions are not being altered by one package.
 
 ---
 
