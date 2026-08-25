@@ -50,12 +50,8 @@ There are a couple practices that should be used when using Cargo, such as:
 All together, your command to build the package should be this:
 
 ```bash
-if [[ -x /usr/bin/cargo-${ver} ]]; then
-  local cargo_path="/usr/bin/cargo-${ver}"
-else
-  local cargo_path="cargo"
-fi
-"${cargo_path}" build -j"${NCPU}" --release --locked
+export PATH="/usr/lib/rust-${ver}/bin:${PATH}"
+cargo build -j"${NCPU}" --release --locked
 ```
 
 and all together for installation of the binary would be:
@@ -63,12 +59,8 @@ and all together for installation of the binary would be:
 ```bash
 build() {
   cd source/
-  if [[ -x /usr/bin/cargo-${ver} ]]; then
-    local cargo_path="/usr/bin/cargo-${ver}"
-  else
-    local cargo_path="cargo"
-  fi
-  "${cargo_path}" build -j"${NCPU}" --release --locked
+  export PATH="/usr/lib/rust-${ver}/bin:${PATH}"
+  cargo build -j"${NCPU}" --release --locked
 }
 
 package() {
