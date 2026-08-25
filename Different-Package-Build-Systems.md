@@ -16,33 +16,7 @@ We as reviewers *love* when you include dependency clamps! But even more importa
 
 ### Cargo
 
-There are a couple practices that should be used when using Cargo, such as:
-
-* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
-* Using the `--release` flag, in order to build the fastest and smallest binary.
-* Use `-j"${NCPU}"` to build with all cores.
-* Trying not to fiddle with build flags enabled in `Cargo.toml`. We believe that upstream knows best for their package and therefore try not to mess with their setup. The one exception is [feature flags](https://doc.rust-lang.org/cargo/reference/features.html), which you can change if enabling (or disabling) a feature would allow for better system integration or a generally better user experience.
-* Use [`cargo msrv find`](https://github.com/foresterre/cargo-msrv) to find the lowest possible cargo version that can be used to build this package and version lock it in `makedepends`.
-
-All together, your command to build the package should be this:
-
-```bash
-cargo build -j"${NCPU}" --release --locked
-```
-
-and all together for installation of the binary would be:
-
-```bash
-build() {
-  cd source/
-  cargo build -j"${NCPU}" --release --locked
-}
-
-package() {
-  cd source/
-  install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
-}
-```
+#### Dependencies
 
 For locking the dependencies in `makedepends`, the following scheme is used:
 
@@ -62,6 +36,46 @@ Where `$ver` is the MSRV. `cargo-${ver}` is ideal because it doesn't require the
 The next best is `cargo>=${ver}`, which will bump the global rust package version.
 
 Finally, `rustup` should be included as a last resort, since, if it can be installed, will install any rust version.
+
+#### Best Practices
+
+There are a couple practices that should be used when using Cargo, such as:
+
+* Using the `Cargo.lock` file, instead of the `Cargo.toml` file, by supplying the [`--locked`](https://doc.rust-lang.org/cargo/commands/cargo-build.html#manifest-options) flag. This is used in order to make sure that you are using precise dependency version specifications chosen by upstream.
+* Using the `--release` flag, in order to build the fastest and smallest binary.
+* Use `-j"${NCPU}"` to build with all cores.
+* Trying not to fiddle with build flags enabled in `Cargo.toml`. We believe that upstream knows best for their package and therefore try not to mess with their setup. The one exception is [feature flags](https://doc.rust-lang.org/cargo/reference/features.html), which you can change if enabling (or disabling) a feature would allow for better system integration or a generally better user experience.
+* Use [`cargo msrv find`](https://github.com/foresterre/cargo-msrv) to find the lowest possible cargo version that can be used to build this package and version lock it in `makedepends`.
+
+All together, your command to build the package should be this:
+
+```bash
+if [[ -x /usr/bin/cargo-${ver} ]]; then
+  local cargo_path="/usr/bin/cargo-${ver}"
+else
+  local cargo_path="cargo"
+fi
+"${cargo_path}" build -j"${NCPU}" --release --locked
+```
+
+and all together for installation of the binary would be:
+
+```bash
+build() {
+  cd source/
+  if [[ -x /usr/bin/cargo-${ver} ]]; then
+    local cargo_path="/usr/bin/cargo-${ver}"
+  else
+    local cargo_path="cargo"
+  fi
+  "${cargo_path}" build -j"${NCPU}" --release --locked
+}
+
+package() {
+  cd source/
+  install -Dm755 "target/release/binary" -t "${pkgdir}/usr/bin"
+}
+```
 
 ### Meson
 
