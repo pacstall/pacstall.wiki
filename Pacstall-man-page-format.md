@@ -3,8 +3,8 @@
 title: Pacstall
 section: 8
 header: General Commands Manual
-footer: Pacstall 6.4.2 Nectarine
-date: July 29, 2026
+footer: Pacstall 7.0.0 Viridian
+date: November 17, 2026
 ---
 
 # NAME
