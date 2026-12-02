@@ -2,8 +2,8 @@
 
 Hello! Thanks for checking this out! There are many ways to contribute to Pacstall.
 
-### Typo's
-* Yup, we all make mistakes, and better yet, typo's are the easiest way to contribute to a project! [Simply create a fork](https://github.com/pacstall/pacstall/fork), edit the offending line(s), then send it back to us!
+### Typos
+* Yup, we all make mistakes, and better yet, typos are the easiest way to contribute to a project! [Simply create a fork](https://github.com/pacstall/pacstall/fork), edit the offending line(s), then send it back to us!
 
 ### Features
 * If you have a great idea that you want in Pacstall, you should first create an issue on GitHub, so that Pacstall developers can assess whether your idea is feasible and worth it to add. If a developer agrees with your idea, create a fork, make your idea, then create a PR.
